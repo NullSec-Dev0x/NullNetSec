@@ -1,0 +1,1361 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Network Security Scanner — Rogue Device Detector, STP Monitor & ISP Accountability Tool">
+      
+      
+      
+        <link rel="canonical" href="https://ossianericson.github.io/netsentinel/completed/PLUGIN_ECOSYSTEM_PLAN/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>NetSentinel Hardware Plugin Ecosystem — Hardening Plan - NetSentinel</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#netsentinel-hardware-plugin-ecosystem-hardening-plan" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="NetSentinel" class="md-header__button md-logo" aria-label="NetSentinel" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            NetSentinel
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              NetSentinel Hardware Plugin Ecosystem — Hardening Plan
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/ossianericson/netsentinel" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ossianericson/netsentinel
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../contributing/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Contributing
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../networking-guide/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Networking Guide
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../privacy-policy/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Privacy Policy
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../store-submission/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Store Submission
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="NetSentinel" class="md-nav__button md-logo" aria-label="NetSentinel" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    NetSentinel
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/ossianericson/netsentinel" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ossianericson/netsentinel
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../networking-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../privacy-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Privacy Policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../store-submission/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Store Submission
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#current-state-audit-as-of-v1945" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Current State Audit (as of v1.9.45)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Current State Audit (as of v1.9.45)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What works
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#known-gaps-each-is-a-backlog-item-below" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known gaps (each is a backlog item below)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p0-stop-the-bleeding-must-ship-in-next-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P0 — Stop the Bleeding (must ship in next release)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="P0 — Stop the Bleeding (must ship in next release)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#p0-1-pre-flight-dependency-check-in-_import_bundled-partially-done" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P0-1 Pre-flight dependency check in _import_bundled ✅ partially done
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p0-2-surface-extraerror-through-set_error-on-hubcard-done" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P0-2 Surface extra.error through set_error on HubCard ✅ done
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p0-3-plugin_device_page-banner-uses-same-pip-install-detection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P0-3 plugin_device_page banner uses same pip-install detection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p0-4-worker-_ns_root-must-not-be-baked-at-class-definition-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P0-4 Worker _NS_ROOT must not be baked at class definition time
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p0-5-smoke-test-all-bundled-plugins-on-startup-headless-no-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P0-5 Smoke-test all bundled plugins on startup (headless, no network)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p1-rock-solid-new-user-experience" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P1 — Rock-Solid New-User Experience
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="P1 — Rock-Solid New-User Experience">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#p1-1-guided-add-hardware-wizard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P1-1 Guided "Add Hardware" wizard
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p1-2-blocking-live-test-before-registration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P1-2 Blocking live-test before registration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p1-3-structured-error-classification-in-plugin-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P1-3 Structured error classification in plugin results
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p1-4-per-plugin-health-tracking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P1-4 Per-plugin health tracking
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p1-5-dependency-auto-install-on-startup-for-registered-plugins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P1-5 Dependency auto-install on startup for registered plugins
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p1-6-plugin-reload-without-restart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P1-6 Plugin reload without restart
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p2-multiple-devices-richer-config" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P2 — Multiple Devices, Richer Config
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="P2 — Multiple Devices, Richer Config">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#p2-1-multiple-instances-of-the-same-plugin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P2-1 Multiple instances of the same plugin
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p2-2-typed-configuration-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P2-2 Typed configuration schema
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p2-3-plugin-icons" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P2-3 Plugin icons
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p3-author-tooling-community" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P3 — Author Tooling &amp; Community
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="P3 — Author Tooling &amp; Community">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#p3-1-plugin-validator-cli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P3-1 Plugin validator CLI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p3-2-plugin-template-generator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P3-2 Plugin template generator
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p3-3-in-app-output-console" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P3-3 In-app output console
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p3-4-community-plugin-index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P3-4 Community plugin index
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p3-5-plugin-bundle-format-nspkg" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P3-5 Plugin bundle format (.nspkg)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p4-security-signing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P4 — Security &amp; Signing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="P4 — Security &amp; Signing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#p4-1-unsigned-plugin-warning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P4-1 Unsigned plugin warning
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p4-2-official-plugin-signing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P4-2 Official plugin signing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p4-3-restricted-import-list-advisory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P4-3 Restricted import list (advisory)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#test-coverage-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test Coverage Plan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#immediate-next-actions-ordered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Immediate Next Actions (ordered)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#remaining" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Remaining
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="netsentinel-hardware-plugin-ecosystem-hardening-plan">NetSentinel Hardware Plugin Ecosystem — Hardening Plan<a class="headerlink" href="#netsentinel-hardware-plugin-ecosystem-hardening-plan" title="Permanent link">&para;</a></h1>
+<p><strong>Goal:</strong> Any user can drop a Python script into the plugins folder (or click "Add" in the UI)
+and get a working hardware integration — first time, every time, without prior knowledge of
+the internal architecture.  This is the core differentiator that drives adoption.</p>
+<hr />
+<h2 id="current-state-audit-as-of-v1945">Current State Audit (as of v1.9.45)<a class="headerlink" href="#current-state-audit-as-of-v1945" title="Permanent link">&para;</a></h2>
+<h3 id="what-works">What works<a class="headerlink" href="#what-works" title="Permanent link">&para;</a></h3>
+<ul>
+<li>In-process importlib execution (no broken subprocess in frozen builds)</li>
+<li>AppData path copy on <code>_import_bundled</code> (stable across PyInstaller runs)</li>
+<li>Startup migration of stale <code>_MEI*</code> paths</li>
+<li>Keyring credential storage</li>
+<li><code>PipInstallDialog</code> for plugins that declare <code>PYPI_PACKAGE</code></li>
+<li><code>set_error</code> with pip install button on HubCard</li>
+</ul>
+<h3 id="known-gaps-each-is-a-backlog-item-below">Known gaps (each is a backlog item below)<a class="headerlink" href="#known-gaps-each-is-a-backlog-item-below" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Gap</th>
+<th>Impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Missing <code>PYPI_PACKAGE</code> in <code>deco_plugin.py</code></td>
+<td>First-add silently fails until restart</td>
+</tr>
+<tr>
+<td>No pre-flight dependency check before add</td>
+<td>User sees red error after registering</td>
+</tr>
+<tr>
+<td><code>_apply_result</code> showed "Online" when <code>extra.error</code> was set</td>
+<td>Silent failure on hub card</td>
+</tr>
+<tr>
+<td>No plugin health / success-rate tracking</td>
+<td>Random failures invisible to user</td>
+</tr>
+<tr>
+<td>No test harness to validate a plugin before registering</td>
+<td>Breaking plugins get added</td>
+</tr>
+<tr>
+<td>No template wizard or CLI tool</td>
+<td>Author friction; inconsistent plugin structure</td>
+</tr>
+<tr>
+<td>Multiple instances of same plugin not supported</td>
+<td>One ZTE only; one Deco only</td>
+</tr>
+<tr>
+<td>No plugin version / min_app_version guard</td>
+<td>Old plugins silently break on upgrade</td>
+</tr>
+<tr>
+<td><code>_NS_ROOT</code> baked at class definition time</td>
+<td>Fragile when running from AppData</td>
+</tr>
+<tr>
+<td>No structured error classification (auth vs network vs missing dep)</td>
+<td>User can't self-diagnose</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="p0-stop-the-bleeding-must-ship-in-next-release">P0 — Stop the Bleeding (must ship in next release)<a class="headerlink" href="#p0-stop-the-bleeding-must-ship-in-next-release" title="Permanent link">&para;</a></h2>
+<h3 id="p0-1-pre-flight-dependency-check-in-_import_bundled-partially-done">P0-1  Pre-flight dependency check in <code>_import_bundled</code>  ✅ partially done<a class="headerlink" href="#p0-1-pre-flight-dependency-check-in-_import_bundled-partially-done" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>PYPI_PACKAGE</code> on each bundled plugin triggers <code>PipInstallDialog</code> before registration</li>
+<li><strong>Remaining:</strong> add <code>PYPI_PACKAGE = "tplinkrouterc6u"</code> to <code>deco_plugin.py</code> ✅ done</li>
+<li><strong>Also:</strong> after in-process <code>exec_module</code>, catch <code>ImportError</code> from the plugin itself and
+  surface it as a dep-missing error with install button before writing to QSettings</li>
+</ul>
+<h3 id="p0-2-surface-extraerror-through-set_error-on-hubcard-done">P0-2  Surface <code>extra.error</code> through <code>set_error</code> on HubCard  ✅ done<a class="headerlink" href="#p0-2-surface-extraerror-through-set_error-on-hubcard-done" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>_apply_result</code> now calls <code>set_error</code> and returns early when <code>extra.error</code> is set</li>
+<li>The pip-install button auto-appears when the message matches <code>pip install &lt;pkg&gt;</code></li>
+</ul>
+<h3 id="p0-3-plugin_device_page-banner-uses-same-pip-install-detection">P0-3  <code>plugin_device_page</code> banner uses same pip-install detection<a class="headerlink" href="#p0-3-plugin_device_page-banner-uses-same-pip-install-detection" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>_show_banner(err, RED)</code> should also parse <code>pip install &lt;pkg&gt;</code> and offer a one-click install</li>
+<li>Currently the banner is static text — no action button</li>
+</ul>
+<h3 id="p0-4-worker-_ns_root-must-not-be-baked-at-class-definition-time">P0-4  Worker <code>_NS_ROOT</code> must not be baked at class definition time<a class="headerlink" href="#p0-4-worker-_ns_root-must-not-be-baked-at-class-definition-time" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>_NS_ROOT = str(Path(__file__).parent.parent)</code> is computed once when the class is defined</li>
+<li>When running in-process from AppData, the <code>__file__</code> context may differ</li>
+<li>Fix: compute at runtime inside <code>_run_once</code> using <code>sys.modules["__main__"].__file__</code> or
+  <code>get_app_data_dir().parent</code> as fallback</li>
+</ul>
+<h3 id="p0-5-smoke-test-all-bundled-plugins-on-startup-headless-no-network">P0-5  Smoke-test all bundled plugins on startup (headless, no network)<a class="headerlink" href="#p0-5-smoke-test-all-bundled-plugins-on-startup-headless-no-network" title="Permanent link">&para;</a></h3>
+<ul>
+<li>On startup, validate each registered plugin with <code>_validate_script(path)</code> and check that
+  all declared <code>PYPI_PACKAGE</code> values are importable</li>
+<li>If a dep is missing, set the card to error state immediately (not after first poll interval)</li>
+<li>Emit a startup warning toast listing broken plugins</li>
+</ul>
+<hr />
+<h2 id="p1-rock-solid-new-user-experience">P1 — Rock-Solid New-User Experience<a class="headerlink" href="#p1-rock-solid-new-user-experience" title="Permanent link">&para;</a></h2>
+<h3 id="p1-1-guided-add-hardware-wizard">P1-1  Guided "Add Hardware" wizard<a class="headerlink" href="#p1-1-guided-add-hardware-wizard" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Replace the current flat "Add Integration" button with a 3-step wizard:</li>
+<li><strong>Detect</strong> — run <code>hw_detect</code> scan automatically; highlight matched hardware</li>
+<li><strong>Install deps</strong> — show one combined pip install for all missing packages before proceeding</li>
+<li><strong>Authenticate</strong> — credential dialog with live test ("Testing…" spinner → green tick)</li>
+<li>The wizard only completes (writes to QSettings) after the live test passes</li>
+<li>This guarantees the plugin works before it is ever registered</li>
+</ul>
+<h3 id="p1-2-blocking-live-test-before-registration">P1-2  Blocking live-test before registration<a class="headerlink" href="#p1-2-blocking-live-test-before-registration" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>_import_bundled</code> must call <code>get_info()</code> + <code>get_status()</code> in a background thread after the
+  credential dialog, BEFORE calling <code>_save_paths</code></li>
+<li>Show "Testing connection…" spinner on the credential dialog</li>
+<li>On success: save, close dialog, show green tick on card</li>
+<li>On failure: show error inline in dialog with specific remediation text; do NOT save</li>
+</ul>
+<h3 id="p1-3-structured-error-classification-in-plugin-results">P1-3  Structured error classification in plugin results<a class="headerlink" href="#p1-3-structured-error-classification-in-plugin-results" title="Permanent link">&para;</a></h3>
+<p>Plugin <code>extra.error</code> strings should be machine-readable, not prose.  Introduce a lightweight
+convention (no breaking change — just a consistent prefix):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>&quot;AUTH: wrong password&quot;
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>&quot;DEPS: tplinkrouterc6u not installed&quot;
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>&quot;NET: connection refused at 192.168.68.1&quot;
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>&quot;TIMEOUT: no response in 10 s&quot;
+</code></pre></div>
+<p><code>_apply_result</code> / <code>_show_banner</code> parse the prefix and show:
+- <code>AUTH</code> → "Wrong password — re-enter credentials" + Edit Password button
+- <code>DEPS</code> → "Missing library: X" + Install button<br />
+- <code>NET</code> → "Cannot reach 192.168.68.1 — check IP and firewall"
+- <code>TIMEOUT</code> → "Device not responding — is it powered on?"</p>
+<h3 id="p1-4-per-plugin-health-tracking">P1-4  Per-plugin health tracking<a class="headerlink" href="#p1-4-per-plugin-health-tracking" title="Permanent link">&para;</a></h3>
+<p>Store in QSettings <code>hardware/health/&lt;path_hash&gt;</code>:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">{</span><span class="nt">&quot;success&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">42</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;error&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;last_ok&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1748000000</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;last_err_msg&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;...&quot;</span><span class="p">}</span>
+</code></pre></div>
+- Success rate shown on HubCard as a small "42/45" counter
+- Auto-disable plugin after 10 consecutive errors (with "Re-enable" button)
+- Circuit-breaker: if plugin hasn't succeeded in 24 h, mark as degraded (amber dot)</p>
+<h3 id="p1-5-dependency-auto-install-on-startup-for-registered-plugins">P1-5  Dependency auto-install on startup for registered plugins<a class="headerlink" href="#p1-5-dependency-auto-install-on-startup-for-registered-plugins" title="Permanent link">&para;</a></h3>
+<ul>
+<li>On every startup, for each registered plugin with <code>PYPI_PACKAGE</code>, check if importable</li>
+<li>If not importable, show a non-blocking amber toast: "Deco plugin needs tplinkrouterc6u — Install now?"</li>
+<li>One-click install from the toast triggers <code>PipInstallDialog</code></li>
+<li>This covers the "upgrade app but pip env has been reset" case</li>
+</ul>
+<h3 id="p1-6-plugin-reload-without-restart">P1-6  Plugin reload without restart<a class="headerlink" href="#p1-6-plugin-reload-without-restart" title="Permanent link">&para;</a></h3>
+<ul>
+<li>After pip install succeeds, reload the plugin module cache (<code>importlib.invalidate_caches()</code>)
+  and re-run <code>_start_poll_worker</code> — the user should NOT need to restart the app</li>
+</ul>
+<hr />
+<h2 id="p2-multiple-devices-richer-config">P2 — Multiple Devices, Richer Config<a class="headerlink" href="#p2-multiple-devices-richer-config" title="Permanent link">&para;</a></h2>
+<h3 id="p2-1-multiple-instances-of-the-same-plugin">P2-1  Multiple instances of the same plugin<a class="headerlink" href="#p2-1-multiple-instances-of-the-same-plugin" title="Permanent link">&para;</a></h3>
+<p>Current system: one plugin path → one device.  Users with two Deco systems, or two modems,
+cannot add both.</p>
+<p>New model: a plugin path is a <strong>type</strong>, not an instance.  Each instance has:
+- A display name (e.g. "Office Deco")
+- An IP override
+- Its own keyring credential: <code>keyring.set_password("NetSentinel/hardware", instance_id, pw)</code>
+- Its own QSettings key: <code>hardware/instances/&lt;hash&gt;: {path, ip, name}</code></p>
+<p>UI: "Add Another Instance" button on each plugin card.  Each instance gets its own card and
+its own rail item under Extend.</p>
+<h3 id="p2-2-typed-configuration-schema">P2-2  Typed configuration schema<a class="headerlink" href="#p2-2-typed-configuration-schema" title="Permanent link">&para;</a></h3>
+<p>Plugin metadata may declare a <code>CONFIG_SCHEMA</code> dict of typed fields:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">CONFIG_SCHEMA</span> <span class="o">=</span> <span class="p">{</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="s2">&quot;poll_interval&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;int&quot;</span><span class="p">,</span> <span class="s2">&quot;default&quot;</span><span class="p">:</span> <span class="mi">60</span><span class="p">,</span> <span class="s2">&quot;min&quot;</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;Poll every (s)&quot;</span><span class="p">},</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="s2">&quot;verify_ssl&quot;</span><span class="p">:</span>    <span class="p">{</span><span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;bool&quot;</span><span class="p">,</span> <span class="s2">&quot;default&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;Verify SSL certificate&quot;</span><span class="p">},</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="p">}</span>
+</code></pre></div>
+<p><code>_import_bundled</code> auto-generates a configuration panel from the schema.  Values passed to
+<code>get_status()</code> / <code>get_info()</code> via a <code>config: dict</code> argument (backwards-compatible: default
+argument, plugins without it still work).</p>
+<h3 id="p2-3-plugin-icons">P2-3  Plugin icons<a class="headerlink" href="#p2-3-plugin-icons" title="Permanent link">&para;</a></h3>
+<p>Plugin may declare <code>ICON_URL</code> (a URL to a small PNG) or include an <code>icon.png</code> alongside the
+script.  The icon is shown on the HubCard and the rail button.</p>
+<hr />
+<h2 id="p3-author-tooling-community">P3 — Author Tooling &amp; Community<a class="headerlink" href="#p3-author-tooling-community" title="Permanent link">&para;</a></h2>
+<h3 id="p3-1-plugin-validator-cli">P3-1  Plugin validator CLI<a class="headerlink" href="#p3-1-plugin-validator-cli" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">python</span> <span class="n">-m</span> <span class="n">netsentinel</span><span class="p">.</span><span class="n">plugin_tools</span> <span class="n">validate</span> <span class="n">plugins</span><span class="p">/</span><span class="n">my_plugin</span><span class="p">.</span><span class="n">py</span>
+</code></pre></div>
+Checks: required constants, function signatures, PYPI_PACKAGE, no top-level network calls,
+no hardcoded passwords, reachable device (optional <code>--live</code> flag).</p>
+<h3 id="p3-2-plugin-template-generator">P3-2  Plugin template generator<a class="headerlink" href="#p3-2-plugin-template-generator" title="Permanent link">&para;</a></h3>
+<p>In-app "Create plugin from template" in the Hardware page → asks: hardware name, IP,
+credential label, PYPI package → writes a ready-to-edit <code>.py</code> file to <code>plugins/</code>.</p>
+<h3 id="p3-3-in-app-output-console">P3-3  In-app output console<a class="headerlink" href="#p3-3-in-app-output-console" title="Permanent link">&para;</a></h3>
+<p>Each plugin card has a "Logs" tab showing the last N lines of plugin stdout/stderr.
+Currently errors vanish after <code>set_error</code> — raw output is never visible to the user.</p>
+<h3 id="p3-4-community-plugin-index">P3-4  Community plugin index<a class="headerlink" href="#p3-4-community-plugin-index" title="Permanent link">&para;</a></h3>
+<p>A JSON file hosted on GitHub (<code>netsentinel-plugins/index.json</code>) listing community plugins:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="p">[</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="p">{</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Ubiquiti EdgeRouter&quot;</span><span class="p">,</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span><span class="nt">&quot;author&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;community&quot;</span><span class="p">,</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">    </span><span class="nt">&quot;pypi&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;paramiko&quot;</span><span class="p">,</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">    </span><span class="nt">&quot;file_url&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://raw.githubusercontent.com/.../edgerouter_plugin.py&quot;</span><span class="p">,</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">    </span><span class="nt">&quot;sha256&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;abc123...&quot;</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="p">]</span>
+</code></pre></div>
+In-app "Browse Community Plugins" tab fetches this index and shows install cards.
+SHA-256 verified before execution.  No auto-update without user action.</p>
+<h3 id="p3-5-plugin-bundle-format-nspkg">P3-5  Plugin bundle format (.nspkg)<a class="headerlink" href="#p3-5-plugin-bundle-format-nspkg" title="Permanent link">&para;</a></h3>
+<p>A <code>.nspkg</code> is a ZIP containing:
+- <code>plugin.py</code> — the main script
+- <code>manifest.json</code> — name, version, author, pypi deps, min_ns_version
+- Optional: <code>icon.png</code>, <code>README.md</code></p>
+<p>Import by dragging <code>.nspkg</code> onto the Hardware page or via "Import from file" button.</p>
+<hr />
+<h2 id="p4-security-signing">P4 — Security &amp; Signing<a class="headerlink" href="#p4-security-signing" title="Permanent link">&para;</a></h2>
+<h3 id="p4-1-unsigned-plugin-warning">P4-1  Unsigned plugin warning<a class="headerlink" href="#p4-1-unsigned-plugin-warning" title="Permanent link">&para;</a></h3>
+<p>Any plugin not shipped as part of the NetSentinel installer or installed from the official
+community index shows a one-time "This plugin runs arbitrary Python code" consent dialog
+with the plugin's file path and size.</p>
+<h3 id="p4-2-official-plugin-signing">P4-2  Official plugin signing<a class="headerlink" href="#p4-2-official-plugin-signing" title="Permanent link">&para;</a></h3>
+<p>Bundled plugins (in <code>plugins/</code>) are SHA-256 hashed at build time and listed in
+<code>data/plugin_hashes.json</code>.  At runtime the hash is verified before loading.  Tampering shows
+a permanent error banner, not silent execution.</p>
+<h3 id="p4-3-restricted-import-list-advisory">P4-3  Restricted import list (advisory)<a class="headerlink" href="#p4-3-restricted-import-list-advisory" title="Permanent link">&para;</a></h3>
+<p>Bundled plugins may declare <code>SAFE_IMPORTS = ["requests", "keyring", "modules.*"]</code>.
+The validator warns (does not block) if the plugin imports anything outside this list.</p>
+<hr />
+<h2 id="test-coverage-plan">Test Coverage Plan<a class="headerlink" href="#test-coverage-plan" title="Permanent link">&para;</a></h2>
+<p>Every item above requires tests.  Priorities:</p>
+<table>
+<thead>
+<tr>
+<th>Test file</th>
+<th>Covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tests/test_plugin_polling_worker.py</code></td>
+<td>In-process load, error emit, timeout, missing file</td>
+</tr>
+<tr>
+<td><code>tests/test_import_bundled.py</code></td>
+<td>AppData copy, PYPI_PACKAGE check, credential flow, blocking live-test</td>
+</tr>
+<tr>
+<td><code>tests/test_plugin_health.py</code></td>
+<td>Success/error counters, circuit-breaker, startup smoke</td>
+</tr>
+<tr>
+<td><code>tests/test_plugin_validator.py</code></td>
+<td><code>_validate_script</code> edge cases, missing fields, bad syntax</td>
+</tr>
+<tr>
+<td><code>tests/test_hub_card_errors.py</code></td>
+<td><code>extra.error</code> routing, pip-install button, auth vs net vs deps</td>
+</tr>
+<tr>
+<td><code>tests/test_plugin_migration.py</code></td>
+<td>Stale <code>_MEI*</code> paths replaced, AppData copy idempotent</td>
+</tr>
+</tbody>
+</table>
+<p>Current gap: <code>workers/plugin_polling_worker.py</code> has <strong>zero tests</strong>.  This is a blocking RULE-T2
+violation.  A worker test must be added before any further plugin changes ship.</p>
+<hr />
+<h2 id="immediate-next-actions-ordered">Immediate Next Actions (ordered)<a class="headerlink" href="#immediate-next-actions-ordered" title="Permanent link">&para;</a></h2>
+<ol>
+<li>[x] <code>tests/test_plugin_polling_worker.py</code> — lifecycle test (RULE-T2 compliance)  ✅ v1.9.45</li>
+<li>[x] P0-3: pip-install action button in <code>plugin_device_page</code> banner  ✅ v1.9.45</li>
+<li>[x] P0-4: fix <code>_NS_ROOT</code> runtime computation  ✅ v1.9.45</li>
+<li>[x] P1-2: blocking live-test before registration completes  ✅ v1.9.45</li>
+<li>[x] P1-3: structured error prefix convention in all bundled plugins  ✅ v1.9.45</li>
+<li>[x] P0-5: startup smoke-check for registered plugins  ✅ v1.9.45</li>
+<li>[x] P1-4: per-plugin health tracking  ✅ v1.9.45</li>
+<li>[x] P2-1: multi-instance support  ✅ v1.9.45</li>
+<li>[x] P3-3: in-app output console (<code>≡ Logs</code> button on HubCard)  ✅ v1.9.46</li>
+<li>[x] P4-1: unsigned plugin warning dialog + consent tracking  ✅ v1.9.46</li>
+<li>
+<p>[x] <code>tests/test_plugin_validator.py</code>, <code>test_plugin_health.py</code>, <code>test_plugin_migration.py</code>, <code>test_hub_card_errors.py</code>  ✅ v1.9.46</p>
+</li>
+<li>
+<p>[x] P3-1: Plugin validator CLI — <code>modules/plugin_tools.py</code>; <code>python -m modules.plugin_tools validate &lt;path&gt;</code> ✅ v1.9.47</p>
+</li>
+<li>[x] P3-2: Plugin template wizard — "⬡ New Plugin" button + 6-field dialog in <code>hardware_integration_page.py</code> ✅ v1.9.47</li>
+<li>[x] P2-3: Plugin icons — <code>icon.png</code> detection in <code>_validate_script</code>; 24×24 QPixmap in HubCard + catalog cards ✅ v1.9.47</li>
+<li>[x] P4-2: Official plugin signing — <code>tools/generate_plugin_hashes.py</code> + <code>data/plugin_hashes.json</code>; runtime hash check in <code>_start_poll_worker_inst</code> ✅ v1.9.47</li>
+<li>[x] P4-3: Restricted import advisory — <code>_DEFAULT_SAFE_IMPORTS</code> check in <code>validate_plugin()</code>; <code>SAFE_IMPORTS</code> override ✅ v1.9.47</li>
+<li>[x] <code>tests/test_import_bundled.py</code> — 28 tests for <code>_validate_script</code>, <code>_path_hash</code>, <code>_instance_id</code>, AppData copy, PYPI check, <code>_classify_error</code> ✅ v1.9.47</li>
+<li>
+<p>[x] <code>tests/test_plugin_tools.py</code> — 23 tests for validator, signature check, CLI ✅ v1.9.47</p>
+</li>
+<li>
+<p>[x] P2-2: Typed CONFIG_SCHEMA — <code>_parse_dict_literal</code> in <code>_validate_script</code>; per-instance <code>hardware/config/&lt;id&gt;</code> QSettings; ⚙ HubCard panel auto-generated from schema; config passed to <code>get_status(config=…)</code> via worker ✅ v1.9.48</p>
+</li>
+<li>[x] P3-5: Plugin bundle format — <code>modules/nspkg.py</code>; <code>unpack_nspkg()</code> + manifest validation; "⬡ Import .nspkg" button in Hardware Hub; <code>tests/test_nspkg.py</code> ✅ v1.9.48</li>
+<li>[x] P3-4: Community plugin index — <code>_CommunityIndexThread</code> + <code>_CommunityDownloadThread</code>; Browse tab in Hardware Hub; SHA-256 verified before install; <code>tests/test_community_index.py</code> ✅ v1.9.48</li>
+</ol>
+<h2 id="remaining">Remaining<a class="headerlink" href="#remaining" title="Permanent link">&para;</a></h2>
+<p><em>All items complete.</em></p>
+<hr />
+<p><em>Plan created 2026-05-29.  Sprint 5 completed 2026-05-29 at v1.9.48.  Plugin ecosystem hardening DONE.</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/ossianericson/netsentinel" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

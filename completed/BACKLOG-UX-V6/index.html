@@ -1,0 +1,1383 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Network Security Scanner — Rogue Device Detector, STP Monitor & ISP Accountability Tool">
+      
+      
+      
+        <link rel="canonical" href="https://ossianericson.github.io/netsentinel/completed/BACKLOG-UX-V6/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>NetSentinel — UX Product Backlog V6 - NetSentinel</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#netsentinel-ux-product-backlog-v6" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="NetSentinel" class="md-header__button md-logo" aria-label="NetSentinel" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            NetSentinel
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              NetSentinel — UX Product Backlog V6
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/ossianericson/netsentinel" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ossianericson/netsentinel
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../contributing/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Contributing
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../networking-guide/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Networking Guide
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../privacy-policy/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Privacy Policy
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../store-submission/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Store Submission
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="NetSentinel" class="md-nav__button md-logo" aria-label="NetSentinel" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    NetSentinel
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/ossianericson/netsentinel" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ossianericson/netsentinel
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../networking-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../privacy-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Privacy Policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../store-submission/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Store Submission
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#product-owner-statement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Product Owner Statement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#section-1-micro-animations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section 1 — Micro-Animations
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Section 1 — Micro-Animations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#anim-1-device-onlineoffline-pulse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ANIM-1 — Device Online/Offline Pulse
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#anim-2-bandwidth-sparkline-live-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ANIM-2 — Bandwidth Sparkline Live Update
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#anim-3-alert-badge-increment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ANIM-3 — Alert Badge Increment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#anim-4-log-hub-new-row-arrival" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ANIM-4 — Log Hub New-Row Arrival
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#anim-5-speed-test-count-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ANIM-5 — Speed Test Count-Up
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#skipped-animations-with-reasons" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Skipped animations — with reasons
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#section-2-general-polish-recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section 2 — General Polish Recommendations
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Section 2 — General Polish Recommendations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#polish-1-semantic-color-system-single-source-of-truth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        POLISH-1 — Semantic Color System (single source of truth)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#polish-2-table-row-density-toggle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        POLISH-2 — Table Row Density Toggle
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#polish-3-empty-states-verify-and-extend-cta-wiring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        POLISH-3 — Empty States: Verify and Extend CTA Wiring
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#polish-4-tooltip-quality-pass" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        POLISH-4 — Tooltip Quality Pass
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#polish-5-first-run-coach-marks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        POLISH-5 — First-Run Coach Marks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#polish-6-value-density-header-bar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        POLISH-6 — Value-Density Header Bar
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#section-3-prioritization-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section 3 — Prioritization Table
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Section 3 — Prioritization Table">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sprint-1-shipped-v1931" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sprint 1 — shipped v1.9.31
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sprint-2-shipped-v1934" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sprint 2 — shipped v1.9.34
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sprint-3-shipped-v1935" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sprint 3 — shipped v1.9.35
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#section-4-implementation-guidance-top-3-priorities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section 4 — Implementation Guidance (Top 3 Priorities)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Section 4 — Implementation Guidance (Top 3 Priorities)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#polish-1-semantic-color-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        POLISH-1 — Semantic Color System
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#anim-1-device-online-pulse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ANIM-1 — Device Online Pulse
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#polish-3-empty-state-widget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        POLISH-3 — Empty State Widget
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#architecture-notes-for-this-session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Architecture notes for this session
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="netsentinel-ux-product-backlog-v6">NetSentinel — UX Product Backlog V6<a class="headerlink" href="#netsentinel-ux-product-backlog-v6" title="Permanent link">&para;</a></h1>
+<h2 id="product-owner-statement">Product Owner Statement<a class="headerlink" href="#product-owner-statement" title="Permanent link">&para;</a></h2>
+<p>V5 verified and polished the flows built across V1–V4. V6 goes one level deeper: making
+NetSentinel feel premium, calm, and delightful for home network enthusiasts — people who
+love watching their network like a beautiful live dashboard.</p>
+<p>Audience: Home users, hobbyists, students (not enterprise).
+Design north star: Apple-level attention to detail + tinkerer-friendly soul.</p>
+<p>Non-negotiables:
+- No clutter
+- Respect "Reduce Motion" OS setting
+- Animations short, subtle, fast
+- Must stay maintainable in Qt/Pythondo all </p>
+<hr />
+<h2 id="section-1-micro-animations">Section 1 — Micro-Animations<a class="headerlink" href="#section-1-micro-animations" title="Permanent link">&para;</a></h2>
+<p>Goal: Identify the handful of moments where motion earns its keep by communicating state
+change, not just looking nice.</p>
+<h3 id="anim-1-device-onlineoffline-pulse">ANIM-1 — Device Online/Offline Pulse<a class="headerlink" href="#anim-1-device-onlineoffline-pulse" title="Permanent link">&para;</a></h3>
+<p><strong>Description</strong>: When a device transitions online → a single soft ripple expands outward
+from its geo-map pin or discovery-table row indicator dot. Offline → the dot fades to grey
+with a gentle opacity drop. No looping.</p>
+<p><strong>Duration</strong>: 400 ms
+<strong>Easing</strong>: <code>QEasingCurve.OutCubic</code></p>
+<p><strong>Justification</strong>: The most meaningful moment in the whole app — a device appearing or
+disappearing. Motion confirms it's real and anchors attention to the right row without
+requiring a color scan.</p>
+<p><strong>Files</strong>: <code>ui/pages/discover_page.py</code>, <code>ui/widgets/</code> (new <code>PulsingDot</code> widget)</p>
+<hr />
+<h3 id="anim-2-bandwidth-sparkline-live-update">ANIM-2 — Bandwidth Sparkline Live Update<a class="headerlink" href="#anim-2-bandwidth-sparkline-live-update" title="Permanent link">&para;</a></h3>
+<p><strong>Description</strong>: When a new data point arrives on the bandwidth graph, the rightmost
+segment slides in from the right edge while old points shift left. Not a full redraw —
+just the leading edge.</p>
+<p><strong>Duration</strong>: 200 ms
+<strong>Easing</strong>: <code>QEasingCurve.Linear</code> (matches data cadence; easing would feel dishonest here)</p>
+<p><strong>Justification</strong>: Without motion, high-throughput moments are invisible unless the user is
+watching. The slide-in makes spikes feel like events rather than column value changes.</p>
+<p><strong>Files</strong>: bandwidth graph widget (painter-level change)</p>
+<hr />
+<h3 id="anim-3-alert-badge-increment">ANIM-3 — Alert Badge Increment<a class="headerlink" href="#anim-3-alert-badge-increment" title="Permanent link">&para;</a></h3>
+<p><strong>Description</strong>: When the alert count on the nav rail increments, the badge does a quick
+scale-up (1.0 → 1.2 → 1.0) — a single "thump." No animation on decrement.</p>
+<p><strong>Duration</strong>: 250 ms
+<strong>Easing</strong>: <code>QEasingCurve.OutBack</code> (slight overshoot gives it physical weight)</p>
+<p><strong>Justification</strong>: The nav rail is peripheral; this creates a small but unmissable gravity
+pull toward unread alerts without a notification sound.</p>
+<p><strong>Files</strong>: <code>ui/dashboard.py</code> (nav rail badge widget)</p>
+<hr />
+<h3 id="anim-4-log-hub-new-row-arrival">ANIM-4 — Log Hub New-Row Arrival<a class="headerlink" href="#anim-4-log-hub-new-row-arrival" title="Permanent link">&para;</a></h3>
+<p><strong>Description</strong>: The newest row in the Log Hub table starts at 60% opacity and fades to
+100% over 300 ms. Only the most recent row animates; older ones don't re-animate on scroll.
+Skip if log velocity &gt; 5 rows/sec to prevent flicker.</p>
+<p><strong>Duration</strong>: 300 ms
+<strong>Easing</strong>: <code>QEasingCurve.OutQuad</code></p>
+<p><strong>Justification</strong>: At normal cadence it separates "just happened" from "already processed."
+At high velocity the animation is suppressed automatically.</p>
+<p><strong>Files</strong>: <code>ui/pages/log_hub_page.py</code></p>
+<hr />
+<h3 id="anim-5-speed-test-count-up">ANIM-5 — Speed Test Count-Up<a class="headerlink" href="#anim-5-speed-test-count-up" title="Permanent link">&para;</a></h3>
+<p><strong>Description</strong>: The speed test result value (e.g. "247 Mbps") counts up from 0 using a
+number tween, synchronized with the circular progress arc sweeping to its final position.</p>
+<p><strong>Duration</strong>: 600 ms
+<strong>Easing</strong>: <code>QEasingCurve.OutExpo</code> (fast start, slow finish — lands with confidence)</p>
+<p><strong>Justification</strong>: Speed test results are inherently satisfying to reveal. The count-up
+makes a 247 Mbps result feel earned, not just printed. This is the one moment in the app
+that benefits from a slightly longer animation.</p>
+<p><strong>Files</strong>: <code>ui/pages/speed_test_page.py</code></p>
+<hr />
+<h3 id="skipped-animations-with-reasons">Skipped animations — with reasons<a class="headerlink" href="#skipped-animations-with-reasons" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Animation</th>
+<th>Why skipped</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Page/nav transition slide</td>
+<td>NetSentinel is a utility. Page switches are purposeful; sliding pages make users feel like they're waiting for content that's already rendered.</td>
+</tr>
+<tr>
+<td>Settings panel open/close</td>
+<td>Settings are modal utility. Animation here is pure noise.</td>
+</tr>
+<tr>
+<td>Geo-map zoom animation</td>
+<td>The geo canvas already handles this; layering another animation system on top risks jitter and fights the painter loop.</td>
+</tr>
+<tr>
+<td>Protocol diagram build-up on load</td>
+<td>The protocol visualizer is already animated during operation. An intro animation adds latency to a feature users open for information, not spectacle.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="section-2-general-polish-recommendations">Section 2 — General Polish Recommendations<a class="headerlink" href="#section-2-general-polish-recommendations" title="Permanent link">&para;</a></h2>
+<p>Goal: Fix the details that make the difference between "good app" and "app I trust with
+my network."</p>
+<h3 id="polish-1-semantic-color-system-single-source-of-truth">POLISH-1 — Semantic Color System (single source of truth)<a class="headerlink" href="#polish-1-semantic-color-system-single-source-of-truth" title="Permanent link">&para;</a></h3>
+<p><strong>Problem</strong>: Device health, alert severity, and signal strength all use slightly different
+red/yellow/green values sourced from different places.</p>
+<p><strong>Fix</strong>: Consolidate into one <code>ui/theme.py</code> token dict:
+<code>COLOR_GOOD</code>, <code>COLOR_WARN</code>, <code>COLOR_CRITICAL</code>, <code>COLOR_OFFLINE</code>, <code>COLOR_NEUTRAL</code>.
+Wire every widget through it. Makes dark-mode and high-contrast support a one-file change
+later.</p>
+<p><strong>Why it matters</strong>: Users unconsciously learn color = meaning. Inconsistent reds erode
+trust in alerts.</p>
+<p><strong>Files</strong>: new <code>ui/theme.py</code>; audit all widgets for hardcoded color strings</p>
+<hr />
+<h3 id="polish-2-table-row-density-toggle">POLISH-2 — Table Row Density Toggle<a class="headerlink" href="#polish-2-table-row-density-toggle" title="Permanent link">&para;</a></h3>
+<p><strong>Problem</strong>: No way for users to control information density — one size fits nobody
+perfectly.</p>
+<p><strong>Fix</strong>: Add a compact/comfortable toggle (⊟/⊞ icon in table toolbars). Comfortable = 36px
+rows with subtle dividers. Compact = 24px rows, no dividers, monospace values. Store
+preference in QSettings per-table.</p>
+<p><strong>Why it matters</strong>: A student on a 13" laptop needs compact. A hobbyist on a 27" monitor
+loves breathing room.</p>
+<p><strong>Files</strong>: shared table toolbar widget; each data table page</p>
+<hr />
+<h3 id="polish-3-empty-states-verify-and-extend-cta-wiring">POLISH-3 — Empty States: Verify and Extend CTA Wiring<a class="headerlink" href="#polish-3-empty-states-verify-and-extend-cta-wiring" title="Permanent link">&para;</a></h3>
+<p><strong>Note</strong>: V5 POLISH-10 already added context sentences to the 6 primary empty states.
+V2 EMPTY-1 added the base empty state pattern. This item is scoped to:
+1. Verify POLISH-10 context sentences are present in all 6 locations
+2. Confirm CTA buttons are wired to actual actions (not just rendered)
+3. Add directed empty states to any pages still showing a blank table</p>
+<p><strong>Pattern</strong>: SVG icon + one-line label + context sentence + single action CTA.</p>
+<p><strong>Files</strong>: <code>ui/dashboard.py</code>, respective page files where <code>_empty_state_widget()</code> is built</p>
+<hr />
+<h3 id="polish-4-tooltip-quality-pass">POLISH-4 — Tooltip Quality Pass<a class="headerlink" href="#polish-4-tooltip-quality-pass" title="Permanent link">&para;</a></h3>
+<p><strong>Problem</strong>: Most tooltips show raw property names or nothing.</p>
+<p><strong>Fix</strong>: Replace with bold label + one plain-English sentence. For technical values (RSRP,
+SNR, TTL), add a parenthetical like "(higher is better)" or "(normal: &lt; 5ms)". Cap at
+200 chars. Set <code>setToolTipDuration(4000)</code>.</p>
+<p>Start with: discovery page + log hub + modem page (highest technical density).</p>
+<p><strong>Why it matters</strong>: Highest-leverage improvement for new users. Teaches the app without
+a manual. ~1 hour per screen.</p>
+<p><strong>Files</strong>: <code>ui/pages/discover_page.py</code>, <code>ui/pages/log_hub_page.py</code>, <code>ui/pages/modem_page.py</code></p>
+<hr />
+<h3 id="polish-5-first-run-coach-marks">POLISH-5 — First-Run Coach Marks<a class="headerlink" href="#polish-5-first-run-coach-marks" title="Permanent link">&para;</a></h3>
+<p><strong>Note</strong>: V5 AUDIT-1 verified the first-run flow works end-to-end. This item adds
+discoverability UI on top of that verified flow.</p>
+<p><strong>Problem</strong>: New users stare at an empty map and close the app. The first-run flow fires
+but doesn't explain what they're looking at.</p>
+<p><strong>Fix</strong>: Three overlapping coach marks (semi-transparent highlight + callout bubble),
+firing once on first launch, keyed to <code>QSettings("onboarding_v6_done")</code>.
+- Screen 1: geo map — "Your network, on a map."
+- Screen 2: nav rail discovery item
+- Screen 3: alert bell</p>
+<p>Each has X and "Got it →" button. Not a wizard — dismissible at any point.</p>
+<p><strong>Files</strong>: new <code>ui/widgets/coach_mark.py</code>; <code>ui/dashboard.py</code> (first-launch trigger)</p>
+<hr />
+<h3 id="polish-6-value-density-header-bar">POLISH-6 — Value-Density Header Bar<a class="headerlink" href="#polish-6-value-density-header-bar" title="Permanent link">&para;</a></h3>
+<p><strong>Problem</strong>: Page headers use 60–80px of vertical real estate on every screen for a title
+and whitespace.</p>
+<p><strong>Fix</strong>: Replace with a slim 40px bar: page title left-aligned in font-weight 600, and
+2–3 live summary chips right-aligned (e.g. "12 devices · 2 alerts · 94 Mbps up"). Chips
+update in place. 1px bottom separator in surface color, no border box.</p>
+<p><strong>Why it matters</strong>: Makes every page feel information-rich the moment it loads.</p>
+<p><strong>Files</strong>: shared header bar widget; each page that currently has a large title header</p>
+<hr />
+<h2 id="section-3-prioritization-table">Section 3 — Prioritization Table<a class="headerlink" href="#section-3-prioritization-table" title="Permanent link">&para;</a></h2>
+<p>Goal: Give the team a clear sprint path that delivers visible wins fast.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Impact</th>
+<th>Effort</th>
+<th>Status</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POLISH-1 — Semantic color system</td>
+<td>High</td>
+<td>Low</td>
+<td>✅ v1.9.31</td>
+<td><code>ui/theme.py</code> — <code>status_color()</code> + <code>_reduce_motion()</code> backed by <code>ui/styles</code></td>
+</tr>
+<tr>
+<td>POLISH-3 — Empty states verify+extend</td>
+<td>High</td>
+<td>Low</td>
+<td>✅ v1.9.31</td>
+<td>All 6 V5 surfaces verified; log hub empty state added</td>
+</tr>
+<tr>
+<td>POLISH-4 — Tooltip quality pass</td>
+<td>High</td>
+<td>Low</td>
+<td>✅ v1.9.31</td>
+<td>inventory column headers + filter checkboxes; log hub source chips</td>
+</tr>
+<tr>
+<td>ANIM-1 — Device pulse</td>
+<td>High</td>
+<td>Med</td>
+<td>✅ v1.9.31</td>
+<td><code>PulsingDot</code> widget; pulses on new JOINED/UP/RECOVERED in inventory</td>
+</tr>
+<tr>
+<td>ANIM-4 — Log Hub row fade</td>
+<td>Low</td>
+<td>Low</td>
+<td>✅ v1.9.31</td>
+<td>60→100% over 300 ms; skipped at &gt;5 rows/sec or reduce-motion</td>
+</tr>
+<tr>
+<td>POLISH-6 — Value-density header</td>
+<td>Med</td>
+<td>Low</td>
+<td>✅ v1.9.34</td>
+<td><code>PageHeaderBar</code> widget; 17 pages updated; 40px bar replaces title+subtitle</td>
+</tr>
+<tr>
+<td>ANIM-5 — Speed test count-up</td>
+<td>Med</td>
+<td>Low</td>
+<td>✅ v1.9.34</td>
+<td><code>_start_tile_count_up</code>; 600 ms OutExpo; skips at reduce-motion</td>
+</tr>
+<tr>
+<td>POLISH-5 — First-run coach marks</td>
+<td>High</td>
+<td>Med</td>
+<td>✅ v1.9.34</td>
+<td><code>CoachMarkChain</code>; 3 marks; keyed to <code>onboarding_v6_done</code></td>
+</tr>
+<tr>
+<td>ANIM-3 — Alert badge thump</td>
+<td>Low</td>
+<td>Low</td>
+<td>✅ v1.9.34</td>
+<td><code>_RailButton.badgeScale</code> pyqtProperty; 250 ms OutBack; on count increase only</td>
+</tr>
+<tr>
+<td>POLISH-2 — Table density toggle</td>
+<td>Med</td>
+<td>Med</td>
+<td>✅ v1.9.35</td>
+<td><code>DensityToggle</code> widget; 5 tables: Devices, Connections, CVE, Log Hub, DHCP</td>
+</tr>
+<tr>
+<td>ANIM-2 — Bandwidth sparkline slide</td>
+<td>Med</td>
+<td>Med</td>
+<td>✅ v1.9.35</td>
+<td>4-frame 200 ms xlim slide via QTimer; reduce-motion gate</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sprint-1-shipped-v1931">Sprint 1 — shipped v1.9.31<a class="headerlink" href="#sprint-1-shipped-v1931" title="Permanent link">&para;</a></h3>
+<ol>
+<li>✅ POLISH-1 — Semantic color system</li>
+<li>✅ POLISH-3 — Empty states verify+extend</li>
+<li>✅ POLISH-4 — Tooltip pass (inventory + log hub)</li>
+<li>✅ ANIM-1 — Device pulse</li>
+<li>✅ ANIM-4 — Log Hub row fade (added to sprint)</li>
+</ol>
+<h3 id="sprint-2-shipped-v1934">Sprint 2 — shipped v1.9.34<a class="headerlink" href="#sprint-2-shipped-v1934" title="Permanent link">&para;</a></h3>
+<ol>
+<li>✅ POLISH-6 — Value-density header bar — <code>PageHeaderBar</code> widget; 17 pages</li>
+<li>✅ ANIM-5 — Speed test count-up — <code>QVariantAnimation</code> on download + upload tiles</li>
+<li>✅ POLISH-5 — First-run coach marks — <code>CoachMarkChain</code>; 3 overlays</li>
+<li>✅ ANIM-3 — Alert badge thump — <code>_RailButton.badgeScale</code> on count increase</li>
+</ol>
+<h3 id="sprint-3-shipped-v1935">Sprint 3 — shipped v1.9.35<a class="headerlink" href="#sprint-3-shipped-v1935" title="Permanent link">&para;</a></h3>
+<ol>
+<li>✅ POLISH-2 — Table density toggle — <code>DensityToggle</code> widget; 5 tables (Devices, Connections, CVE, Log Hub, DHCP); compact=24px / comfortable=36px; persisted per-table in QSettings</li>
+<li>✅ ANIM-2 — Bandwidth sparkline slide — 4-frame 200 ms xlim animation via QTimer; fires on live <code>_on_stats</code> only; reduce-motion gate</li>
+</ol>
+<p><strong>BACKLOG-UX-V6 COMPLETE — all 11 items shipped</strong></p>
+<hr />
+<h2 id="section-4-implementation-guidance-top-3-priorities">Section 4 — Implementation Guidance (Top 3 Priorities)<a class="headerlink" href="#section-4-implementation-guidance-top-3-priorities" title="Permanent link">&para;</a></h2>
+<p>Goal: Give the developer working code patterns they can drop in without architecture
+decisions.</p>
+<hr />
+<h3 id="polish-1-semantic-color-system">POLISH-1 — Semantic Color System<a class="headerlink" href="#polish-1-semantic-color-system" title="Permanent link">&para;</a></h3>
+<p>Create <code>ui/theme.py</code> as the single color authority:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># ui/theme.py</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">PyQt6.QtGui</span><span class="w"> </span><span class="kn">import</span> <span class="n">QColor</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">COLORS</span> <span class="o">=</span> <span class="p">{</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="s2">&quot;good&quot;</span><span class="p">:</span>     <span class="n">QColor</span><span class="p">(</span><span class="s2">&quot;#34C759&quot;</span><span class="p">),</span>   <span class="c1"># Apple system green</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="s2">&quot;warn&quot;</span><span class="p">:</span>     <span class="n">QColor</span><span class="p">(</span><span class="s2">&quot;#FF9F0A&quot;</span><span class="p">),</span>   <span class="c1"># Apple system orange</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="s2">&quot;critical&quot;</span><span class="p">:</span> <span class="n">QColor</span><span class="p">(</span><span class="s2">&quot;#FF3B30&quot;</span><span class="p">),</span>   <span class="c1"># Apple system red</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="s2">&quot;offline&quot;</span><span class="p">:</span>  <span class="n">QColor</span><span class="p">(</span><span class="s2">&quot;#8E8E93&quot;</span><span class="p">),</span>   <span class="c1"># Apple system grey</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="s2">&quot;neutral&quot;</span><span class="p">:</span>  <span class="n">QColor</span><span class="p">(</span><span class="s2">&quot;#636366&quot;</span><span class="p">),</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="s2">&quot;surface&quot;</span><span class="p">:</span>  <span class="n">QColor</span><span class="p">(</span><span class="s2">&quot;#1C1C1E&quot;</span><span class="p">),</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="s2">&quot;surface2&quot;</span><span class="p">:</span> <span class="n">QColor</span><span class="p">(</span><span class="s2">&quot;#2C2C2E&quot;</span><span class="p">),</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="s2">&quot;separator&quot;</span><span class="p">:</span><span class="n">QColor</span><span class="p">(</span><span class="s2">&quot;#38383A&quot;</span><span class="p">),</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="p">}</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="k">def</span><span class="w"> </span><span class="nf">status_color</span><span class="p">(</span><span class="n">status</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QColor</span><span class="p">:</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Map device/alert status string → semantic QColor.&quot;&quot;&quot;</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>    <span class="k">return</span> <span class="n">COLORS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">status</span><span class="o">.</span><span class="n">lower</span><span class="p">(),</span> <span class="n">COLORS</span><span class="p">[</span><span class="s2">&quot;neutral&quot;</span><span class="p">])</span>
+</code></pre></div>
+<p>Usage in any widget:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ui.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">status_color</span><span class="p">,</span> <span class="n">COLORS</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">indicator</span><span class="o">.</span><span class="n">setStyleSheet</span><span class="p">(</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="sa">f</span><span class="s2">&quot;background: </span><span class="si">{</span><span class="n">status_color</span><span class="p">(</span><span class="n">device</span><span class="o">.</span><span class="n">status</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">()</span><span class="si">}</span><span class="s2">; border-radius: 5px;&quot;</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="p">)</span>
+</code></pre></div>
+<p>For dark/light mode later: swap the COLORS dict at startup based on
+<code>QApplication.palette().window().color().lightness()</code> — no other code changes needed.</p>
+<hr />
+<h3 id="anim-1-device-online-pulse">ANIM-1 — Device Online Pulse<a class="headerlink" href="#anim-1-device-online-pulse" title="Permanent link">&para;</a></h3>
+<p>Add a <code>PulsingDot</code> widget to <code>ui/widgets/pulsing_dot.py</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># ui/widgets/pulsing_dot.py</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">PyQt6.QtCore</span><span class="w"> </span><span class="kn">import</span> <span class="n">QPropertyAnimation</span><span class="p">,</span> <span class="n">QEasingCurve</span><span class="p">,</span> <span class="n">pyqtProperty</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">PyQt6.QtWidgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">QLabel</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">class</span><span class="w"> </span><span class="nc">PulsingDot</span><span class="p">(</span><span class="n">QLabel</span><span class="p">):</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Status dot that plays a single pulse on state change.&quot;&quot;&quot;</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">parent</span><span class="p">)</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">setFixedSize</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_opacity</span> <span class="o">=</span> <span class="mf">1.0</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_current_color</span> <span class="o">=</span> <span class="kc">None</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_anim</span> <span class="o">=</span> <span class="n">QPropertyAnimation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="sa">b</span><span class="s2">&quot;opacity&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_anim</span><span class="o">.</span><span class="n">setDuration</span><span class="p">(</span><span class="mi">400</span><span class="p">)</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_anim</span><span class="o">.</span><span class="n">setEasingCurve</span><span class="p">(</span><span class="n">QEasingCurve</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">OutCubic</span><span class="p">)</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>    <span class="nd">@pyqtProperty</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">opacity</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_opacity</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>    <span class="nd">@opacity</span><span class="o">.</span><span class="n">setter</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">opacity</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_opacity</span> <span class="o">=</span> <span class="n">value</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_current_color</span><span class="p">:</span>
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>            <span class="n">color</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_current_color</span><span class="o">.</span><span class="n">name</span><span class="p">()</span>
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">setStyleSheet</span><span class="p">(</span>
+<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>                <span class="sa">f</span><span class="s2">&quot;background:</span><span class="si">{</span><span class="n">color</span><span class="si">}</span><span class="s2">; border-radius:5px; opacity:</span><span class="si">{</span><span class="n">value</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">;&quot;</span>
+<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>            <span class="p">)</span>
+<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>
+<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">set_status</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">status</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">animate</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">):</span>
+<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a>        <span class="kn">from</span><span class="w"> </span><span class="nn">ui.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">status_color</span>
+<a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_current_color</span> <span class="o">=</span> <span class="n">status_color</span><span class="p">(</span><span class="n">status</span><span class="p">)</span>
+<a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">setStyleSheet</span><span class="p">(</span>
+<a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a>            <span class="sa">f</span><span class="s2">&quot;background:</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_current_color</span><span class="o">.</span><span class="n">name</span><span class="p">()</span><span class="si">}</span><span class="s2">; border-radius:5px;&quot;</span>
+<a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a>        <span class="p">)</span>
+<a id="__codelineno-2-36" name="__codelineno-2-36" href="#__codelineno-2-36"></a>        <span class="k">if</span> <span class="n">animate</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">_reduce_motion</span><span class="p">():</span>
+<a id="__codelineno-2-37" name="__codelineno-2-37" href="#__codelineno-2-37"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">_anim</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
+<a id="__codelineno-2-38" name="__codelineno-2-38" href="#__codelineno-2-38"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">_anim</span><span class="o">.</span><span class="n">setStartValue</span><span class="p">(</span><span class="mf">1.4</span><span class="p">)</span>
+<a id="__codelineno-2-39" name="__codelineno-2-39" href="#__codelineno-2-39"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">_anim</span><span class="o">.</span><span class="n">setEndValue</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
+<a id="__codelineno-2-40" name="__codelineno-2-40" href="#__codelineno-2-40"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">_anim</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+<a id="__codelineno-2-41" name="__codelineno-2-41" href="#__codelineno-2-41"></a>
+<a id="__codelineno-2-42" name="__codelineno-2-42" href="#__codelineno-2-42"></a>
+<a id="__codelineno-2-43" name="__codelineno-2-43" href="#__codelineno-2-43"></a><span class="k">def</span><span class="w"> </span><span class="nf">_reduce_motion</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<a id="__codelineno-2-44" name="__codelineno-2-44" href="#__codelineno-2-44"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">PyQt6.QtWidgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">QApplication</span>
+<a id="__codelineno-2-45" name="__codelineno-2-45" href="#__codelineno-2-45"></a>    <span class="n">hints</span> <span class="o">=</span> <span class="n">QApplication</span><span class="o">.</span><span class="n">styleHints</span><span class="p">()</span>
+<a id="__codelineno-2-46" name="__codelineno-2-46" href="#__codelineno-2-46"></a>    <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">hints</span><span class="p">,</span> <span class="s2">&quot;isReduceMotionPreferred&quot;</span><span class="p">):</span>
+<a id="__codelineno-2-47" name="__codelineno-2-47" href="#__codelineno-2-47"></a>        <span class="k">return</span> <span class="n">hints</span><span class="o">.</span><span class="n">isReduceMotionPreferred</span><span class="p">()</span>
+<a id="__codelineno-2-48" name="__codelineno-2-48" href="#__codelineno-2-48"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">PyQt6.QtCore</span><span class="w"> </span><span class="kn">import</span> <span class="n">QSettings</span>
+<a id="__codelineno-2-49" name="__codelineno-2-49" href="#__codelineno-2-49"></a>    <span class="k">return</span> <span class="n">QSettings</span><span class="p">()</span><span class="o">.</span><span class="n">value</span><span class="p">(</span><span class="s2">&quot;accessibility/reduce_motion&quot;</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="polish-3-empty-state-widget">POLISH-3 — Empty State Widget<a class="headerlink" href="#polish-3-empty-state-widget" title="Permanent link">&para;</a></h3>
+<p>One reusable component for any page that shows a blank table:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># ui/widgets/empty_state.py</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">PyQt6.QtWidgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">QWidget</span><span class="p">,</span> <span class="n">QVBoxLayout</span><span class="p">,</span> <span class="n">QLabel</span><span class="p">,</span> <span class="n">QPushButton</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">PyQt6.QtCore</span><span class="w"> </span><span class="kn">import</span> <span class="n">Qt</span><span class="p">,</span> <span class="n">pyqtSignal</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">PyQt6.QtGui</span><span class="w"> </span><span class="kn">import</span> <span class="n">QIcon</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="k">class</span><span class="w"> </span><span class="nc">EmptyState</span><span class="p">(</span><span class="n">QWidget</span><span class="p">):</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="n">action_clicked</span> <span class="o">=</span> <span class="n">pyqtSignal</span><span class="p">()</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">icon_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">message</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">context</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>                 <span class="n">cta</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">parent</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">parent</span><span class="p">)</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>        <span class="n">layout</span> <span class="o">=</span> <span class="n">QVBoxLayout</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>        <span class="n">layout</span><span class="o">.</span><span class="n">setAlignment</span><span class="p">(</span><span class="n">Qt</span><span class="o">.</span><span class="n">AlignmentFlag</span><span class="o">.</span><span class="n">AlignCenter</span><span class="p">)</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>        <span class="n">layout</span><span class="o">.</span><span class="n">setSpacing</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>
+<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>        <span class="n">icon_lbl</span> <span class="o">=</span> <span class="n">QLabel</span><span class="p">()</span>
+<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>        <span class="n">icon_lbl</span><span class="o">.</span><span class="n">setPixmap</span><span class="p">(</span><span class="n">QIcon</span><span class="p">(</span><span class="n">icon_path</span><span class="p">)</span><span class="o">.</span><span class="n">pixmap</span><span class="p">(</span><span class="mi">48</span><span class="p">,</span> <span class="mi">48</span><span class="p">))</span>
+<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>        <span class="n">icon_lbl</span><span class="o">.</span><span class="n">setAlignment</span><span class="p">(</span><span class="n">Qt</span><span class="o">.</span><span class="n">AlignmentFlag</span><span class="o">.</span><span class="n">AlignCenter</span><span class="p">)</span>
+<a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>
+<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a>        <span class="n">msg_lbl</span> <span class="o">=</span> <span class="n">QLabel</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+<a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a>        <span class="n">msg_lbl</span><span class="o">.</span><span class="n">setAlignment</span><span class="p">(</span><span class="n">Qt</span><span class="o">.</span><span class="n">AlignmentFlag</span><span class="o">.</span><span class="n">AlignCenter</span><span class="p">)</span>
+<a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a>        <span class="n">msg_lbl</span><span class="o">.</span><span class="n">setStyleSheet</span><span class="p">(</span><span class="s2">&quot;color: #FFFFFF; font-size: 14px; font-weight: 600;&quot;</span><span class="p">)</span>
+<a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a>
+<a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a>        <span class="n">layout</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="n">icon_lbl</span><span class="p">)</span>
+<a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a>        <span class="n">layout</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="n">msg_lbl</span><span class="p">)</span>
+<a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a>
+<a id="__codelineno-3-27" name="__codelineno-3-27" href="#__codelineno-3-27"></a>        <span class="k">if</span> <span class="n">context</span><span class="p">:</span>
+<a id="__codelineno-3-28" name="__codelineno-3-28" href="#__codelineno-3-28"></a>            <span class="n">ctx_lbl</span> <span class="o">=</span> <span class="n">QLabel</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
+<a id="__codelineno-3-29" name="__codelineno-3-29" href="#__codelineno-3-29"></a>            <span class="n">ctx_lbl</span><span class="o">.</span><span class="n">setAlignment</span><span class="p">(</span><span class="n">Qt</span><span class="o">.</span><span class="n">AlignmentFlag</span><span class="o">.</span><span class="n">AlignCenter</span><span class="p">)</span>
+<a id="__codelineno-3-30" name="__codelineno-3-30" href="#__codelineno-3-30"></a>            <span class="n">ctx_lbl</span><span class="o">.</span><span class="n">setStyleSheet</span><span class="p">(</span><span class="s2">&quot;color: #8E8E93; font-size: 13px;&quot;</span><span class="p">)</span>
+<a id="__codelineno-3-31" name="__codelineno-3-31" href="#__codelineno-3-31"></a>            <span class="n">layout</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="n">ctx_lbl</span><span class="p">)</span>
+<a id="__codelineno-3-32" name="__codelineno-3-32" href="#__codelineno-3-32"></a>
+<a id="__codelineno-3-33" name="__codelineno-3-33" href="#__codelineno-3-33"></a>        <span class="k">if</span> <span class="n">cta</span><span class="p">:</span>
+<a id="__codelineno-3-34" name="__codelineno-3-34" href="#__codelineno-3-34"></a>            <span class="n">btn</span> <span class="o">=</span> <span class="n">QPushButton</span><span class="p">(</span><span class="n">cta</span><span class="p">)</span>
+<a id="__codelineno-3-35" name="__codelineno-3-35" href="#__codelineno-3-35"></a>            <span class="n">btn</span><span class="o">.</span><span class="n">setStyleSheet</span><span class="p">(</span>
+<a id="__codelineno-3-36" name="__codelineno-3-36" href="#__codelineno-3-36"></a>                <span class="s2">&quot;QPushButton { background: transparent; color: #0A84FF; &quot;</span>
+<a id="__codelineno-3-37" name="__codelineno-3-37" href="#__codelineno-3-37"></a>                <span class="s2">&quot;border: none; font-size: 13px; } &quot;</span>
+<a id="__codelineno-3-38" name="__codelineno-3-38" href="#__codelineno-3-38"></a>                <span class="s2">&quot;QPushButton:hover { text-decoration: underline; }&quot;</span>
+<a id="__codelineno-3-39" name="__codelineno-3-39" href="#__codelineno-3-39"></a>            <span class="p">)</span>
+<a id="__codelineno-3-40" name="__codelineno-3-40" href="#__codelineno-3-40"></a>            <span class="n">btn</span><span class="o">.</span><span class="n">clicked</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">action_clicked</span><span class="p">)</span>
+<a id="__codelineno-3-41" name="__codelineno-3-41" href="#__codelineno-3-41"></a>            <span class="n">layout</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="n">btn</span><span class="p">)</span>
+</code></pre></div>
+<p>Usage (stacked behind the table, shown when model is empty):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="bp">self</span><span class="o">.</span><span class="n">_empty</span> <span class="o">=</span> <span class="n">EmptyState</span><span class="p">(</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="s2">&quot;assets/icons/devices.svg&quot;</span><span class="p">,</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="s2">&quot;No devices found yet.&quot;</span><span class="p">,</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="s2">&quot;Your network devices will appear here after a scan.&quot;</span><span class="p">,</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="s2">&quot;Start a scan →&quot;</span><span class="p">,</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="p">)</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="bp">self</span><span class="o">.</span><span class="n">_empty</span><span class="o">.</span><span class="n">action_clicked</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_on_start_scan</span><span class="p">)</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="bp">self</span><span class="o">.</span><span class="n">_stack</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_empty</span><span class="p">)</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="bp">self</span><span class="o">.</span><span class="n">_stack</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_table</span><span class="p">)</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="c1"># Switch based on data:</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="bp">self</span><span class="o">.</span><span class="n">_stack</span><span class="o">.</span><span class="n">setCurrentWidget</span><span class="p">(</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">_empty</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_model</span><span class="o">.</span><span class="n">rowCount</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">_table</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h2 id="architecture-notes-for-this-session">Architecture notes for this session<a class="headerlink" href="#architecture-notes-for-this-session" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Start with POLISH-1 (semantic color system) — it unblocks all other visual work.</li>
+<li>POLISH-3 empty state audit: check all 6 surfaces from V5 POLISH-10 before adding new ones.</li>
+<li>ANIM-1 through ANIM-5: all must check <code>_reduce_motion()</code> before starting any animation.</li>
+<li>No new pages or nav entries this session — V6 is purely feel, not features.</li>
+<li>If POLISH-5 (coach marks) scope feels large, descope to a single coach mark on the geo
+  map only and carry the rest to V7.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/ossianericson/netsentinel" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

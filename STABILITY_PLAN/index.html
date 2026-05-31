@@ -1,0 +1,3489 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Network Security Scanner — Rogue Device Detector, STP Monitor & ISP Accountability Tool">
+      
+      
+      
+        <link rel="canonical" href="https://ossianericson.github.io/netsentinel/STABILITY_PLAN/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>NetSentinel — Stability & Architecture Health Plan - NetSentinel</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#netsentinel-stability-architecture-health-plan" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="NetSentinel" class="md-header__button md-logo" aria-label="NetSentinel" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            NetSentinel
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              NetSentinel — Stability &amp; Architecture Health Plan
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/ossianericson/netsentinel" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ossianericson/netsentinel
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../contributing/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Contributing
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../networking-guide/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Networking Guide
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../privacy-policy/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Privacy Policy
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../store-submission/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Store Submission
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="NetSentinel" class="md-nav__button md-logo" aria-label="NetSentinel" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    NetSentinel
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/ossianericson/netsentinel" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ossianericson/netsentinel
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../networking-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../privacy-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Privacy Policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../store-submission/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Store Submission
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#current-state-audit-as-of-v1954" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Current State Audit (as of v1.9.54)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Current State Audit (as of v1.9.54)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#finding-1-test-suite-crashes-mid-run-blocker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding 1 — Test suite crashes mid-run (blocker)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#finding-2-dashboardpy-is-ungovernable-12269-lines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding 2 — dashboard.py is ungovernable (12,269 lines)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#finding-3-multiple-module-layer-files-violate-rule-ah1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding 3 — Multiple module-layer files violate RULE-AH1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#finding-4-multiple-ui-page-files-are-over-limit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding 4 — Multiple UI page files are over limit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#finding-5-four-codeql-alerts-required-hotfixes-in-v1953v1954" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding 5 — Four CodeQL alerts required hotfixes in v1.9.53–v1.9.54
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#finding-6-worker-lifecycle-tests-are-incomplete-rule-t2-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding 6 — Worker lifecycle tests are incomplete (RULE-T2 audit)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#post-sprint-4-re-audit-v1959-2026-05-30" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Post-Sprint-4 Re-Audit (v1.9.59, 2026-05-30)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Post-Sprint-4 Re-Audit (v1.9.59, 2026-05-30)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#finding-7-dashboardpy-decomposition-is-only-18-complete-13483-10046-lines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding 7 — dashboard.py decomposition is only 18% complete (13,483 → 10,046 lines)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#finding-8-known_large_ui_files-budget-for-dashboardpy-is-stale-and-permits-re-growth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding 8 — KNOWN_LARGE_UI_FILES budget for dashboard.py is stale and permits re-growth
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#finding-9-sprint-4-created-untracked-large-new-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding 9 — Sprint 4 created untracked large new files
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#finding-10-s3-3-and-s1-3-are-only-partial-their-targets-remain-incomplete" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding 10 — S3-3 and S1-3 are only partial — their targets remain incomplete
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#finding-11-19-of-22-workers-have-no-lifecycle-test-rule-t2-unchanged-since-original-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding 11 — 19 of 22 workers have no lifecycle test (RULE-T2, unchanged since original audit)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#finding-12-five-large-ui-pages-are-untracked-and-growing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding 12 — Five large UI pages are untracked and growing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#finding-13-mock-patch-location-drift-is-a-future-test-fragility-risk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding 13 — Mock patch location drift is a future test fragility risk
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#s0-fix-the-test-suite-crash-must-do-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S0 — Fix the Test Suite Crash (must do first)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="S0 — Fix the Test Suite Crash (must do first)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#s0-1-identify-and-isolate-the-qt-heap-corruption-trigger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S0-1 Identify and isolate the Qt-heap-corruption trigger
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s0-2-session-scoped-qapplication-fixture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S0-2 Session-scoped QApplication fixture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s0-3-testsconftestpy-qsettings-isolation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S0-3 tests/conftest.py QSettings isolation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s0-4-full-suite-green-gate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S0-4 Full-suite green gate
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#s1-split-dashboardpy-critical-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S1 — Split dashboard.py (Critical Architecture)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="S1 — Split dashboard.py (Critical Architecture)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#s1-1-extract-uinav-package" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S1-1 Extract ui/nav/ package
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s1-2-extract-scan-result-wiring-to-uiscan_wiringpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S1-2 Extract scan-result wiring to ui/scan_wiring.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s1-3-extract-help-panel-to-uihelppy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S1-3 Extract help panel to ui/help.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s1-4-update-test_module_locpy-to-track-dashboard-size" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S1-4 Update test_module_loc.py to track dashboard size
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#s2-split-oversize-modules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S2 — Split Oversize Modules
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="S2 — Split Oversize Modules">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#s2-1-split-modulesmetric_storepy-1522-600" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S2-1 Split modules/metric_store.py (1,522 → ≤600)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s2-2-split-modulesreport_exporterpy-1108-600" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S2-2 Split modules/report_exporter.py (1,108 → ≤600)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s2-3-split-modulesutilspy-939-600" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S2-3 Split modules/utils.py (939 → ≤600)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s2-4-add-teststest_metric_store_schemapy-and-teststest_metric_store_iopy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S2-4 Add tests/test_metric_store_schema.py and tests/test_metric_store_io.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#s3-split-oversize-ui-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S3 — Split Oversize UI Pages
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="S3 — Split Oversize UI Pages">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#s3-1-extract-hubcard-to-uiwidgetshub_cardpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S3-1 Extract HubCard to ui/widgets/hub_card.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s3-2-extract-overviewtile-and-tile-layout-to-uiwidgetsoverview_tilepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S3-2 Extract OverviewTile and tile layout to ui/widgets/overview_tile.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s3-3-extract-home-page-sections-to-uiwidgetshome_widgetspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S3-3 Extract home-page sections to ui/widgets/home_widgets.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s3-4-update-test_module_locpy-to-remove-exemptions-post-split" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S3-4 Update test_module_loc.py to remove exemptions post-split
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#s4-codeql-prevention-infrastructure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S4 — CodeQL Prevention Infrastructure
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="S4 — CodeQL Prevention Infrastructure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#s4-1-teststest_codeql_preventionpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S4-1 tests/test_codeql_prevention.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s4-2-pre-commit-hook-entry-in-claudemd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S4-2 Pre-commit hook entry in CLAUDE.md
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#s5-worker-lifecycle-audit-rule-t2-completion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S5 — Worker Lifecycle Audit (RULE-T2 Completion)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="S5 — Worker Lifecycle Audit (RULE-T2 Completion)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#s5-1-enumerate-all-workers-and-cross-reference-against-test-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S5-1 Enumerate all workers and cross-reference against test coverage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s5-2-teststest_worker_lifecycle_fullpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S5-2 tests/test_worker_lifecycle_full.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s5-3-_running-flag-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S5-3 _running flag audit
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#s6-metricstore-health" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S6 — MetricStore Health
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="S6 — MetricStore Health">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#s6-1-wal-file-growth-guard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S6-1 WAL file growth guard
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s6-2-vacuum-on-schema-upgrade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S6-2 VACUUM on schema upgrade
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s6-3-connection-timeout-busy-handler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S6-3 Connection timeout / busy handler
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s6-4-teststest_metric_store_concurrencypy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S6-4 tests/test_metric_store_concurrency.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#s7-application-startup-reliability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S7 — Application Startup Reliability
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="S7 — Application Startup Reliability">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#s7-1-lazy-import-expensive-optional-modules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S7-1 Lazy-import expensive optional modules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s7-2-startup-profiling-fixture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S7-2 Startup profiling fixture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s7-3-netsentinel_debuglog-rotation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S7-3 netsentinel_debug.log rotation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#s9-module-test-coverage-rule-t1-completion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S9 — Module Test Coverage (RULE-T1 Completion)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="S9 — Module Test Coverage (RULE-T1 Completion)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#s9-1-tier-1-utility-and-plumbing-modules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S9-1 Tier 1 — utility and plumbing modules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s9-2-tier-2-scan-and-detection-modules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S9-2 Tier 2 — scan and detection modules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s9-3-tier-3-report-enrichment-and-display-modules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S9-3 Tier 3 — report, enrichment and display modules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s9-4-coverage-gate-for-module-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S9-4 Coverage gate for module tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#s10-hardcoded-colour-purge-rule-1-rule-ah3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S10 — Hardcoded Colour Purge (RULE-1 / RULE-AH3)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="S10 — Hardcoded Colour Purge (RULE-1 / RULE-AH3)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#s10-1-inventory-missing-tokens-in-uistylespy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S10-1 Inventory missing tokens in ui/styles.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s10-2-batch-replace-hardcoded-hex-in-uipagespy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S10-2 Batch-replace hardcoded hex in ui/pages/*.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s10-3-batch-replace-hardcoded-hex-in-uiwidgetspy-and-root-ui-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S10-3 Batch-replace hardcoded hex in ui/widgets/*.py and root ui/ files
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s10-4-enforce-via-test_codeql_preventionpy-extension" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S10-4 Enforce via test_codeql_prevention.py extension
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#s11-page-help-feature-discoverability-rule-d1-rule-d2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S11 — Page Help &amp; Feature Discoverability (RULE-D1 + RULE-D2)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="S11 — Page Help &amp; Feature Discoverability (RULE-D1 + RULE-D2)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#s11-1-add-_page_help-entries-for-all-61-nav-labels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S11-1 Add _PAGE_HELP entries for all 61 nav labels
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s11-2-fix-4-stale-_features-page-references-in-discover_pagepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S11-2 Fix 4 stale _FEATURES page references in discover_page.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s11-3-add-25-missing-_features-entries-in-discover_pagepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S11-3 Add 25 missing _FEATURES entries in discover_page.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s11-4-ci-gate-for-help-feature-parity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S11-4 CI gate for help + feature parity
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#s12-pyinstaller-spec-integrity-rule-b1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S12 — PyInstaller Spec Integrity (RULE-B1)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="S12 — PyInstaller Spec Integrity (RULE-B1)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#s12-1-add-missing-hiddenimports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S12-1 Add missing hiddenimports
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s12-2-deduplicate-spec-entries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S12-2 Deduplicate spec entries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s12-3-ci-gate-for-spec-completeness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S12-3 CI gate for spec completeness
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#s13-dashboardpy-tab-builder-extraction-critical-remaining-s1-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S13 — dashboard.py Tab Builder Extraction (Critical remaining S1 work)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="S13 — dashboard.py Tab Builder Extraction (Critical remaining S1 work)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#s13-1-extract-uitabs-package" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S13-1 Extract ui/tabs/ package
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s13-2-extract-_build_help_tab-to-uihelppy-complete-s1-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S13-2 Extract _build_help_tab() to ui/help.py (complete S1-3)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s13-3-extract-_build_header-and-_build_update_bar-to-uiheaderpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S13-3 Extract _build_header() and _build_update_bar() to ui/header.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s13-4-extract-settings-persistence-to-uiapp_settingspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S13-4 Extract settings persistence to ui/app_settings.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s13-5-tighten-known_large_ui_filesdashboardpy-budget-after-each-split" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S13-5 Tighten KNOWN_LARGE_UI_FILES["dashboard.py"] budget after each split
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#s14-complete-oversize-page-reductions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S14 — Complete Oversize Page Reductions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="S14 — Complete Oversize Page Reductions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#s14-1-complete-home_pagepy-split-2747-1200" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S14-1 Complete home_page.py split (2,747 → ≤1,200)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s14-2-complete-hardware_integration_pagepy-reduction-1701-900" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S14-2 Complete hardware_integration_page.py reduction (1,701 → ≤900)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s14-3-add-5-untracked-large-pages-to-known_large_ui_files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S14-3 Add 5 untracked large pages to KNOWN_LARGE_UI_FILES
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#s15-new-widget-file-governance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S15 — New Widget File Governance
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="S15 — New Widget File Governance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#s15-1-register-sprint-4-new-files-in-known_large_ui_files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S15-1 Register Sprint 4 new files in KNOWN_LARGE_UI_FILES
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s15-2-split-hub_cardpy-1902-900-helpers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S15-2 Split hub_card.py (1,902 → ≤ 900 + helpers)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s15-3-document-mock-patch-canonical-locations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S15-3 Document mock-patch canonical locations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#s8-documentation-health" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S8 — Documentation Health
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="S8 — Documentation Health">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#s8-1-mark-plugin_robustness_plan-as-complete" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S8-1 Mark PLUGIN_ROBUSTNESS_PLAN as complete
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s8-2-architecture-docs-reflect-current-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S8-2 Architecture docs reflect current structure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s8-3-version-history-in-project-visionmd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S8-3 Version history in project-vision.md
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#implementation-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implementation Order
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#architecture-principles-extracted-from-this-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Architecture Principles Extracted From This Audit
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="netsentinel-stability-architecture-health-plan">NetSentinel — Stability &amp; Architecture Health Plan<a class="headerlink" href="#netsentinel-stability-architecture-health-plan" title="Permanent link">&para;</a></h1>
+<p><strong>Goal:</strong> The app must be crash-free, the test suite must be fully green, and the
+codebase must be maintainable at its current scale — any file that makes automated
+tooling (AI assistants, static analysis, IDEs) slow or unreliable is a reliability
+risk because it prevents effective maintenance.</p>
+<p><strong>Context:</strong> This is the third plan in the plugin sprint series.
+<code>PLUGIN_ECOSYSTEM_PLAN.md</code> delivered features (complete, v1.9.48).
+<code>PLUGIN_ROBUSTNESS_PLAN.md</code> delivered structural correctness (complete, v1.9.54).
+This plan delivers codebase health — the foundation that lets the next feature
+sprint start from a solid base.</p>
+<hr />
+<h2 id="current-state-audit-as-of-v1954">Current State Audit (as of v1.9.54)<a class="headerlink" href="#current-state-audit-as-of-v1954" title="Permanent link">&para;</a></h2>
+<h3 id="finding-1-test-suite-crashes-mid-run-blocker">Finding 1 — Test suite crashes mid-run (blocker)<a class="headerlink" href="#finding-1-test-suite-crashes-mid-run-blocker" title="Permanent link">&para;</a></h3>
+<p>Running the full 2,137-test suite with <code>python -m pytest tests/</code> exits with code
+<code>-1073740791</code> (Windows <code>STATUS_STACK_BUFFER_OVERRUN</code>) at approximately 52% completion,
+during or immediately after <code>test_network_logger.py</code>.</p>
+<ul>
+<li>The same tests <strong>pass</strong> when run in isolation or in any subset tried.</li>
+<li>The crash is therefore caused by cumulative global state corruption — most likely
+  Qt object lifecycle: a <code>QApplication</code> or <code>QThread</code> created by an earlier test is
+  garbage-collected or destroyed while the next test still holds a reference to a child
+  object, corrupting the C++ heap.</li>
+<li>Impact: CI cannot be trusted. A test failure is indistinguishable from a crash.</li>
+</ul>
+<h3 id="finding-2-dashboardpy-is-ungovernable-12269-lines">Finding 2 — dashboard.py is ungovernable (12,269 lines)<a class="headerlink" href="#finding-2-dashboardpy-is-ungovernable-12269-lines" title="Permanent link">&para;</a></h3>
+<p><code>RULE-AH1</code> sets a 600-line limit. <code>ui/dashboard.py</code> is 20× over limit.
+At this size:
+- Every AI-assisted edit requires loading &gt;12K lines of context.
+- A single syntax error in any nav handler crashes the entire application at startup.
+- The file contains 9 distinct concerns: nav shell, nav builder, nav rail, flyout,
+  page wiring, scan result handlers, tray icon, help panel, and settings persistence.
+- Merge conflicts are nearly guaranteed for any concurrent feature work.</p>
+<h3 id="finding-3-multiple-module-layer-files-violate-rule-ah1">Finding 3 — Multiple module-layer files violate RULE-AH1<a class="headerlink" href="#finding-3-multiple-module-layer-files-violate-rule-ah1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Lines</th>
+<th>Budget</th>
+<th>Over by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>modules/metric_store.py</code></td>
+<td>1,522</td>
+<td>600</td>
+<td>2.5×</td>
+</tr>
+<tr>
+<td><code>modules/report_exporter.py</code></td>
+<td>1,108</td>
+<td>600</td>
+<td>1.8×</td>
+</tr>
+<tr>
+<td><code>modules/utils.py</code></td>
+<td>939</td>
+<td>600</td>
+<td>1.5×</td>
+</tr>
+<tr>
+<td><code>modules/speed_tester.py</code></td>
+<td>615</td>
+<td>600</td>
+<td>1.0×</td>
+</tr>
+<tr>
+<td><code>modules/network_logger.py</code></td>
+<td>624</td>
+<td>600</td>
+<td>1.0×</td>
+</tr>
+<tr>
+<td><code>modules/notification_router.py</code></td>
+<td>566</td>
+<td>600</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>modules/alert_engine.py</code></td>
+<td>592</td>
+<td>600</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>modules/credentialed_scan.py</code></td>
+<td>565</td>
+<td>600</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><code>test_module_loc.py</code> has the three genuinely over-limit modules listed in its
+<code>KNOWN_LARGE_MODULES</code> exemption dict — those exemptions need to be resolved, not
+just raised.</p>
+<h3 id="finding-4-multiple-ui-page-files-are-over-limit">Finding 4 — Multiple UI page files are over limit<a class="headerlink" href="#finding-4-multiple-ui-page-files-are-over-limit" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Lines</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ui/pages/hardware_integration_page.py</code></td>
+<td>3,522</td>
+</tr>
+<tr>
+<td><code>ui/pages/home_page.py</code></td>
+<td>3,027</td>
+</tr>
+<tr>
+<td><code>ui/pages/overview_page.py</code></td>
+<td>2,223</td>
+</tr>
+<tr>
+<td><code>ui/pages/notifications_page.py</code></td>
+<td>1,812</td>
+</tr>
+<tr>
+<td><code>ui/pages/log_hub_page.py</code></td>
+<td>1,648</td>
+</tr>
+<tr>
+<td><code>ui/pages/settings_page.py</code></td>
+<td>1,526</td>
+</tr>
+<tr>
+<td><code>ui/pages/speed_test_page.py</code></td>
+<td>1,336</td>
+</tr>
+<tr>
+<td><code>ui/pages/inventory_page.py</code></td>
+<td>1,168</td>
+</tr>
+<tr>
+<td><code>ui/pages/geo_map_page.py</code></td>
+<td>1,027</td>
+</tr>
+<tr>
+<td><code>ui/pages/discover_page.py</code></td>
+<td>1,016</td>
+</tr>
+<tr>
+<td><code>ui/pages/home_automation_page.py</code></td>
+<td>1,013</td>
+</tr>
+<tr>
+<td><code>ui/pages/plugin_device_page.py</code></td>
+<td>720</td>
+</tr>
+<tr>
+<td><code>ui/pages/lab_mode_page.py</code></td>
+<td>724</td>
+</tr>
+<tr>
+<td><code>ui/pages/cve_page.py</code></td>
+<td>694</td>
+</tr>
+<tr>
+<td><code>ui/pages/wifi_heatmap_page.py</code></td>
+<td>666</td>
+</tr>
+<tr>
+<td><code>ui/pages/diagnosis_page.py</code></td>
+<td>770</td>
+</tr>
+<tr>
+<td><code>ui/pages/connections_page.py</code></td>
+<td>814</td>
+</tr>
+<tr>
+<td><code>ui/styles.py</code></td>
+<td>888</td>
+</tr>
+</tbody>
+</table>
+<p>UI pages are exempt from the 600-line module limit by convention, but files above
+~1,000 lines gain no benefit from size: they can and should extract reusable
+subcomponents.</p>
+<h3 id="finding-5-four-codeql-alerts-required-hotfixes-in-v1953v1954">Finding 5 — Four CodeQL alerts required hotfixes in v1.9.53–v1.9.54<a class="headerlink" href="#finding-5-four-codeql-alerts-required-hotfixes-in-v1953v1954" title="Permanent link">&para;</a></h3>
+<p>Empty <code>except:</code> blocks, unused imports, and an <code>nspkg</code> issue were all found by
+CodeQL after shipping. There is no pre-commit gate that would have caught these.
+<code>test_module_loc.py</code> and <code>test_interactive_states.py</code> prove static-analysis tests
+work — the same pattern should cover CodeQL categories.</p>
+<h3 id="finding-6-worker-lifecycle-tests-are-incomplete-rule-t2-audit">Finding 6 — Worker lifecycle tests are incomplete (RULE-T2 audit)<a class="headerlink" href="#finding-6-worker-lifecycle-tests-are-incomplete-rule-t2-audit" title="Permanent link">&para;</a></h3>
+<p><code>test_worker_lifecycle.py</code> covers some workers, but a full audit against
+<code>workers/*.py</code> reveals gaps. Any worker without a lifecycle test is an
+untested failure mode.</p>
+<hr />
+<h2 id="post-sprint-4-re-audit-v1959-2026-05-30">Post-Sprint-4 Re-Audit (v1.9.59, 2026-05-30)<a class="headerlink" href="#post-sprint-4-re-audit-v1959-2026-05-30" title="Permanent link">&para;</a></h2>
+<p>Four sprints delivered: test-suite stability (S0), nav extraction (S1-1), wiring extraction
+(S1-2), partial help extraction (S1-3), module spec fixes (S12), discoverability (S11),
+and three major page splits (S3-1, S3-2, S3-3).  Below is what the audit now shows.</p>
+<h3 id="finding-7-dashboardpy-decomposition-is-only-18-complete-13483-10046-lines">Finding 7 — dashboard.py decomposition is only 18% complete (13,483 → 10,046 lines)<a class="headerlink" href="#finding-7-dashboardpy-decomposition-is-only-18-complete-13483-10046-lines" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Sprint</th>
+<th>Lines removed</th>
+<th>dashboard.py total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baseline (v1.9.54)</td>
+<td>—</td>
+<td>13,483</td>
+</tr>
+<tr>
+<td>Sprint 1</td>
+<td>—</td>
+<td>~12,800 (minor cleanup)</td>
+</tr>
+<tr>
+<td>Sprint 3 S1-1</td>
+<td>−683</td>
+<td>12,117</td>
+</tr>
+<tr>
+<td>Sprint 4 S1-2</td>
+<td>−1,163</td>
+<td>10,046 (+ 14 orphaned decorators removed)</td>
+</tr>
+<tr>
+<td><strong>Goal</strong></td>
+<td><strong>−7,046</strong></td>
+<td><strong>≤3,000</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Remaining 7,046 lines to extract.  The largest discrete blocks:</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Lines</th>
+<th>Natural extraction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_build_tabs()</code></td>
+<td>884</td>
+<td>→ <code>ui/tabs/</code> package</td>
+</tr>
+<tr>
+<td><code>_build_help_tab()</code></td>
+<td>585</td>
+<td>→ <code>ui/help.py</code> (S1-3 remainder)</td>
+</tr>
+<tr>
+<td><code>_build_logger_tab()</code></td>
+<td>325</td>
+<td>→ <code>ui/tabs/</code> package</td>
+</tr>
+<tr>
+<td><code>_apply_mesh_enrichment()</code></td>
+<td>291</td>
+<td>→ <code>ui/scan_wiring.py</code> or page enrichment module</td>
+</tr>
+<tr>
+<td><code>_build_header()</code></td>
+<td>246</td>
+<td>→ <code>ui/header.py</code></td>
+</tr>
+<tr>
+<td><code>_build_m1_tab()</code></td>
+<td>220</td>
+<td>→ <code>ui/tabs/</code> package</td>
+</tr>
+<tr>
+<td><code>_build_network_info_tab()</code></td>
+<td>162</td>
+<td>→ <code>ui/tabs/</code> package</td>
+</tr>
+<tr>
+<td><code>__init__</code></td>
+<td>166</td>
+<td>Irreducible core</td>
+</tr>
+<tr>
+<td><code>_build_benchmark_tab()</code></td>
+<td>115</td>
+<td>→ <code>ui/tabs/</code> package</td>
+</tr>
+<tr>
+<td><code>_build_advanced_tools_tab()</code></td>
+<td>125</td>
+<td>→ <code>ui/tabs/</code> package</td>
+</tr>
+<tr>
+<td><code>_restore_settings()</code></td>
+<td>109</td>
+<td>→ <code>ui/app_settings.py</code></td>
+</tr>
+</tbody>
+</table>
+<p>The tab-builder family (<code>_build_tabs</code>, <code>_build_m1_tab</code>, and ~10 sibling methods) accounts
+for roughly 3,000 lines.  This is the single highest-leverage remaining extraction.</p>
+<h3 id="finding-8-known_large_ui_files-budget-for-dashboardpy-is-stale-and-permits-re-growth">Finding 8 — <code>KNOWN_LARGE_UI_FILES</code> budget for dashboard.py is stale and permits re-growth<a class="headerlink" href="#finding-8-known_large_ui_files-budget-for-dashboardpy-is-stale-and-permits-re-growth" title="Permanent link">&para;</a></h3>
+<p><code>test_module_loc.py::KNOWN_LARGE_UI_FILES["dashboard.py"]</code> is set to <strong>13,700</strong> — the
+original baseline.  At 10,046 lines, dashboard.py is 3,654 lines below its own budget.
+This means the test would not catch dashboard.py growing back to 13,000 lines.</p>
+<p><strong>Required action:</strong> tighten the budget to <code>current_actual + 200</code> after every sprint that
+reduces dashboard.py, and set a hard 3,000-line target once the tab-builder extraction lands.</p>
+<h3 id="finding-9-sprint-4-created-untracked-large-new-files">Finding 9 — Sprint 4 created untracked large new files<a class="headerlink" href="#finding-9-sprint-4-created-untracked-large-new-files" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Lines</th>
+<th>Tracking status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ui/widgets/hub_card.py</code></td>
+<td>1,902</td>
+<td>Not in <code>KNOWN_LARGE_UI_FILES</code></td>
+</tr>
+<tr>
+<td><code>ui/widgets/overview_tile.py</code></td>
+<td>1,620</td>
+<td>Not in <code>KNOWN_LARGE_UI_FILES</code></td>
+</tr>
+<tr>
+<td><code>ui/scan_wiring.py</code></td>
+<td>1,168</td>
+<td>Not tracked</td>
+</tr>
+</tbody>
+</table>
+<p><code>test_module_loc.py::UI_DEFAULT_BUDGET</code> is 1,000 lines — these new files exceed it and are
+not exempt.  The CI gate is blind to them.  Add all three to <code>KNOWN_LARGE_UI_FILES</code> with
+budgets and split notes; tighten over time.</p>
+<p><code>hub_card.py</code> in particular is a candidate for further split: the ~700-line helper-function
+section (<code>_load_health</code>, <code>_record_success</code>, <code>_load_paths</code>, etc.) has no widget-level logic
+and could become a dedicated <code>ui/widgets/hub_helpers.py</code>.</p>
+<h3 id="finding-10-s3-3-and-s1-3-are-only-partial-their-targets-remain-incomplete">Finding 10 — S3-3 and S1-3 are only partial — their targets remain incomplete<a class="headerlink" href="#finding-10-s3-3-and-s1-3-are-only-partial-their-targets-remain-incomplete" title="Permanent link">&para;</a></h3>
+<p><strong>S3-3</strong> (home_page.py): The <code>_GradeRing</code> / <code>_EventsTicker</code> helper classes were extracted
+(−280 lines), but <code>home_page.py</code> is still <strong>2,747 lines</strong>.  The <code>HomePage</code> class itself
+contains six 200–500 line <code>_build_*</code> section methods (hero, suggestions strip, digest card,
+quick tips, session banner, dashboard strip).  Each is a standalone UI concern.  The intent
+of S3-3 was to extract these sections as reusable <code>QWidget</code> subclasses.  That work was not done.</p>
+<p><strong>S1-3</strong> (help panel): Only the <code>_PAGE_HELP</code> dict (455 lines) was moved to <code>ui/help.py</code>.
+The <code>_build_help_tab()</code> method (585 lines) and all its helper functions (<code>_section()</code>,
+<code>_entry()</code>, <code>_subsection()</code>, etc.) remain in <code>dashboard.py</code>.</p>
+<h3 id="finding-11-19-of-22-workers-have-no-lifecycle-test-rule-t2-unchanged-since-original-audit">Finding 11 — 19 of 22 workers have no lifecycle test (RULE-T2, unchanged since original audit)<a class="headerlink" href="#finding-11-19-of-22-workers-have-no-lifecycle-test-rule-t2-unchanged-since-original-audit" title="Permanent link">&para;</a></h3>
+<p>Current untested workers (as of v1.9.59):
+<code>availability_worker</code>, <code>cert_worker</code>, <code>dhcp_lease_worker</code>, <code>diagnosis_worker</code>,
+<code>dns_zone_worker</code>, <code>ha_worker</code>, <code>hw_detect_worker</code>, <code>iface_bw_worker</code>, <code>plugin_worker</code>,
+<code>process_worker</code>, <code>report_scheduler_worker</code>, <code>rest_api_worker</code>, <code>scan_worker</code>,
+<code>service_worker</code>, <code>snmp_trap_worker</code>, <code>speed_test_worker</code>, <code>syslog_worker</code>,
+<code>threat_intel_worker</code>, <code>wifi_monitor_worker</code>.</p>
+<h3 id="finding-12-five-large-ui-pages-are-untracked-and-growing">Finding 12 — Five large UI pages are untracked and growing<a class="headerlink" href="#finding-12-five-large-ui-pages-are-untracked-and-growing" title="Permanent link">&para;</a></h3>
+<p>Original audit (v1.9.54) captured hardware_integration, home, overview, and connections.
+These pages have since grown or emerged and are not in any tracking structure:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Lines</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>notifications_page.py</code></td>
+<td>1,812</td>
+<td>Not in KNOWN_LARGE_UI_FILES</td>
+</tr>
+<tr>
+<td><code>log_hub_page.py</code></td>
+<td>1,648</td>
+<td>Not tracked</td>
+</tr>
+<tr>
+<td><code>settings_page.py</code></td>
+<td>1,526</td>
+<td>Not tracked</td>
+</tr>
+<tr>
+<td><code>speed_test_page.py</code></td>
+<td>1,336</td>
+<td>Not tracked</td>
+</tr>
+<tr>
+<td><code>discover_page.py</code></td>
+<td>1,319</td>
+<td>Not tracked (grew from 1,016)</td>
+</tr>
+<tr>
+<td><code>hardware_integration_page.py</code></td>
+<td>1,701</td>
+<td>Target was ~800; still at 2.1× target</td>
+</tr>
+</tbody>
+</table>
+<h3 id="finding-13-mock-patch-location-drift-is-a-future-test-fragility-risk">Finding 13 — Mock patch location drift is a future test fragility risk<a class="headerlink" href="#finding-13-mock-patch-location-drift-is-a-future-test-fragility-risk" title="Permanent link">&para;</a></h3>
+<p>Sprint 4 moved hub_card helper functions (<code>_save_health</code>, <code>_load_health</code>, etc.) to
+<code>ui/widgets/hub_card.py</code>.  Tests that patch these functions must now target
+<code>ui.widgets.hub_card.*</code> not <code>ui.pages.hardware_integration_page.*</code>.  Four test files
+were fixed, but:</p>
+<ul>
+<li>No comment or convention document tells new test authors where to find each function.</li>
+<li><code>hardware_integration_page.py</code> re-exports all hub_card symbols, which can mislead
+  authors into patching the wrong namespace.</li>
+</ul>
+<p><strong>Required action:</strong> Add a <code># Mock target: ui.widgets.hub_card.*</code> comment block at the
+top of <code>hardware_integration_page.py</code>, and a note in the test conventions document.</p>
+<hr />
+<h2 id="s0-fix-the-test-suite-crash-must-do-first">S0 — Fix the Test Suite Crash (must do first)<a class="headerlink" href="#s0-fix-the-test-suite-crash-must-do-first" title="Permanent link">&para;</a></h2>
+<h3 id="s0-1-identify-and-isolate-the-qt-heap-corruption-trigger">S0-1  Identify and isolate the Qt-heap-corruption trigger<a class="headerlink" href="#s0-1-identify-and-isolate-the-qt-heap-corruption-trigger" title="Permanent link">&para;</a></h3>
+<p>The crash pattern (passes in isolation, fails in sequence) means one or more
+tests create <code>QApplication</code> or <code>QThread</code> objects that are not properly destroyed
+before the next test's setup. </p>
+<p>Steps:
+1. Run <code>python -m pytest tests/ -p no:randomly --lf -v</code> to reproduce deterministically.
+2. Add a session-scoped <code>autouse</code> fixture in <code>conftest.py</code> that logs each test name
+   to a file immediately before it runs; the last entry before crash identifies the
+   culprit.
+3. Once identified: fix the teardown (add <code>app.quit()</code> + <code>del app</code> in the fixture,
+   or move the QApplication to a session-scoped fixture shared across all tests
+   that need it).</p>
+<h3 id="s0-2-session-scoped-qapplication-fixture">S0-2  Session-scoped QApplication fixture<a class="headerlink" href="#s0-2-session-scoped-qapplication-fixture" title="Permanent link">&para;</a></h3>
+<p>Many tests that import PyQt6 widgets construct a <code>QApplication</code> per-test in a module-
+level <code>app = QApplication([])</code> call. Multiple <code>QApplication</code> instances in one process
+cause undefined behaviour in Qt.</p>
+<p>Required pattern: a single <code>conftest.py</code> session fixture:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nd">@pytest</span><span class="o">.</span><span class="n">fixture</span><span class="p">(</span><span class="n">scope</span><span class="o">=</span><span class="s2">&quot;session&quot;</span><span class="p">)</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">qapp</span><span class="p">():</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">PyQt6.QtWidgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">QApplication</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">app</span> <span class="o">=</span> <span class="n">QApplication</span><span class="o">.</span><span class="n">instance</span><span class="p">()</span> <span class="ow">or</span> <span class="n">QApplication</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">)</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="k">yield</span> <span class="n">app</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="c1"># Do NOT call app.quit() here — session teardown is flaky in CI</span>
+</code></pre></div>
+<p>Tests that construct Qt widgets must declare <code>def test_foo(qapp)</code> — never
+<code>QApplication([])</code> at module level.</p>
+<h3 id="s0-3-testsconftestpy-qsettings-isolation">S0-3  <code>tests/conftest.py</code> QSettings isolation<a class="headerlink" href="#s0-3-testsconftestpy-qsettings-isolation" title="Permanent link">&para;</a></h3>
+<p>Tests that use <code>QSettings</code> must not pollute each other's state. Each test that
+reads/writes QSettings must use a unique <code>organizationName</code>/<code>applicationName</code> pair
+(or a temp registry key on Windows) so that settings from one test do not affect the
+next.</p>
+<p>Recommended pattern:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nd">@pytest</span><span class="o">.</span><span class="n">fixture</span><span class="p">(</span><span class="n">autouse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">isolated_settings</span><span class="p">(</span><span class="n">monkeypatch</span><span class="p">,</span> <span class="n">tmp_path</span><span class="p">):</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="kn">import</span><span class="w"> </span><span class="nn">uuid</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">PyQt6.QtCore</span><span class="w"> </span><span class="kn">import</span> <span class="n">QSettings</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">key</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">uuid</span><span class="o">.</span><span class="n">uuid4</span><span class="p">())[:</span><span class="mi">8</span><span class="p">]</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="n">monkeypatch</span><span class="o">.</span><span class="n">setenv</span><span class="p">(</span><span class="s2">&quot;NS_TEST_SETTINGS_KEY&quot;</span><span class="p">,</span> <span class="n">key</span><span class="p">)</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="k">yield</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="n">QSettings</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;NetSentinel-test-</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;test&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+</code></pre></div></p>
+<h3 id="s0-4-full-suite-green-gate">S0-4  Full-suite green gate<a class="headerlink" href="#s0-4-full-suite-green-gate" title="Permanent link">&para;</a></h3>
+<p>After S0-1–S0-3: <code>python -m pytest tests/ -q</code> must exit 0 with ≥2,137 tests.
+This becomes a hard gate on every PR going forward.</p>
+<hr />
+<h2 id="s1-split-dashboardpy-critical-architecture">S1 — Split dashboard.py (Critical Architecture)<a class="headerlink" href="#s1-split-dashboardpy-critical-architecture" title="Permanent link">&para;</a></h2>
+<p><code>dashboard.py</code> at 12,269 lines is the single greatest maintenance liability in
+the codebase.  It must be split before any further feature work on navigation,
+scan wiring, or the help system.</p>
+<h3 id="s1-1-extract-uinav-package">S1-1  Extract <code>ui/nav/</code> package<a class="headerlink" href="#s1-1-extract-uinav-package" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>ui/nav/__init__.py          # re-exports: _RailButton, FlyoutPanel, NavSection
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>ui/nav/rail.py              # _RailButton widget, _nav_rail_* methods
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>ui/nav/flyout.py            # _FlyoutPanel widget, section management
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>ui/nav/builder.py           # _build_pro_nav(), _nav_begin_section(), _nav_add_rail_item()
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>ui/nav/palette.py           # CommandPalette (currently in ui/command_palette.py — move here)
+</code></pre></div>
+<p><code>dashboard.py</code> retains:
+- <code>Dashboard(QMainWindow)</code> class definition (init, show, close)
+- <code>_init_pages()</code> (page widget instantiation)
+- <code>_restore_settings()</code> / <code>_save_settings()</code>
+- Tray icon setup</p>
+<p>Target for <code>dashboard.py</code> after split: <strong>≤3,000 lines</strong>.</p>
+<h3 id="s1-2-extract-scan-result-wiring-to-uiscan_wiringpy">S1-2  Extract scan-result wiring to <code>ui/scan_wiring.py</code><a class="headerlink" href="#s1-2-extract-scan-result-wiring-to-uiscan_wiringpy" title="Permanent link">&para;</a></h3>
+<p>All <code>_on_*_result()</code> handlers (scan results flowing from workers to pages) live
+inside <code>dashboard.py</code>. They form a standalone wiring layer — pure signal plumbing
+with no UI logic. Extract them:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># ui/scan_wiring.py</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">wire_scan_results</span><span class="p">(</span><span class="n">window</span><span class="p">:</span> <span class="s2">&quot;Dashboard&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Connect all worker result_ready signals to page handler methods.&quot;&quot;&quot;</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="o">...</span>
+</code></pre></div>
+<p>Called once in <code>Dashboard.__init__</code> after all pages are constructed. This removes
+~2,000 lines from <code>dashboard.py</code> and makes the data-feed wiring auditable at a glance.</p>
+<h3 id="s1-3-extract-help-panel-to-uihelppy">S1-3  Extract help panel to <code>ui/help.py</code><a class="headerlink" href="#s1-3-extract-help-panel-to-uihelppy" title="Permanent link">&para;</a></h3>
+<p><code>_PAGE_HELP</code> dict, <code>_build_help_panel()</code>, and all <code>_section()</code> / <code>_entry()</code> helpers
+live in <code>dashboard.py</code> but have no dependency on navigation state. Extract to
+<code>ui/help.py</code>. <code>Dashboard</code> imports and calls <code>build_help_panel(window)</code>.</p>
+<h3 id="s1-4-update-test_module_locpy-to-track-dashboard-size">S1-4  Update <code>test_module_loc.py</code> to track dashboard size<a class="headerlink" href="#s1-4-update-test_module_locpy-to-track-dashboard-size" title="Permanent link">&para;</a></h3>
+<p>After the split, add <code>dashboard.py</code> to the LOC budget dict with a target of 3,000 lines
+and a split comment. Prevents re-accumulation.</p>
+<hr />
+<h2 id="s2-split-oversize-modules">S2 — Split Oversize Modules<a class="headerlink" href="#s2-split-oversize-modules" title="Permanent link">&para;</a></h2>
+<h3 id="s2-1-split-modulesmetric_storepy-1522-600">S2-1  Split <code>modules/metric_store.py</code> (1,522 → ≤600)<a class="headerlink" href="#s2-1-split-modulesmetric_storepy-1522-600" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>modules/metric_store.py          # Core: MetricStore class, queries, schema constants
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>modules/metric_store_schema.py   # Schema migrations (v1→v8), CREATE TABLE statements
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>modules/metric_store_io.py       # Export/import helpers (CSV, JSON dump/restore)
+</code></pre></div>
+<p><code>MetricStore</code> imports from <code>metric_store_schema</code> and <code>metric_store_io</code>. Public API
+is unchanged — all existing imports <code>from modules.metric_store import MetricStore</code>
+continue to work.</p>
+<h3 id="s2-2-split-modulesreport_exporterpy-1108-600">S2-2  Split <code>modules/report_exporter.py</code> (1,108 → ≤600)<a class="headerlink" href="#s2-2-split-modulesreport_exporterpy-1108-600" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>modules/report_exporter.py      # Public API: save_pdf_report(), save_csv_report()
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>modules/report_html.py          # HTML generation helpers (card, badge, section)
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>modules/report_pdf.py           # PDF-specific layout (reportlab wrapper)
+</code></pre></div>
+<h3 id="s2-3-split-modulesutilspy-939-600">S2-3  Split <code>modules/utils.py</code> (939 → ≤600)<a class="headerlink" href="#s2-3-split-modulesutilspy-939-600" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>modules/utils.py                # Core: get_app_data_dir(), is_admin(), ping_sweep
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>modules/utils_net.py            # Network helpers: get_network_info(), get_dhcp_info()
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>modules/utils_platform.py       # Platform-specific: registry reads, WMI helpers
+</code></pre></div>
+<h3 id="s2-4-add-teststest_metric_store_schemapy-and-teststest_metric_store_iopy">S2-4  Add <code>tests/test_metric_store_schema.py</code> and <code>tests/test_metric_store_io.py</code><a class="headerlink" href="#s2-4-add-teststest_metric_store_schemapy-and-teststest_metric_store_iopy" title="Permanent link">&para;</a></h3>
+<p>New module files require new test files (RULE-T1). Minimum: import test + one
+behavioural test per new module.</p>
+<hr />
+<h2 id="s3-split-oversize-ui-pages">S3 — Split Oversize UI Pages<a class="headerlink" href="#s3-split-oversize-ui-pages" title="Permanent link">&para;</a></h2>
+<p>UI pages are harder to split (they're stateful widget trees). Prioritise by: (a) size,
+(b) reusability of extracted component, (c) test isolation benefit.</p>
+<h3 id="s3-1-extract-hubcard-to-uiwidgetshub_cardpy">S3-1  Extract <code>HubCard</code> to <code>ui/widgets/hub_card.py</code><a class="headerlink" href="#s3-1-extract-hubcard-to-uiwidgetshub_cardpy" title="Permanent link">&para;</a></h3>
+<p><code>hardware_integration_page.py</code> (3,522 lines) is dominated by the <code>_HubCard</code> class
+and its subwidgets (<code>_LogConsole</code>, <code>_ConfigPanel</code>). Extract:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>ui/widgets/hub_card.py         # _HubCard, _LogConsole, _ConfigPanel
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>ui/widgets/credential_dialog.py # _CredentialDialog (used by hardware page + future pages)
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>ui/pages/hardware_integration_page.py  # HardwareIntegrationPage shell (~800 lines)
+</code></pre></div>
+<h3 id="s3-2-extract-overviewtile-and-tile-layout-to-uiwidgetsoverview_tilepy">S3-2  Extract <code>OverviewTile</code> and tile layout to <code>ui/widgets/overview_tile.py</code><a class="headerlink" href="#s3-2-extract-overviewtile-and-tile-layout-to-uiwidgetsoverview_tilepy" title="Permanent link">&para;</a></h3>
+<p><code>overview_page.py</code> (2,223 lines) contains tile definitions, tile data binding, and
+the drag-to-reorder layout. The tile framework is reusable. Extract:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>ui/widgets/overview_tile.py     # OverviewTile base class, TileGrid
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>ui/pages/overview_page.py       # OverviewPage: tile instantiation, data binding (~600 lines)
+</code></pre></div>
+<h3 id="s3-3-extract-home-page-sections-to-uiwidgetshome_widgetspy">S3-3  Extract home-page sections to <code>ui/widgets/home_widgets.py</code><a class="headerlink" href="#s3-3-extract-home-page-sections-to-uiwidgetshome_widgetspy" title="Permanent link">&para;</a></h3>
+<p><code>home_page.py</code> (3,027 lines) contains: hero banner, suggestions strip, weekly digest
+card, quick tips card, since-last-session banner, and dashboard strip. Extract the
+individual section widgets to <code>ui/widgets/home_widgets.py</code>. Each section becomes a
+standalone <code>QWidget</code> subclass that can be tested in isolation.</p>
+<h3 id="s3-4-update-test_module_locpy-to-remove-exemptions-post-split">S3-4  Update <code>test_module_loc.py</code> to remove exemptions post-split<a class="headerlink" href="#s3-4-update-test_module_locpy-to-remove-exemptions-post-split" title="Permanent link">&para;</a></h3>
+<p>After each split completes, remove the entry from <code>KNOWN_LARGE_MODULES</code> and verify
+the 600-line default budget is enforced for the new files.</p>
+<hr />
+<h2 id="s4-codeql-prevention-infrastructure">S4 — CodeQL Prevention Infrastructure<a class="headerlink" href="#s4-codeql-prevention-infrastructure" title="Permanent link">&para;</a></h2>
+<h3 id="s4-1-teststest_codeql_preventionpy">S4-1  <code>tests/test_codeql_prevention.py</code><a class="headerlink" href="#s4-1-teststest_codeql_preventionpy" title="Permanent link">&para;</a></h3>
+<p>Static analysis test that catches the four categories that triggered alerts in
+v1.9.53–v1.9.54, before CodeQL sees them:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_no_bare_except_blocks</span><span class="p">():</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Detect bare `except:` — CodeQL py/bare-except.&quot;&quot;&quot;</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    <span class="o">...</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_no_unused_imports</span><span class="p">():</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Detect unused top-level imports — CodeQL py/unused-import.&quot;&quot;&quot;</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>    <span class="o">...</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_no_url_substring_comparisons</span><span class="p">():</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Detect `x in url_string` patterns — CodeQL py/incomplete-url-substring-sanitization.&quot;&quot;&quot;</span>
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>    <span class="c1"># Already partially covered by tests.instructions.md convention, but not enforced.</span>
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>    <span class="o">...</span>
+</code></pre></div>
+<p>Uses <code>ast.parse</code> + <code>ast.walk</code> on every <code>.py</code> file in <code>modules/</code> and <code>ui/</code>. Runs
+as part of the standard suite with no extra dependencies.</p>
+<h3 id="s4-2-pre-commit-hook-entry-in-claudemd">S4-2  Pre-commit hook entry in CLAUDE.md<a class="headerlink" href="#s4-2-pre-commit-hook-entry-in-claudemd" title="Permanent link">&para;</a></h3>
+<p>Add to CLAUDE.md commit gate:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>Step 0 (before tests) — Run static checks:
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>  python -m pytest tests/test_codeql_prevention.py tests/test_interactive_states.py -q
+</code></pre></div>
+<p>Both tests catch categories that CI catches too late.</p>
+<hr />
+<h2 id="s5-worker-lifecycle-audit-rule-t2-completion">S5 — Worker Lifecycle Audit (RULE-T2 Completion)<a class="headerlink" href="#s5-worker-lifecycle-audit-rule-t2-completion" title="Permanent link">&para;</a></h2>
+<h3 id="s5-1-enumerate-all-workers-and-cross-reference-against-test-coverage">S5-1  Enumerate all workers and cross-reference against test coverage<a class="headerlink" href="#s5-1-enumerate-all-workers-and-cross-reference-against-test-coverage" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>workers/
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>  availability_worker.py    — test_worker_lifecycle.py ✓?
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>  cert_worker.py            — ?
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>  dhcp_lease_worker.py      — ?
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>  diagnosis_worker.py       — ?
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>  dns_zone_worker.py        — ?
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>  ha_worker.py              — ?
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>  hw_detect_worker.py       — ?
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>  iface_bw_worker.py        — ?
+<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>  mesh_worker.py            — ?
+<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a>  plugin_polling_worker.py  — test_plugin_polling_worker.py ✓
+<a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a>  plugin_worker.py          — ?
+<a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a>  process_worker.py         — ?
+<a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a>  report_scheduler_worker.py — ?
+<a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a>  rest_api_worker.py        — ?
+<a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a>  scan_worker.py            — ?
+<a id="__codelineno-11-17" name="__codelineno-11-17" href="#__codelineno-11-17"></a>  service_worker.py         — ?
+<a id="__codelineno-11-18" name="__codelineno-11-18" href="#__codelineno-11-18"></a>  snmp_trap_worker.py       — ?
+<a id="__codelineno-11-19" name="__codelineno-11-19" href="#__codelineno-11-19"></a>  speed_test_worker.py      — ?
+<a id="__codelineno-11-20" name="__codelineno-11-20" href="#__codelineno-11-20"></a>  syslog_worker.py          — ?
+<a id="__codelineno-11-21" name="__codelineno-11-21" href="#__codelineno-11-21"></a>  threat_intel_worker.py    — ?
+<a id="__codelineno-11-22" name="__codelineno-11-22" href="#__codelineno-11-22"></a>  wifi_monitor_worker.py    — ?
+<a id="__codelineno-11-23" name="__codelineno-11-23" href="#__codelineno-11-23"></a>  zte_worker.py             — ?
+</code></pre></div>
+<h3 id="s5-2-teststest_worker_lifecycle_fullpy">S5-2  <code>tests/test_worker_lifecycle_full.py</code><a class="headerlink" href="#s5-2-teststest_worker_lifecycle_fullpy" title="Permanent link">&para;</a></h3>
+<p>For every worker not covered in S5-1 audit: add start/stop/isRunning lifecycle test
+following the RULE-T2 pattern. Minimum: instantiate, start, wait ≤50 ms, stop,
+assert <code>isRunning()</code> is False within 2 s.</p>
+<h3 id="s5-3-_running-flag-audit">S5-3  <code>_running</code> flag audit<a class="headerlink" href="#s5-3-_running-flag-audit" title="Permanent link">&para;</a></h3>
+<p>Scan all workers for loops without a <code>self._running</code> check. Any <code>while True:</code> or
+<code>for ...:</code> in a <code>run()</code> method that does not check <code>_running</code> is a worker that
+cannot be stopped gracefully. Fix each instance.</p>
+<hr />
+<h2 id="s6-metricstore-health">S6 — MetricStore Health<a class="headerlink" href="#s6-metricstore-health" title="Permanent link">&para;</a></h2>
+<h3 id="s6-1-wal-file-growth-guard">S6-1  WAL file growth guard<a class="headerlink" href="#s6-1-wal-file-growth-guard" title="Permanent link">&para;</a></h3>
+<p>SQLite WAL mode produces a <code>-wal</code> file that grows unbounded if <code>PRAGMA wal_checkpoint</code>
+is never called. Add a startup check: if <code>NetSentinel.db-wal</code> exceeds 50 MB, run
+<code>PRAGMA wal_checkpoint(TRUNCATE)</code> before opening the connection.</p>
+<h3 id="s6-2-vacuum-on-schema-upgrade">S6-2  VACUUM on schema upgrade<a class="headerlink" href="#s6-2-vacuum-on-schema-upgrade" title="Permanent link">&para;</a></h3>
+<p><code>MetricStore._migrate()</code> runs on each schema version bump. Add a <code>PRAGMA
+VACUUM;</code> call at the end of every migration that adds or removes columns.
+Prevents the DB growing indefinitely from deleted rows.</p>
+<h3 id="s6-3-connection-timeout-busy-handler">S6-3  Connection timeout / busy handler<a class="headerlink" href="#s6-3-connection-timeout-busy-handler" title="Permanent link">&para;</a></h3>
+<p>Currently if two threads hit MetricStore simultaneously (e.g. background scan + REST API),
+the second operation raises <code>sqlite3.OperationalError: database is locked</code>.
+Add <code>conn.execute("PRAGMA busy_timeout = 5000")</code> immediately after every <code>sqlite3.connect</code>
+call in <code>MetricStore._connect()</code>.</p>
+<h3 id="s6-4-teststest_metric_store_concurrencypy">S6-4  <code>tests/test_metric_store_concurrency.py</code><a class="headerlink" href="#s6-4-teststest_metric_store_concurrencypy" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Two threads write to MetricStore simultaneously; assert no <code>OperationalError</code></li>
+<li>WAL checkpoint called when WAL exceeds threshold; assert WAL size decreases</li>
+<li>VACUUM called after migration; assert DB file size is stable or smaller</li>
+</ul>
+<hr />
+<h2 id="s7-application-startup-reliability">S7 — Application Startup Reliability<a class="headerlink" href="#s7-application-startup-reliability" title="Permanent link">&para;</a></h2>
+<h3 id="s7-1-lazy-import-expensive-optional-modules">S7-1  Lazy-import expensive optional modules<a class="headerlink" href="#s7-1-lazy-import-expensive-optional-modules" title="Permanent link">&para;</a></h3>
+<p>Several modules import heavy optional libraries at module level. Example:
+<code>modules/geo_locator.py</code> imports <code>geoip2</code> at the top. If <code>geoip2</code> is not installed,
+importing the module raises <code>ImportError</code> and prevents any page that touches geo data
+from loading — even if the user never navigates to that page.</p>
+<p>Audit: any <code>import</code> in <code>modules/*.py</code> that is for an optional feature must be moved
+inside the function that needs it, wrapped in <code>try/except ImportError</code> (RULE-AH4).</p>
+<h3 id="s7-2-startup-profiling-fixture">S7-2  Startup profiling fixture<a class="headerlink" href="#s7-2-startup-profiling-fixture" title="Permanent link">&para;</a></h3>
+<p>Add a <code>tools/startup_profile.py</code> script that times each stage of startup:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1"># Outputs lines like:</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="c1"># [0.000]  QApplication created</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="c1"># [0.124]  MetricStore opened</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="c1"># [0.480]  Dashboard.__init__ started</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="c1"># [1.203]  _init_pages complete (83 pages)</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="c1"># [2.100]  window.show() called</span>
+</code></pre></div>
+<p>This makes regressions in startup time visible. If startup exceeds 3 s, the profile
+output shows which stage is slow.</p>
+<h3 id="s7-3-netsentinel_debuglog-rotation">S7-3  <code>netsentinel_debug.log</code> rotation<a class="headerlink" href="#s7-3-netsentinel_debuglog-rotation" title="Permanent link">&para;</a></h3>
+<p>Currently the debug log grows unbounded. Add rotation: keep the last 5 launch logs,
+each named <code>netsentinel_debug_YYYYMMDD_HHMMSS.log</code>. The <code>tools/debug_launch.py</code>
+script should write to a timestamped file and create a <code>netsentinel_debug.log</code>
+symlink (or copy on Windows) pointing to the latest run.</p>
+<hr />
+<h2 id="s9-module-test-coverage-rule-t1-completion">S9 — Module Test Coverage (RULE-T1 Completion)<a class="headerlink" href="#s9-module-test-coverage-rule-t1-completion" title="Permanent link">&para;</a></h2>
+<p><strong>Source:</strong> APM rules/docs/codebase audit — 2026-05-29.</p>
+<p>36 of 70 module files have no corresponding test file. This is a blocking RULE-T1
+violation and means more than half the business logic layer has zero automated
+regression coverage. Any change to an untested module is undetectable until it
+reaches the user.</p>
+<h3 id="s9-1-tier-1-utility-and-plumbing-modules">S9-1  Tier 1 — utility and plumbing modules<a class="headerlink" href="#s9-1-tier-1-utility-and-plumbing-modules" title="Permanent link">&para;</a></h3>
+<p>Lowest-risk files; no network I/O. Add import test + at least one behavioural test
+for each:
+- <code>modules/colours.py</code> — test colour constant names and hex format
+- <code>modules/exporter.py</code> — test CSV/JSON serialisation with mock data
+- <code>modules/log_chart.py</code> — test chart data builder with stub log entries
+- <code>modules/mac_lookup.py</code> — test OUI prefix extraction (no network required)
+- <code>modules/name_resolver.py</code> — test fallback resolution chain with mocked calls
+- <code>modules/nl_query.py</code> — test query parsing for known patterns
+- <code>modules/protocol_animator.py</code> — test scene building returns valid AnimNode/AnimStep
+- <code>modules/web_dashboard.py</code> — test <code>build_html()</code> returns valid HTML string</p>
+<h3 id="s9-2-tier-2-scan-and-detection-modules">S9-2  Tier 2 — scan and detection modules<a class="headerlink" href="#s9-2-tier-2-scan-and-detection-modules" title="Permanent link">&para;</a></h3>
+<p>Each requires mocked scapy/nmap/socket to avoid live network calls:
+- <code>modules/arp_monitor.py</code>
+- <code>modules/bandwidth_monitor.py</code>
+- <code>modules/dhcp_detector.py</code>
+- <code>modules/dhcp_lease_scanner.py</code>
+- <code>modules/dns_correlator.py</code>
+- <code>modules/dns_zone_scanner.py</code>
+- <code>modules/ha_detector.py</code>
+- <code>modules/internet_exposure.py</code>
+- <code>modules/os_fingerprint.py</code>
+- <code>modules/port_scanner.py</code>
+- <code>modules/private_endpoint_checker.py</code>
+- <code>modules/rogue_device.py</code>
+- <code>modules/smb_enumerator.py</code>
+- <code>modules/snmp_poller.py</code>
+- <code>modules/storm_analyser.py</code>
+- <code>modules/stp_detector.py</code>
+- <code>modules/syn_scanner.py</code>
+- <code>modules/wifi_scanner.py</code></p>
+<p>Mark all with <code>@pytest.mark.live</code> if they require real network; ensure CI skips them.</p>
+<h3 id="s9-3-tier-3-report-enrichment-and-display-modules">S9-3  Tier 3 — report, enrichment and display modules<a class="headerlink" href="#s9-3-tier-3-report-enrichment-and-display-modules" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>modules/cloud_metadata.py</code> — test IMDS URL construction, mock <code>requests</code></li>
+<li><code>modules/diagnostic_card.py</code> — test PNG/HTML generation with stub grade data</li>
+<li><code>modules/digest_builder.py</code> — test 7-day summary output with stub MetricStore</li>
+<li><code>modules/hw_detect.py</code> — test device list parsing with mock pyserial/usb data</li>
+<li><code>modules/lab_scenarios.py</code> — test scenario list completeness and result dataclasses</li>
+<li><code>modules/network_diagnostics.py</code> — test ping/DNS result schema</li>
+<li><code>modules/process_monitor.py</code> — test socket-map parsing with mock psutil data</li>
+<li><code>modules/report_exporter.py</code> (supplemental; S2-2 split may change structure)</li>
+<li><code>modules/speed_tester.py</code> — test backend cascade fallback logic</li>
+<li><code>modules/threat_intel.py</code> — test DB lookup with stub data; mock AbuseIPDB calls</li>
+</ul>
+<h3 id="s9-4-coverage-gate-for-module-tests">S9-4  Coverage gate for module tests<a class="headerlink" href="#s9-4-coverage-gate-for-module-tests" title="Permanent link">&para;</a></h3>
+<p>Add <code>tests/test_module_coverage_gate.py</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">EXEMPT</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;metric_store_schema&quot;</span><span class="p">,</span> <span class="s2">&quot;metric_store_io&quot;</span><span class="p">,</span> <span class="o">...</span><span class="p">}</span>  <span class="c1"># post-split fragments</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_every_module_has_a_test_file</span><span class="p">():</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>    <span class="n">modules</span> <span class="o">=</span> <span class="p">{</span><span class="n">p</span><span class="o">.</span><span class="n">stem</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">(</span><span class="n">ROOT</span> <span class="o">/</span> <span class="s2">&quot;modules&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">&quot;*.py&quot;</span><span class="p">)</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">p</span><span class="o">.</span><span class="n">stem</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;_&quot;</span><span class="p">)}</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>    <span class="n">tests</span>   <span class="o">=</span> <span class="p">{</span><span class="n">p</span><span class="o">.</span><span class="n">stem</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;test_&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">(</span><span class="n">ROOT</span> <span class="o">/</span> <span class="s2">&quot;tests&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">&quot;test_*.py&quot;</span><span class="p">)}</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>    <span class="n">missing</span> <span class="o">=</span> <span class="n">modules</span> <span class="o">-</span> <span class="n">tests</span> <span class="o">-</span> <span class="n">EXEMPT</span>
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>    <span class="k">assert</span> <span class="ow">not</span> <span class="n">missing</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;Modules with no test file: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">missing</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span>
+</code></pre></div>
+<p>This gate prevents regressions silently accruing new untested modules.</p>
+<hr />
+<h2 id="s10-hardcoded-colour-purge-rule-1-rule-ah3">S10 — Hardcoded Colour Purge (RULE-1 / RULE-AH3)<a class="headerlink" href="#s10-hardcoded-colour-purge-rule-1-rule-ah3" title="Permanent link">&para;</a></h2>
+<p><strong>Source:</strong> APM rules/docs/codebase audit — 2026-05-29.</p>
+<p>44 UI files contain raw hex colour strings (<code>#005A9E</code>, <code>#EAEAEA</code>, <code>#fff</code>, etc.) in
+<code>setStyleSheet()</code> calls and widget constructors. RULE-1 and RULE-AH3 both prohibit
+this. The practical risk is theme-switching breakage: colours hardcoded in page
+files override the theme tokens in <code>ui/styles.py</code>, causing widgets to ignore
+Midnight Pro and Obsidian Neon themes entirely.</p>
+<h3 id="s10-1-inventory-missing-tokens-in-uistylespy">S10-1  Inventory missing tokens in <code>ui/styles.py</code><a class="headerlink" href="#s10-1-inventory-missing-tokens-in-uistylespy" title="Permanent link">&para;</a></h3>
+<p>Before touching page files, audit all hex strings found in the 44 files and
+determine which are already present in <code>ui/styles.py</code> under a different name, and
+which are genuinely missing. Add missing tokens to <code>ui/styles.py</code> with descriptive
+names. Never add a token whose value duplicates an existing one — use the existing
+name. Common gaps identified in the audit:
+- <code>#254A6E</code> — deep navy (used in automation, connections pages)
+- <code>#005A9E</code>, <code>#005FA3</code>, <code>#006BBD</code> — accent dark variants → map to <code>ACCENT_DARK</code>
+- <code>#EAEAEA</code>, <code>#ECECEC</code> — light grey borders → map to <code>BORDER</code> or add <code>BORDER_LIGHT</code>
+- <code>#9BA8B4</code>, <code>#B0C4D8</code> — muted blue-grey → map to <code>TEXT_SECONDARY</code> or add token
+- <code>#1e2d3d</code>, <code>#3a4f63</code> — dark chart backgrounds → add to <code>modules/colours.py</code></p>
+<h3 id="s10-2-batch-replace-hardcoded-hex-in-uipagespy">S10-2  Batch-replace hardcoded hex in <code>ui/pages/*.py</code><a class="headerlink" href="#s10-2-batch-replace-hardcoded-hex-in-uipagespy" title="Permanent link">&para;</a></h3>
+<p>Work file-by-file. For each replacement:
+1. Identify the token name in <code>ui/styles.py</code>.
+2. Ensure <code>from ui.styles import TOKEN</code> is at the top of the file.
+3. Replace the hex string with the token inside the f-string or direct call.
+4. Run <code>python tools/debug_launch.py</code> after every file — do not batch across files.</p>
+<p>Priority order (largest violation count first):
+<code>baseline_page</code>, <code>geo_map_page</code>, <code>dhcp_lease_page</code>, <code>diagnosis_page</code>, <code>dns_zone_page</code>,
+<code>home_page</code>, <code>hardware_integration_page</code>, then remaining 30 pages.</p>
+<h3 id="s10-3-batch-replace-hardcoded-hex-in-uiwidgetspy-and-root-ui-files">S10-3  Batch-replace hardcoded hex in <code>ui/widgets/*.py</code> and root <code>ui/</code> files<a class="headerlink" href="#s10-3-batch-replace-hardcoded-hex-in-uiwidgetspy-and-root-ui-files" title="Permanent link">&para;</a></h3>
+<p>Same process as S10-2. Affected: <code>coach_mark.py</code>, <code>density_toggle.py</code>,
+<code>device_popover.py</code>, <code>explainer_panel.py</code>, <code>page_header.py</code>, <code>protocol_canvas.py</code>,
+<code>pulsing_dot.py</code>, <code>dashboard.py</code>, <code>live_graph.py</code>, <code>first_run_dialog.py</code>,
+<code>system_tray.py</code>, <code>npcap_banner.py</code>.</p>
+<h3 id="s10-4-enforce-via-test_codeql_preventionpy-extension">S10-4  Enforce via <code>test_codeql_prevention.py</code> extension<a class="headerlink" href="#s10-4-enforce-via-test_codeql_preventionpy-extension" title="Permanent link">&para;</a></h3>
+<p>Extend the existing <code>test_codeql_prevention.py</code> (created in S4-1) with:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">_HEX_PATTERN</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;[&quot;</span><span class="se">\&#39;</span><span class="s1">](#[0-9A-Fa-f]{3,6})[&quot;</span><span class="se">\&#39;</span><span class="s1">]&#39;</span><span class="p">)</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="n">_ALLOWED_FILES</span> <span class="o">=</span> <span class="p">{</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;ui/styles.py&quot;</span><span class="p">),</span> <span class="n">Path</span><span class="p">(</span><span class="s2">&quot;modules/colours.py&quot;</span><span class="p">)}</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_no_hardcoded_hex_outside_style_files</span><span class="p">():</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>    <span class="n">offenders</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>    <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">&quot;ui/**/*.py&quot;</span><span class="p">):</span>
+<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>        <span class="k">if</span> <span class="n">path</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">ROOT</span><span class="p">)</span> <span class="ow">in</span> <span class="n">_ALLOWED_FILES</span><span class="p">:</span>
+<a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>            <span class="k">continue</span>
+<a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>        <span class="n">source</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span>
+<a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a>        <span class="n">tree</span> <span class="o">=</span> <span class="n">ast</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
+<a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a>        <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">ast</span><span class="o">.</span><span class="n">walk</span><span class="p">(</span><span class="n">tree</span><span class="p">):</span>
+<a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">ast</span><span class="o">.</span><span class="n">Constant</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+<a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a>                <span class="k">if</span> <span class="n">_HEX_PATTERN</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="nb">repr</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">value</span><span class="p">)):</span>
+<a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a>                    <span class="n">offenders</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">node</span><span class="o">.</span><span class="n">lineno</span><span class="p">,</span> <span class="n">node</span><span class="o">.</span><span class="n">value</span><span class="p">))</span>
+<a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a>    <span class="k">assert</span> <span class="ow">not</span> <span class="n">offenders</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;Hardcoded hex colours: </span><span class="si">{</span><span class="n">offenders</span><span class="p">[:</span><span class="mi">10</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span>
+</code></pre></div>
+<p>This gate is CI-blocking once S10-2 and S10-3 are complete.</p>
+<hr />
+<h2 id="s11-page-help-feature-discoverability-rule-d1-rule-d2">S11 — Page Help &amp; Feature Discoverability (RULE-D1 + RULE-D2)<a class="headerlink" href="#s11-page-help-feature-discoverability-rule-d1-rule-d2" title="Permanent link">&para;</a></h2>
+<p><strong>Source:</strong> APM rules/docs/codebase audit — 2026-05-29.</p>
+<p>Two discoverability rules are violated across the board:
+- <strong>RULE-D1</strong>: zero <code>_PAGE_HELP</code> entries exist in <code>dashboard.py</code> (61 nav labels need one each)
+- <strong>RULE-D2</strong>: 25 of 61 pages have no <code>_FEATURES</code> entry; 4 existing entries reference stale nav labels</p>
+<p>Without <code>_PAGE_HELP</code>, the <code>?</code> help button on every page is silently empty.
+Without <code>_FEATURES</code>, nearly half the app's pages are invisible to the Feature Guide.</p>
+<h3 id="s11-1-add-_page_help-entries-for-all-61-nav-labels">S11-1  Add <code>_PAGE_HELP</code> entries for all 61 nav labels<a class="headerlink" href="#s11-1-add-_page_help-entries-for-all-61-nav-labels" title="Permanent link">&para;</a></h3>
+<p><code>_PAGE_HELP</code> entries live in <code>ui/dashboard.py</code>. Add all 61 entries following the
+pattern in RULE-D1. Each entry needs a short title (≤60 chars) and one or two plain-
+English sentences. Group entries by nav section so they can be reviewed at a glance.
+Example for a currently-missing entry:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">_PAGE_HELP</span><span class="p">[</span><span class="s2">&quot;Threat Intel&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>    <span class="s2">&quot;Threat Intelligence Lookup&quot;</span><span class="p">,</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>    <span class="s2">&quot;Query IPs found in your scan against AbuseIPDB and the local threat database. &quot;</span>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>    <span class="s2">&quot;First use requires consent to enable external lookups.&quot;</span>
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="p">)</span>
+</code></pre></div></p>
+<h3 id="s11-2-fix-4-stale-_features-page-references-in-discover_pagepy">S11-2  Fix 4 stale <code>_FEATURES</code> page references in <code>discover_page.py</code><a class="headerlink" href="#s11-2-fix-4-stale-_features-page-references-in-discover_pagepy" title="Permanent link">&para;</a></h3>
+<p>The <code>"page"</code> field in <code>_FEATURES</code> must exactly match the nav label string passed to
+<code>_nav_add_rail_item()</code>. Four entries are broken:</p>
+<table>
+<thead>
+<tr>
+<th>Current (broken)</th>
+<th>Correct nav label</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"Diagnose"</code></td>
+<td><code>"What's Wrong?"</code></td>
+</tr>
+<tr>
+<td><code>"Logs"</code></td>
+<td><code>"Network Logger"</code></td>
+</tr>
+<tr>
+<td><code>"Network Timeline"</code></td>
+<td><code>None</code> (not navigable)</td>
+</tr>
+<tr>
+<td><code>"Threat Intelligence"</code></td>
+<td><code>"Threat Intel"</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="s11-3-add-25-missing-_features-entries-in-discover_pagepy">S11-3  Add 25 missing <code>_FEATURES</code> entries in <code>discover_page.py</code><a class="headerlink" href="#s11-3-add-25-missing-_features-entries-in-discover_pagepy" title="Permanent link">&para;</a></h3>
+<p>Every page listed below must have an entry added to <code>_FEATURES</code> (all six fields
+mandatory per RULE-D2). Assign to the most accurate <code>group</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Page label</th>
+<th>Suggested group</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bandwidth Usage</td>
+<td><code>"Monitoring"</code></td>
+</tr>
+<tr>
+<td>CVE Tracker</td>
+<td><code>"Security"</code></td>
+</tr>
+<tr>
+<td>Cloud Metadata Probe</td>
+<td><code>"Security"</code></td>
+</tr>
+<tr>
+<td>Config Snapshots</td>
+<td><code>"Advanced"</code></td>
+</tr>
+<tr>
+<td>Custom Triggers</td>
+<td><code>"Advanced"</code></td>
+</tr>
+<tr>
+<td>DHCP Rogue Monitor</td>
+<td><code>"Security"</code></td>
+</tr>
+<tr>
+<td>Device Risk Score</td>
+<td><code>"Security"</code></td>
+</tr>
+<tr>
+<td>Exposed to Internet</td>
+<td><code>"Security"</code></td>
+</tr>
+<tr>
+<td>Full Device Discovery</td>
+<td><code>"Security"</code></td>
+</tr>
+<tr>
+<td>Help &amp; Reference</td>
+<td><code>"Hidden Features"</code></td>
+</tr>
+<tr>
+<td>Home Automation</td>
+<td><code>"Monitoring"</code></td>
+</tr>
+<tr>
+<td>IPv6 Devices</td>
+<td><code>"Monitoring"</code></td>
+</tr>
+<tr>
+<td>Inventory Changes</td>
+<td><code>"Monitoring"</code></td>
+</tr>
+<tr>
+<td>Login Test</td>
+<td><code>"Security"</code></td>
+</tr>
+<tr>
+<td>Maintenance Windows</td>
+<td><code>"Advanced"</code></td>
+</tr>
+<tr>
+<td>OS Detection</td>
+<td><code>"Security"</code></td>
+</tr>
+<tr>
+<td>Port Scan (TCP)</td>
+<td><code>"Security"</code></td>
+</tr>
+<tr>
+<td>Port Scan (UDP)</td>
+<td><code>"Security"</code></td>
+</tr>
+<tr>
+<td>Private Endpoint Check</td>
+<td><code>"Security"</code></td>
+</tr>
+<tr>
+<td>Recon Plugins</td>
+<td><code>"Security"</code></td>
+</tr>
+<tr>
+<td>SNMP Device Info</td>
+<td><code>"Advanced"</code></td>
+</tr>
+<tr>
+<td>Threat Intel</td>
+<td><code>"Security"</code></td>
+</tr>
+<tr>
+<td>Trend Forecasts</td>
+<td><code>"Advanced"</code></td>
+</tr>
+<tr>
+<td>Windows Shares (SMB)</td>
+<td><code>"Security"</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="s11-4-ci-gate-for-help-feature-parity">S11-4  CI gate for help + feature parity<a class="headerlink" href="#s11-4-ci-gate-for-help-feature-parity" title="Permanent link">&para;</a></h3>
+<p>Extend <code>tests/test_nav_completeness.py</code> with two new checks:
+1. Every label in <code>_nav_item_labels</code> has a non-empty <code>_PAGE_HELP</code> entry.
+2. Every label in <code>_nav_item_labels</code> has a <code>_FEATURES</code> entry whose <code>"page"</code> either
+   matches the label exactly or is <code>None</code> (intentionally non-navigable).</p>
+<hr />
+<h2 id="s12-pyinstaller-spec-integrity-rule-b1">S12 — PyInstaller Spec Integrity (RULE-B1)<a class="headerlink" href="#s12-pyinstaller-spec-integrity-rule-b1" title="Permanent link">&para;</a></h2>
+<p><strong>Source:</strong> APM rules/docs/codebase audit — 2026-05-29.</p>
+<p>Two modules are missing from <code>hiddenimports</code> in <code>NetSentinel.spec</code>. Both exist on
+disk and are documented in the architecture, but will produce <code>ModuleNotFoundError</code>
+at runtime in an installed build — a failure mode that does not appear in source
+runs or the test suite, only in production.</p>
+<p>Four additional spec entries are duplicated, which adds noise but is otherwise
+harmless.</p>
+<h3 id="s12-1-add-missing-hiddenimports">S12-1  Add missing hiddenimports<a class="headerlink" href="#s12-1-add-missing-hiddenimports" title="Permanent link">&para;</a></h3>
+<p>In <code>NetSentinel.spec</code>, add to the <code>hiddenimports</code> list:
+- <code>"modules.nspkg"</code>
+- <code>"modules.plugin_tools"</code></p>
+<h3 id="s12-2-deduplicate-spec-entries">S12-2  Deduplicate spec entries<a class="headerlink" href="#s12-2-deduplicate-spec-entries" title="Permanent link">&para;</a></h3>
+<p>Remove the duplicate occurrences of:
+- <code>"modules.deco_client"</code> (appears twice)
+- <code>"modules.diagnostic_card"</code> (appears twice)
+- <code>"modules.wifi_heatmap"</code> (appears twice)
+- <code>"ui.pages.trigger_builder_page"</code> (appears twice)</p>
+<h3 id="s12-3-ci-gate-for-spec-completeness">S12-3  CI gate for spec completeness<a class="headerlink" href="#s12-3-ci-gate-for-spec-completeness" title="Permanent link">&para;</a></h3>
+<p>Add <code>tests/test_spec_hiddenimports.py</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_all_modules_in_spec_hiddenimports</span><span class="p">():</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>    <span class="n">spec</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">&quot;NetSentinel.spec&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">()</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>    <span class="n">missing</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>    <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;modules&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">&quot;*.py&quot;</span><span class="p">)):</span>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>        <span class="k">if</span> <span class="n">path</span><span class="o">.</span><span class="n">stem</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;_&quot;</span><span class="p">):</span>
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>            <span class="k">continue</span>
+<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>        <span class="n">key</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;&quot;modules.</span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">stem</span><span class="si">}</span><span class="s1">&quot;&#39;</span>
+<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>        <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">spec</span><span class="p">:</span>
+<a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a>            <span class="n">missing</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+<a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a>    <span class="k">assert</span> <span class="ow">not</span> <span class="n">missing</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;Missing from hiddenimports: </span><span class="si">{</span><span class="n">missing</span><span class="si">}</span><span class="s2">&quot;</span>
+</code></pre></div>
+<p>Run as part of the pre-release checklist (not the main suite — spec is build
+artefact, not source).</p>
+<hr />
+<h2 id="s13-dashboardpy-tab-builder-extraction-critical-remaining-s1-work">S13 — dashboard.py Tab Builder Extraction (Critical remaining S1 work)<a class="headerlink" href="#s13-dashboardpy-tab-builder-extraction-critical-remaining-s1-work" title="Permanent link">&para;</a></h2>
+<p><code>_build_tabs()</code> (884 lines) and the sibling tab-builder methods account for ~3,000 lines of
+dashboard.py.  They build the UI for each security audit result tab (Port Scan, CVE, SYN,
+UDP, OS fingerprint, exposure, etc.) and have zero dependency on the nav shell.  Extracting
+them is the single highest-leverage step remaining on the S1 goal.</p>
+<h3 id="s13-1-extract-uitabs-package">S13-1  Extract <code>ui/tabs/</code> package<a class="headerlink" href="#s13-1-extract-uitabs-package" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>ui/tabs/__init__.py         # re-exports tab factory functions
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>ui/tabs/scan_tabs.py        # _build_m1_tab, _build_tabs (all security scan tabs)
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>ui/tabs/diag_tabs.py        # _build_diagnostics_tab, _build_benchmark_tab, _build_logger_tab
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>ui/tabs/network_tabs.py     # _build_network_info_tab, _build_advanced_tools_tab
+</code></pre></div>
+<p>Each file contains pure UI-construction functions that take <code>window: Dashboard</code> as their
+first argument (same pattern used by <code>ScanResultMixin</code>).  Called once from <code>Dashboard._build_ui()</code>.</p>
+<p>Target: <code>dashboard.py</code> ≤ 7,000 lines after this split.</p>
+<h3 id="s13-2-extract-_build_help_tab-to-uihelppy-complete-s1-3">S13-2  Extract <code>_build_help_tab()</code> to <code>ui/help.py</code> (complete S1-3)<a class="headerlink" href="#s13-2-extract-_build_help_tab-to-uihelppy-complete-s1-3" title="Permanent link">&para;</a></h3>
+<p><code>_build_help_tab()</code> (585 lines) and its <code>_section()</code>, <code>_entry()</code>, <code>_subsection()</code> helpers
+are still in <code>dashboard.py</code>.  Extract to <code>ui/help.py</code> as <code>build_help_tab(window)</code>.
+The <code>_PAGE_HELP</code> dict is already there from S1-3 partial.</p>
+<p>Target: removes 600+ lines from <code>dashboard.py</code>.</p>
+<h3 id="s13-3-extract-_build_header-and-_build_update_bar-to-uiheaderpy">S13-3  Extract <code>_build_header()</code> and <code>_build_update_bar()</code> to <code>ui/header.py</code><a class="headerlink" href="#s13-3-extract-_build_header-and-_build_update_bar-to-uiheaderpy" title="Permanent link">&para;</a></h3>
+<p>The top application bar builder (<code>_build_header</code>, 246 lines, plus <code>_build_mode_bar</code>,
+<code>_build_update_bar</code>, <code>_toggle_maximize</code>, <code>changeEvent</code>, <code>resizeEvent</code>, <code>showEvent</code>,
+<code>_install_snap_subclass</code>, <code>_install_edge_grips</code>) is a self-contained frameless-window
+concern.  Extract to <code>ui/header.py</code>.</p>
+<p>Target: removes ~500 lines from <code>dashboard.py</code>.</p>
+<h3 id="s13-4-extract-settings-persistence-to-uiapp_settingspy">S13-4  Extract settings persistence to <code>ui/app_settings.py</code><a class="headerlink" href="#s13-4-extract-settings-persistence-to-uiapp_settingspy" title="Permanent link">&para;</a></h3>
+<p><code>_restore_settings()</code> (109 lines), <code>_save_settings()</code>, and related QSettings methods form
+a standalone persistence layer.  Extract to <code>ui/app_settings.py</code> as
+<code>restore_settings(window)</code> and <code>save_settings(window)</code>.</p>
+<p>Target: removes ~250 lines from <code>dashboard.py</code>.</p>
+<h3 id="s13-5-tighten-known_large_ui_filesdashboardpy-budget-after-each-split">S13-5  Tighten <code>KNOWN_LARGE_UI_FILES["dashboard.py"]</code> budget after each split<a class="headerlink" href="#s13-5-tighten-known_large_ui_filesdashboardpy-budget-after-each-split" title="Permanent link">&para;</a></h3>
+<p>After S13-1: set budget to <strong>7,200</strong>.
+After S13-2: set budget to <strong>6,500</strong>.
+After S13-3: set budget to <strong>6,000</strong>.
+After S13-4: set budget to <strong>5,700</strong>.
+Final target once all S1+S13 splits are complete: <strong>3,000</strong>.</p>
+<hr />
+<h2 id="s14-complete-oversize-page-reductions">S14 — Complete Oversize Page Reductions<a class="headerlink" href="#s14-complete-oversize-page-reductions" title="Permanent link">&para;</a></h2>
+<p>The original S3 sprint intended to reduce large page files.  Sprint 4 delivered
+S3-1, S3-2, S3-3 but not their targets.  This section tracks the remaining reductions.</p>
+<h3 id="s14-1-complete-home_pagepy-split-2747-1200">S14-1  Complete home_page.py split (2,747 → ≤1,200)<a class="headerlink" href="#s14-1-complete-home_pagepy-split-2747-1200" title="Permanent link">&para;</a></h3>
+<p>The <code>HomePage</code> class contains six large <code>_build_*</code> section methods that are standalone
+UI concerns.  Extract each as a <code>QWidget</code> subclass to <code>ui/widgets/home_widgets.py</code>
+(which already exists from S3-3):</p>
+<ul>
+<li><code>_build_hero_section()</code> → <code>HeroCard(QWidget)</code> — grade ring + sparkline + metrics</li>
+<li><code>_build_suggestions_strip()</code> → <code>SuggestionsStrip(QWidget)</code> — "What to do next" cards</li>
+<li><code>_build_digest_card()</code> → <code>DigestCard(QWidget)</code> — weekly digest notification</li>
+<li><code>_build_tips_card()</code> → <code>TipsCard(QWidget)</code> — dismissible quick tips</li>
+<li><code>_build_since_last_session()</code> → <code>SessionBanner(QWidget)</code> — new devices / outages</li>
+<li><code>_build_dashboard_strip()</code> → <code>DashboardStrip(QWidget)</code> — browser dashboard link</li>
+</ul>
+<p>Each extracted widget is independently testable.  Target: home_page.py ≤ 1,200 lines.</p>
+<h3 id="s14-2-complete-hardware_integration_pagepy-reduction-1701-900">S14-2  Complete hardware_integration_page.py reduction (1,701 → ≤900)<a class="headerlink" href="#s14-2-complete-hardware_integration_pagepy-reduction-1701-900" title="Permanent link">&para;</a></h3>
+<p>The S3-1 target was ~800 lines; actual is 1,701.  The remaining 800+ lines of excess are:
+- <code>_build_guide_section()</code> and its "How to write a plugin" content blocks (~400 lines)
+- <code>_build_hub_grid()</code> and card layout management (~300 lines)
+- Worker setup for community download threads (~100 lines)</p>
+<p>The guide section has no dependency on the hub grid.  Extract to <code>ui/widgets/plugin_guide.py</code>.</p>
+<h3 id="s14-3-add-5-untracked-large-pages-to-known_large_ui_files">S14-3  Add 5 untracked large pages to <code>KNOWN_LARGE_UI_FILES</code><a class="headerlink" href="#s14-3-add-5-untracked-large-pages-to-known_large_ui_files" title="Permanent link">&para;</a></h3>
+<p>All five pages below exceed <code>UI_DEFAULT_BUDGET</code> (1,000 lines) and are invisible to the
+LOC gate:</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Lines</th>
+<th>Split target</th>
+<th>Split note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>notifications_page.py</code></td>
+<td>1,812</td>
+<td>900</td>
+<td>Extract per-channel config panels</td>
+</tr>
+<tr>
+<td><code>log_hub_page.py</code></td>
+<td>1,648</td>
+<td>900</td>
+<td>Extract <code>LogSourcePanel</code> base class</td>
+</tr>
+<tr>
+<td><code>settings_page.py</code></td>
+<td>1,526</td>
+<td>800</td>
+<td>Extract per-section <code>QWidget</code> subclasses</td>
+</tr>
+<tr>
+<td><code>speed_test_page.py</code></td>
+<td>1,336</td>
+<td>800</td>
+<td>Extract modem signal panel</td>
+</tr>
+<tr>
+<td><code>discover_page.py</code></td>
+<td>1,319</td>
+<td>800</td>
+<td>Extract feature card widget</td>
+</tr>
+</tbody>
+</table>
+<p>Add all five to <code>KNOWN_LARGE_UI_FILES</code> in <code>test_module_loc.py</code> immediately — even before
+splitting — so they cannot grow further without a failing test.</p>
+<hr />
+<h2 id="s15-new-widget-file-governance">S15 — New Widget File Governance<a class="headerlink" href="#s15-new-widget-file-governance" title="Permanent link">&para;</a></h2>
+<p>Sprint 4 created three large new files that are not yet tracked by any LOC gate.</p>
+<h3 id="s15-1-register-sprint-4-new-files-in-known_large_ui_files">S15-1  Register Sprint 4 new files in <code>KNOWN_LARGE_UI_FILES</code><a class="headerlink" href="#s15-1-register-sprint-4-new-files-in-known_large_ui_files" title="Permanent link">&para;</a></h3>
+<p>Add to <code>test_module_loc.py::KNOWN_LARGE_UI_FILES</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="c1"># Hub card widget + all plugin helper functions.</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="c1"># Further split: helper functions → ui/widgets/hub_helpers.py (target: hub_card.py ≤ 900)</span>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="s2">&quot;hub_card.py&quot;</span><span class="p">:</span> <span class="mi">1950</span><span class="p">,</span>
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>
+<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="c1"># All Overview tile classes + _TILE_CLASSES/_DEFAULT_ORDER.</span>
+<a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="c1"># Single concern, appropriate size for now.  Watch for growth.</span>
+<a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="s2">&quot;overview_tile.py&quot;</span><span class="p">:</span> <span class="mi">1650</span><span class="p">,</span>
+<a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>
+<a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a><span class="c1"># ScanResultMixin — all _on_*_result handlers.</span>
+<a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a><span class="c1"># If new scan types are added, split by domain: security_wiring.py, monitor_wiring.py.</span>
+<a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a><span class="s2">&quot;scan_wiring.py&quot;</span><span class="p">:</span> <span class="mi">1200</span><span class="p">,</span>
+</code></pre></div>
+<p>Note: these budgets apply to the <code>ui/</code> root and <code>ui/widgets/</code> directories.  Update
+the LOC test to also check <code>ui/widgets/*.py</code> and <code>ui/scan_wiring.py</code>.</p>
+<h3 id="s15-2-split-hub_cardpy-1902-900-helpers">S15-2  Split <code>hub_card.py</code> (1,902 → ≤ 900 + helpers)<a class="headerlink" href="#s15-2-split-hub_cardpy-1902-900-helpers" title="Permanent link">&para;</a></h3>
+<p>The 700-line helper section in <code>hub_card.py</code> (<code>_load_health</code>, <code>_record_success</code>,
+<code>_load_paths</code>, <code>_save_paths</code>, <code>_load_instances</code>, etc.) has no widget-level logic — it is
+purely data persistence and health tracking.  Extract to <code>ui/widgets/hub_helpers.py</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>ui/widgets/hub_helpers.py    # all helper functions and constants (lines 25–700)
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>ui/widgets/hub_card.py       # HubCard, _ModemDetailPanel, _RouterDetailPanel, PipInstallDialog (~800 lines)
+</code></pre></div>
+<p><code>hardware_integration_page.py</code> import block updates accordingly.</p>
+<h3 id="s15-3-document-mock-patch-canonical-locations">S15-3  Document mock-patch canonical locations<a class="headerlink" href="#s15-3-document-mock-patch-canonical-locations" title="Permanent link">&para;</a></h3>
+<p>Add to <code>tests/CLAUDE.md</code> (test conventions):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>## Mock patch canonical locations
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>When patching functions that live in ui/widgets/ but are re-exported by ui/pages/:
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>  → Patch at the DEFINITION site, not the re-export site.
+<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>
+<a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>  # WRONG — patches the re-export namespace, not where the code runs
+<a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a>  patch(&quot;ui.pages.hardware_integration_page._save_health&quot;, ...)
+<a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a>
+<a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a>  # CORRECT — patches where _record_success actually looks up _save_health
+<a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a>  patch(&quot;ui.widgets.hub_card._save_health&quot;, ...)
+<a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a>
+<a id="__codelineno-20-12" name="__codelineno-20-12" href="#__codelineno-20-12"></a>Files currently re-exporting from hub_card:
+<a id="__codelineno-20-13" name="__codelineno-20-13" href="#__codelineno-20-13"></a>  ui/pages/hardware_integration_page.py → all hub_card symbols
+</code></pre></div>
+<hr />
+<h2 id="s8-documentation-health">S8 — Documentation Health<a class="headerlink" href="#s8-documentation-health" title="Permanent link">&para;</a></h2>
+<h3 id="s8-1-mark-plugin_robustness_plan-as-complete">S8-1  Mark PLUGIN_ROBUSTNESS_PLAN as complete<a class="headerlink" href="#s8-1-mark-plugin_robustness_plan-as-complete" title="Permanent link">&para;</a></h3>
+<p>All items in <code>PLUGIN_ROBUSTNESS_PLAN.md</code> are shipped (v1.9.52, confirmed by test
+files existing and passing).  Update the plan to mark v1.9.49 items ✅ and add
+completion note.  Move to <code>docs/completed/</code> alongside <code>PLUGIN_ECOSYSTEM_PLAN.md</code>.</p>
+<h3 id="s8-2-architecture-docs-reflect-current-structure">S8-2  Architecture docs reflect current structure<a class="headerlink" href="#s8-2-architecture-docs-reflect-current-structure" title="Permanent link">&para;</a></h3>
+<p><code>CLAUDE.md</code> and <code>architecture.md</code> still list files in the original flat structure.
+After S1 and S3 splits, update both docs to reflect <code>ui/nav/</code> package,
+<code>ui/widgets/hub_card.py</code>, and the new module layout.</p>
+<h3 id="s8-3-version-history-in-project-visionmd">S8-3  Version history in project-vision.md<a class="headerlink" href="#s8-3-version-history-in-project-visionmd" title="Permanent link">&para;</a></h3>
+<p><code>project-vision.md</code> still shows "v1.9.40 → v1.9.41 → v1.9.42" as condensed history.
+Update to reflect actual history: v1.9.40 → ... → v1.9.54 with one-line summaries
+of each sprint focus.</p>
+<hr />
+<h2 id="implementation-order">Implementation Order<a class="headerlink" href="#implementation-order" title="Permanent link">&para;</a></h2>
+<p>Phased to minimise risk: test infrastructure first (S0), then the most critical
+structural changes (S1/S13), then module splits (S2), then data-layer health (S6),
+then worker coverage (S5), then test/prevention coverage (S9, S10).</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Item</th>
+<th>Sprint</th>
+<th>Version Target</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>✅ S0-1: Identify Qt-crash culprit</td>
+<td>1</td>
+<td>v1.9.56</td>
+<td>Root cause: QFileSystemWatcher OS threads; fixed with MagicMock patch</td>
+</tr>
+<tr>
+<td>2</td>
+<td>✅ S0-2: Session-scoped QApplication fixture</td>
+<td>1</td>
+<td>v1.9.56</td>
+<td>Removed module-level QApplication from 7 test files (RULE-WIN3)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>✅ S0-3: QSettings isolation fixture</td>
+<td>1</td>
+<td>v1.9.56</td>
+<td><code>isolated_settings</code> autouse fixture added to conftest.py</td>
+</tr>
+<tr>
+<td>4</td>
+<td>✅ S0-4: Full suite green gate</td>
+<td>1</td>
+<td>v1.9.56</td>
+<td>2136 passed, 4 skipped, exit 0</td>
+</tr>
+<tr>
+<td>5</td>
+<td>✅ S4-1: <code>test_codeql_prevention.py</code></td>
+<td>1</td>
+<td>v1.9.56</td>
+<td>bare-except + URL-substring AST checks</td>
+</tr>
+<tr>
+<td>6</td>
+<td>✅ S8-1: Mark robustness plan complete</td>
+<td>1</td>
+<td>v1.9.56</td>
+<td>PLUGIN_ROBUSTNESS_PLAN.md already in docs/completed/</td>
+</tr>
+<tr>
+<td>7</td>
+<td>✅ S1-1: Extract <code>ui/nav/</code> package (widget classes)</td>
+<td>3</td>
+<td>v1.9.58</td>
+<td><code>_RailButton</code>, <code>_FlyoutPanel</code> etc. → <code>ui/nav/rail.py</code>; dashboard.py −683 lines</td>
+</tr>
+<tr>
+<td>8</td>
+<td>✅ S1-2: Extract scan-result wiring</td>
+<td>4</td>
+<td>v1.9.59</td>
+<td>ScanResultMixin → <code>ui/scan_wiring.py</code>; dashboard.py −1,163 lines (10,046); 14 orphaned decorators removed</td>
+</tr>
+<tr>
+<td>9</td>
+<td>✅ S1-3 partial: Extract <code>_PAGE_HELP</code> dict to <code>ui/help.py</code></td>
+<td>2</td>
+<td>v1.9.58</td>
+<td>455 lines removed; <code>_build_help_tab()</code> (585 lines) still in dashboard.py — completed by S13-2</td>
+</tr>
+<tr>
+<td>10</td>
+<td>✅ S1-4: Add dashboard LOC budget test</td>
+<td>2</td>
+<td>v1.9.58</td>
+<td><code>test_module_loc.py::KNOWN_LARGE_UI_FILES["dashboard.py"] = 13700</code> — budget must be tightened (see S13-5)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>✅ S3-1: Extract HubCard to widget</td>
+<td>4</td>
+<td>v1.9.59</td>
+<td>Hub card family → <code>ui/widgets/hub_card.py</code> (1,902 lines); hardware_integration_page.py 4,055→1,701 lines</td>
+</tr>
+<tr>
+<td>12</td>
+<td>✅ S3-2: Extract OverviewTile</td>
+<td>4</td>
+<td>v1.9.59</td>
+<td>All tile classes → <code>ui/widgets/overview_tile.py</code> (1,620 lines); overview_page.py 2,536→633 lines</td>
+</tr>
+<tr>
+<td>13</td>
+<td>✅ S3-3 partial: Extract home helper widgets</td>
+<td>4</td>
+<td>v1.9.59</td>
+<td>4 helper classes → <code>ui/widgets/home_widgets.py</code>; home_page.py 3,027→2,747 lines; section widgets NOT extracted — see S14-1</td>
+</tr>
+<tr>
+<td>14</td>
+<td>✅ S8-2: Architecture docs update</td>
+<td>4</td>
+<td>v1.9.59</td>
+<td>CLAUDE.md + .apm/instructions + .github/instructions all updated with Sprint 4 new modules</td>
+</tr>
+<tr>
+<td>—</td>
+<td><strong>— Sprint 5 (target v1.9.60) —</strong></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>15</td>
+<td>✅ S15-1: Register Sprint 4 new files in <code>KNOWN_LARGE_UI_FILES</code></td>
+<td>5</td>
+<td>v1.9.60</td>
+<td>hub_card.py (2250), overview_tile.py (1950), scan_wiring.py (1300); 5 untracked pages added (S14-3); paths now relative to ui/ to support subdirs</td>
+</tr>
+<tr>
+<td>16</td>
+<td>✅ S13-5a: Tighten dashboard.py budget to 11,312</td>
+<td>5</td>
+<td>v1.9.60</td>
+<td>Actual was 11,112 (not 10,046 as plan estimated); budget set to actual+200</td>
+</tr>
+<tr>
+<td>17</td>
+<td>✅ S2-1: Split metric_store (1,673 → 623/449/547 lines)</td>
+<td>5</td>
+<td>v1.9.60</td>
+<td>metric_store_schema.py (DDL+dataclasses) + metric_store_queries.py (MetricStoreQueryMixin); 54+20 tests pass; budget tightened to 650</td>
+</tr>
+<tr>
+<td>18</td>
+<td>✅ S2-2: Split report_exporter (1,241 → 716/376/118 lines)</td>
+<td>5</td>
+<td>v1.9.60</td>
+<td>report_html.py (CSS+HTML helpers) + report_pdf.py (PDF cascade); 61 tests pass; budget tightened to 750</td>
+</tr>
+<tr>
+<td>19</td>
+<td>✅ S2-3: Split utils (1,055 → 421/458/171 lines)</td>
+<td>5</td>
+<td>v1.9.60</td>
+<td>utils_net.py (get_network_info etc.) + utils_platform.py (IPv6 scanning); utils.py exemption removed (now ≤600); 28+11 tests pass</td>
+</tr>
+<tr>
+<td>20</td>
+<td>✅ S2-4: Tests for new module files</td>
+<td>5</td>
+<td>v1.9.60</td>
+<td>test_metric_store_schema.py (12), test_metric_store_queries.py (20), test_utils_net.py (6), test_utils_platform.py (5), test_report_html.py (16)</td>
+</tr>
+<tr>
+<td>21</td>
+<td>✅ S6-1: WAL growth guard</td>
+<td>5</td>
+<td>v1.9.60</td>
+<td><code>_checkpoint_wal_if_needed()</code> in MetricStore.<strong>init</strong>; triggers at 50 MB</td>
+</tr>
+<tr>
+<td>22</td>
+<td>✅ S6-2: VACUUM on schema upgrade</td>
+<td>5</td>
+<td>v1.9.60</td>
+<td><code>PRAGMA VACUUM</code> added to <code>apply_sqlite_schema()</code> in metric_store_schema.py</td>
+</tr>
+<tr>
+<td>23</td>
+<td>✅ S6-3: Connection busy timeout</td>
+<td>5</td>
+<td>v1.9.60</td>
+<td><code>PRAGMA busy_timeout = 5000</code> in MetricStore._conn property</td>
+</tr>
+<tr>
+<td>24</td>
+<td>✅ S6-4: <code>test_metric_store_concurrency.py</code></td>
+<td>5</td>
+<td>v1.9.60</td>
+<td>5 tests: concurrent write, busy_timeout, WAL checkpoint trigger, schema+VACUUM, read consistency</td>
+</tr>
+<tr>
+<td>25</td>
+<td>✅ S5-1: Worker coverage audit</td>
+<td>5</td>
+<td>v1.9.60</td>
+<td>16 of 20 workers covered in test_worker_lifecycle.py; 3 gaps found: hw_detect, plugin, wifi_monitor</td>
+</tr>
+<tr>
+<td>26</td>
+<td>✅ S5-2: <code>test_worker_lifecycle_full.py</code></td>
+<td>5</td>
+<td>v1.9.60</td>
+<td>HwDetectWorker, PluginWorker, WiFiMonitorWorker; 10 tests pass</td>
+</tr>
+<tr>
+<td>27</td>
+<td>✅ S5-3: <code>_running</code> flag audit</td>
+<td>5</td>
+<td>v1.9.60</td>
+<td>scan_worker.py <code>while True</code> loops confirmed as queue-drain patterns (always break); no violations</td>
+</tr>
+<tr>
+<td>—</td>
+<td><strong>— Sprint 6 (target v1.9.61) —</strong></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>28</td>
+<td>✅ S13-1: Extract <code>ui/tabs.py</code> — <code>TabBuilderMixin</code></td>
+<td>6</td>
+<td>v1.9.61</td>
+<td><code>_build_tabs</code>, <code>_build_m1_tab</code>–<code>_build_advanced_tools_tab</code> etc. → <code>TabBuilderMixin</code>; dashboard.py 9,776→6,540 lines (−3,236)</td>
+</tr>
+<tr>
+<td>29</td>
+<td>✅ S13-2: Complete <code>_build_help_tab()</code> extraction to <code>ui/help.py</code></td>
+<td>6</td>
+<td>v1.9.61</td>
+<td>587-line method extracted as <code>build_help_tab(window)</code>; <code>_page_header</code> helper moved too</td>
+</tr>
+<tr>
+<td>30</td>
+<td>✅ S13-3: Extract <code>AppHeaderMixin</code> to <code>ui/header.py</code></td>
+<td>6</td>
+<td>v1.9.61</td>
+<td><code>_build_header</code>, <code>_DragHeader</code>, <code>_install_snap_subclass</code>, <code>_install_edge_grips</code>, <code>_build_update_bar</code>, etc. → <code>AppHeaderMixin</code> (659 lines)</td>
+</tr>
+<tr>
+<td>31</td>
+<td>✅ S13-4: Extract settings persistence to <code>ui/app_settings.py</code></td>
+<td>6</td>
+<td>v1.9.61</td>
+<td><code>save_settings()</code>, <code>restore_settings()</code>, <code>center_on_screen()</code> extracted; dashboard.py −166 lines</td>
+</tr>
+<tr>
+<td>32</td>
+<td>✅ S13-5b: Tighten dashboard.py budget to 6,740 (actual 6,540+200)</td>
+<td>6</td>
+<td>v1.9.61</td>
+<td>Far exceeded target of 7,200; budget updated in test_module_loc.py</td>
+</tr>
+<tr>
+<td>33</td>
+<td>✅ S14-1: home_page.py split (3,032 → 2,238 lines)</td>
+<td>7</td>
+<td>v1.9.61</td>
+<td>FreshnessStrip + GettingStartedCard extracted to home_widgets.py; encoding mojibake fixed</td>
+</tr>
+<tr>
+<td>34</td>
+<td>✅ S14-2: hardware_integration_page.py → plugin_guide.py (1,934 → 1,782 lines)</td>
+<td>7</td>
+<td>v1.9.62</td>
+<td>4-step guide widget extracted to plugin_guide.py</td>
+</tr>
+<tr>
+<td>35</td>
+<td>✅ S15-2: Split hub_card.py → hub_helpers.py (2,209 → 1,665 lines)</td>
+<td>6</td>
+<td>v1.9.61</td>
+<td>Pure helpers extracted to <code>ui/widgets/hub_helpers.py</code> (577 lines); patch targets updated in 3 test files</td>
+</tr>
+<tr>
+<td>36</td>
+<td>✅ S15-3: Document mock-patch canonical locations in tests/CLAUDE.md</td>
+<td>6</td>
+<td>v1.9.61</td>
+<td>Section added; hub_card vs hub_helpers re-export relationship documented</td>
+</tr>
+<tr>
+<td>37</td>
+<td>✅ S7-1: Lazy-import audit</td>
+<td>6</td>
+<td>v1.9.61</td>
+<td>All optional imports already guarded; <code>requests</code> in deco_client/zte_client is a required dep — no violations</td>
+</tr>
+<tr>
+<td>38</td>
+<td>✅ S7-2: Startup profiling script</td>
+<td>6</td>
+<td>v1.9.61</td>
+<td><code>tools/startup_profile.py</code> created — stage timing with 3 s threshold warning</td>
+</tr>
+<tr>
+<td>39</td>
+<td>✅ S7-3: Debug log rotation</td>
+<td>6</td>
+<td>v1.9.61</td>
+<td><code>tools/debug_launch.py</code> rotates to <code>netsentinel_debug_YYYYMMDD_HHMMSS.log</code>; last 5 kept</td>
+</tr>
+<tr>
+<td>40</td>
+<td>✅ S4-2: Pre-commit Step 0 added to CLAUDE.md commit gate</td>
+<td>6</td>
+<td>v1.9.61</td>
+<td><code>test_codeql_prevention.py</code> + <code>test_interactive_states.py</code> run before full suite</td>
+</tr>
+<tr>
+<td>41</td>
+<td>✅ S8-3: Version history in CLAUDE.md updated</td>
+<td>6</td>
+<td>v1.9.61</td>
+<td>Sprint summary table v1.9.40–v1.9.60 added to CLAUDE.md</td>
+</tr>
+<tr>
+<td>—</td>
+<td><strong>— Sprint 7+ (target v1.9.62+) —</strong></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>42</td>
+<td>✅ S14-3a: notifications_page.py → notif_channel_panels.py (2,025 → 296 lines)</td>
+<td>7</td>
+<td>v1.9.62</td>
+<td>_NotifChannelsMixin with all card builders, log panel, test helpers</td>
+</tr>
+<tr>
+<td>43</td>
+<td>✅ S14-3b: log_hub_page.py → log_source_panel.py (1,848 → 892 lines)</td>
+<td>7</td>
+<td>v1.9.62</td>
+<td>_LogSourcePanelMixin + shared constants/helpers in log_source_panel.py</td>
+</tr>
+<tr>
+<td>44</td>
+<td>✅ S14-3c: settings_page.py → settings_cards.py (1,730 → 275 lines)</td>
+<td>7</td>
+<td>v1.9.62</td>
+<td>_SettingsCardsMixin + workers + helpers in settings_cards.py</td>
+</tr>
+<tr>
+<td>45</td>
+<td>S13-5c: Tighten dashboard.py budget to 5,000</td>
+<td>7</td>
+<td>v1.9.62</td>
+<td>After all S13 and S14 splits land — dashboard at 6,540; further extraction needed</td>
+</tr>
+<tr>
+<td>—</td>
+<td><strong>— Sprint 8 (target v1.9.62) —</strong></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>62</td>
+<td>✅ LOC budget tightening — Sprint 7 follow-up</td>
+<td>8</td>
+<td>v1.9.62</td>
+<td>notifications_page→496, settings_page→482, log_hub_page→1092, hardware_integration_page added at 1986; 4 new Sprint 7 files tracked (notif_channel_panels 1843, log_source_panel 1137, settings_cards 1533)</td>
+</tr>
+<tr>
+<td>63</td>
+<td>✅ tabs.py sub-mixin split (3,302→949 lines)</td>
+<td>8</td>
+<td>v1.9.62</td>
+<td><code>_ScanTabsMixin</code>→<code>ui/tabs_scan.py</code> (739 lines); <code>_NetworkTabsMixin</code>→<code>ui/tabs_network.py</code> (347 lines); <code>_DiagTabsMixin</code>→<code>ui/tabs_diag.py</code> (1,182 lines); helper functions→<code>ui/tabs_helpers.py</code> (222 lines); tabs.py budget tightened to 1,149</td>
+</tr>
+<tr>
+<td>64</td>
+<td>✅ NetSentinel.spec: add 4 new tabs sub-modules</td>
+<td>8</td>
+<td>v1.9.62</td>
+<td><code>ui.tabs_helpers</code>, <code>ui.tabs_scan</code>, <code>ui.tabs_network</code>, <code>ui.tabs_diag</code> added to hiddenimports (RULE-B1)</td>
+</tr>
+<tr>
+<td>—</td>
+<td><strong>— Sprint 9 (target v1.9.62) —</strong></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>65</td>
+<td>✅ S14-2 complete: hardware_integration_page.py (1,786→741 lines)</td>
+<td>9</td>
+<td>v1.9.62</td>
+<td>credential_dialog.py + plugin_wizard_mixin.py + hardware_browse_mixin.py extracted; 3 test files updated; spec + architecture docs updated</td>
+</tr>
+<tr>
+<td>66</td>
+<td>✅ S9-1: Tests for Tier 1 modules (8 modules)</td>
+<td>9</td>
+<td>v1.9.62</td>
+<td>test_colours.py, test_exporter.py, test_log_chart.py, test_mac_lookup.py, test_name_resolver.py, test_nl_query.py, test_protocol_animator.py, test_web_dashboard.py — 54 new tests</td>
+</tr>
+<tr>
+<td>67</td>
+<td>✅ S13-5c: dashboard.py dead code removal — flat-nav mode system purged</td>
+<td>10</td>
+<td>v1.9.62</td>
+<td>Removed <code>_nav_mode</code>, <code>_nav_goto_label</code>, <code>_update_mode_pill</code>, <code>_cycle_mode</code>, <code>_set_mode</code>, <code>_rail_mode_btn</code>; <code>_nav_go_to</code> simplified to direct rail delegate; 5 files changed; 2449 tests pass</td>
+</tr>
+<tr>
+<td>—</td>
+<td><strong>— TBD sprints —</strong></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>46</td>
+<td>✅ S10-1: Inventory missing colour tokens</td>
+<td>10</td>
+<td>v1.9.62</td>
+<td><code>test_colour_inventory.py</code> — per-file budget tables for 63 UI files + 7 module files; 3 tests; baseline locked for purge sprints</td>
+</tr>
+<tr>
+<td>47</td>
+<td>S10-2: Purge hardcoded hex from <code>ui/pages/*.py</code> (37+ files)</td>
+<td>TBD</td>
+<td>TBD</td>
+<td>Run debug_launch.py after each file</td>
+</tr>
+<tr>
+<td>48</td>
+<td>S10-3: Purge hardcoded hex from <code>ui/widgets/*.py</code> + root <code>ui/</code></td>
+<td>TBD</td>
+<td>TBD</td>
+<td>Now includes hub_card.py, overview_tile.py</td>
+</tr>
+<tr>
+<td>49</td>
+<td>S10-4: Add hex-colour AST gate to <code>test_codeql_prevention.py</code></td>
+<td>TBD</td>
+<td>TBD</td>
+<td>Enable only after S10-2+S10-3 complete</td>
+</tr>
+<tr>
+<td>50</td>
+<td>✅ S9-1: Tests for Tier 1 modules — utility/plumbing (8 modules)</td>
+<td>9</td>
+<td>v1.9.62</td>
+<td>Delivered Sprint 9</td>
+</tr>
+<tr>
+<td>51</td>
+<td>✅ S9-2: Tests for Tier 2 modules — scan/detection (18 modules)</td>
+<td>10</td>
+<td>v1.9.62</td>
+<td>arp_monitor, bandwidth_monitor, cloud_metadata, dns_correlator, dns_zone_scanner, ha_detector, internet_exposure, os_fingerprint, port_scanner, process_monitor, rogue_device, smb_enumerator, snmp_poller, storm_analyser, stp_detector, syn_scanner, threat_intel, wifi_scanner — 140 new tests</td>
+</tr>
+<tr>
+<td>52</td>
+<td>S9-3: Tests for Tier 3 modules — report/enrichment (10 modules)</td>
+<td>TBD</td>
+<td>TBD</td>
+<td>Mock MetricStore where needed</td>
+</tr>
+<tr>
+<td>53</td>
+<td>S9-4: <code>test_module_coverage_gate.py</code> — CI gate for module test completeness</td>
+<td>TBD</td>
+<td>TBD</td>
+<td>Enable only after S9-1–S9-3 complete</td>
+</tr>
+<tr>
+<td>54</td>
+<td>S3-4: Update <code>test_module_loc.py</code> to remove exemptions post-split</td>
+<td>TBD</td>
+<td>TBD</td>
+<td>Remove each KNOWN_LARGE_MODULES entry as its split lands</td>
+</tr>
+<tr>
+<td>—</td>
+<td><strong>— APM audit findings (2026-05-29) — delivered below —</strong></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>55</td>
+<td>✅ S12-1: Add <code>modules.nspkg</code> + <code>modules.plugin_tools</code> to spec hiddenimports</td>
+<td>2</td>
+<td>v1.9.58</td>
+<td>Done; <code>ui.help</code> also added</td>
+</tr>
+<tr>
+<td>56</td>
+<td>✅ S12-2: Deduplicate 4 duplicate spec entries</td>
+<td>2</td>
+<td>v1.9.58</td>
+<td>Removed deco_client, diagnostic_card, wifi_heatmap, trigger_builder_page duplicates</td>
+</tr>
+<tr>
+<td>57</td>
+<td>✅ S12-3: <code>test_spec_hiddenimports.py</code> CI gate</td>
+<td>2</td>
+<td>v1.9.58</td>
+<td>2 tests: all-modules-present + no-duplicates</td>
+</tr>
+<tr>
+<td>58</td>
+<td>✅ S11-2: Fix 7 stale <code>_FEATURES</code> page refs in <code>discover_page.py</code></td>
+<td>2</td>
+<td>v1.9.58</td>
+<td>Fixed: Logs→Network Logger (×4), Diagnose→What's Wrong?, Threat Intelligence→Threat Intel</td>
+</tr>
+<tr>
+<td>59</td>
+<td>✅ S11-3: Add 23 missing <code>_FEATURES</code> entries</td>
+<td>2</td>
+<td>v1.9.58</td>
+<td>All nav-registered pages now have Feature Guide entries</td>
+</tr>
+<tr>
+<td>60</td>
+<td>✅ S11-1: Fix <code>_PAGE_HELP</code> quality issues</td>
+<td>3</td>
+<td>v1.9.58</td>
+<td>Removed duplicate "Bandwidth Usage" key; all 64 nav labels confirmed</td>
+</tr>
+<tr>
+<td>61</td>
+<td>✅ S11-4: CI gate — nav/help/features parity check</td>
+<td>3</td>
+<td>v1.9.58</td>
+<td>Two new tests in <code>test_nav_completeness.py</code>; stale "Connectivity Tests" ref fixed</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="architecture-principles-extracted-from-this-audit">Architecture Principles Extracted From This Audit<a class="headerlink" href="#architecture-principles-extracted-from-this-audit" title="Permanent link">&para;</a></h2>
+<p>These augment the principles in <code>PLUGIN_ROBUSTNESS_PLAN.md</code>:</p>
+<ol>
+<li>
+<p><strong>File size is a proxy for blast radius.</strong>  A 12,000-line file means any crash
+   in any of its functions brings down the whole file's responsibility.  Split at
+   1,000 lines for UI pages and 600 lines for modules — not as a style preference
+   but as a reliability requirement.</p>
+</li>
+<li>
+<p><strong>The test suite must complete its full run.</strong>  A test suite that crashes before
+   finishing cannot be trusted.  A green partial run is not a green suite.  Fix
+   test isolation before fixing test failures.</p>
+</li>
+<li>
+<p><strong>Global state in tests = flaky CI.</strong>  <code>QApplication</code>, <code>QSettings</code>, module-level
+   singletons, and <code>os.environ</code> are all process-global.  Every test that touches
+   them must set up and tear down its own state.  Fixtures must enforce this — test
+   authors must not be trusted to remember it.</p>
+</li>
+<li>
+<p><strong>Splits are safer than cleanups.</strong>  Splitting a large file into two small files
+   is less risky than refactoring the internals of a large file.  Do the split first.
+   The refactor — if needed at all — is a separate PR.</p>
+</li>
+<li>
+<p><strong>LOC budgets must be tightened after every split, not set once at baseline.</strong>
+   A budget set at creation time (e.g., dashboard.py = 13,700 at v1.9.54) becomes
+   meaningless after the file shrinks.  Every sprint that reduces a file must tighten
+   the budget to <code>current_actual + 200</code>.  Otherwise the test catches only dramatic
+   regression, not slow re-accumulation.</p>
+</li>
+<li>
+<p><strong>New large files need budgets at creation time, not retroactively.</strong>
+    When a split creates a new file that is itself large (e.g., hub_card.py at 1,902),
+    add it to <code>KNOWN_LARGE_UI_FILES</code> in the same PR that creates it.  A file with no
+    budget entry silently grows without bound.</p>
+</li>
+<li>
+<p><strong>Extraction tools must capture decorator lines, not just def lines.</strong>
+    When extracting methods from a class using AST node positions, <code>node.lineno</code> is
+    the <code>def</code> line — decorator lines at <code>node.lineno - N</code> are NOT included.  Any
+    extraction script must scan backwards from <code>node.lineno</code> to include all
+    <code>@decorator</code> lines.  Failure to do so leaves orphaned decorators that accidentally
+    decorate unrelated functions, causing <code>TypeError: decorated slot has no signature
+    compatible</code> at runtime.</p>
+</li>
+</ol>
+<hr />
+<p><em>Plan created 2026-05-29.  Continues from PLUGIN_ROBUSTNESS_PLAN.md (v1.9.54).</em>
+<em>Re-audited 2026-05-30 post-Sprint-4 (13 new findings added, S13/S14/S15 sections added).</em>
+<em>Sprint 1: v1.9.57.  Sprint 2: v1.9.58.  Sprint 3: v1.9.58.  Sprint 4: v1.9.59.  Sprint 5: v1.9.60.  Sprint 6: v1.9.61.  Sprint 7: v1.9.61.  Sprint 8: v1.9.62 (tabs.py split complete 2026-05-31).  Sprint 12: v1.9.62 (hex purge complete 2026-05-31).</em></p>
+<p><strong>Sprint 3 delivered (2026-05-30):</strong> S1-1 (nav widget classes → <code>ui/nav/rail.py</code>; −683 lines), S11-1 (PAGE_HELP duplicate key fixed), S11-4 (CI parity gates added).</p>
+<p><strong>Sprint 4 delivered (2026-05-30):</strong> S1-2 (ScanResultMixin → <code>ui/scan_wiring.py</code>; dashboard.py −1,163 lines; 14 orphaned decorators removed), S3-1 (hub_card.py created; hardware_integration_page.py 4,055→1,701), S3-2 (overview_tile.py created; overview_page.py 2,536→633), S3-3 partial (home_widgets.py created; home_page.py 3,027→2,747; section widgets NOT extracted). S8-2 done (architecture docs synced).</p>
+<p><strong>Sprint 5 delivered (2026-05-30):</strong> S15-1+S13-5a (LOC gate updated: 9 new entries, dashboard budget tightened to 11,312), S2-1 (metric_store split: schema+queries extracted; 623+449+547 lines; WAL/VACUUM/busy_timeout health improvements), S2-2 (report_exporter split: report_html+report_pdf; 716+376+118 lines), S2-3 (utils split: utils_net+utils_platform; 421+458+171 lines), S2-4+S6-4 (90 new tests across 5 new test files), S5-2 (test_worker_lifecycle_full.py; HwDetect+Plugin+WiFiMonitor workers), S5-3 (scan_worker queue-drain patterns confirmed safe). 2226 tests pass, 4 skipped.</p>
+<p><strong>Sprint 6 delivered (2026-05-30):</strong> S13-1 (TabBuilderMixin → <code>ui/tabs.py</code>; dashboard.py 9,776→6,540 lines, −3,236), S13-2 (build_help_tab → <code>ui/help.py</code>; −587 lines), S13-3 (AppHeaderMixin → <code>ui/header.py</code>; −659 lines), S13-4 (settings persistence → <code>ui/app_settings.py</code>; −166 lines), S13-5b (dashboard budget tightened to 6,740), S15-2 (hub_helpers.py from hub_card.py; hub_card.py 2,209→1,665), S15-3 (mock-patch docs in tests/CLAUDE.md), S7-1 (lazy-import audit — clean), S7-2 (tools/startup_profile.py), S7-3 (debug_launch.py log rotation), S4-2 (Step 0 pre-commit gate), S8-3 (version history table in CLAUDE.md). 2231 tests pass, 4 skipped.</p>
+<p><strong>Sprint 7 delivered (2026-05-30):</strong> S14-1 ✅ home_page.py 3,032→2,238 lines; S14-2 ✅ hardware_integration_page.py 1,934→1,782 lines (plugin_guide.py extracted); S14-3a ✅ notifications_page.py 2,025→296 lines (notif_channel_panels.py); S14-3b ✅ log_hub_page.py 1,848→892 lines (log_source_panel.py); S14-3c ✅ settings_page.py 1,730→275 lines (settings_cards.py). 2243 tests pass, 4 skipped.</p>
+<p><strong>Sprint 8 delivered (2026-05-31):</strong> LOC budget tightening for all Sprint 7 splits (notifications→496, settings→482, log_hub→1092, hardware_integration added at 1986, notif_channel_panels+log_source_panel+settings_cards all tracked); tabs.py sub-mixin split (3,302→949 lines) — <code>_ScanTabsMixin</code> → <code>ui/tabs_scan.py</code> (739 lines), <code>_NetworkTabsMixin</code> → <code>ui/tabs_network.py</code> (347 lines), <code>_DiagTabsMixin</code> → <code>ui/tabs_diag.py</code> (1,182 lines), helper functions → <code>ui/tabs_helpers.py</code> (222 lines); spec updated with 4 new hiddenimports. 2247 tests pass, 4 skipped.</p>
+<p><strong>Sprint 9 delivered (2026-05-31):</strong> S14-2 complete ✅ hardware_integration_page.py 1,786→741 lines — <code>ui/widgets/credential_dialog.py</code> (show_credential_dialog + show_unsigned_warning), <code>ui/pages/plugin_wizard_mixin.py</code> (_PluginWizardMixin), <code>ui/pages/hardware_browse_mixin.py</code> (_HardwareBrowseMixin) extracted; S9-1 ✅ 54 new tests across 8 Tier 1 modules; S13-5c deferred (old flat-nav + tabs.py intertwined; needs coordinated removal). 2309 tests pass, 4 skipped.</p>
+<p><strong>Sprint 10 delivered (2026-05-31):</strong> S13-5c ✅ flat-nav dead-code removal — <code>_nav_mode</code>, <code>_nav_goto_label</code>, <code>_update_mode_pill</code>, <code>_cycle_mode</code>, <code>_set_mode</code>, <code>_rail_mode_btn</code> removed; <code>_nav_go_to</code> simplified to rail delegate; 5 files (dashboard.py, tabs.py, header.py, app_settings.py + ui/); S9-2 ✅ 18 Tier 2 scan/detection module tests — 140 new tests across arp_monitor, bandwidth_monitor, cloud_metadata, dns_correlator, dns_zone_scanner, ha_detector, internet_exposure, os_fingerprint, port_scanner, process_monitor, rogue_device, smb_enumerator, snmp_poller, storm_analyser, stp_detector, syn_scanner, threat_intel, wifi_scanner; S10-1 ✅ colour token inventory — test_colour_inventory.py with per-file budgets for 63 UI files + 7 module files. 2452 tests pass, 4 skipped.</p>
+<p><strong>Sprint 11 partial (2026-05-31):</strong> S10-2 started — <code>INPUT_PLACEHOLDER</code> token added to all 3 themes in <code>ui/styles.py</code>; 5 pages purged to 0 hex violations: <code>home_page.py</code> (13→0), <code>diagnosis_page.py</code> (9→0), <code>threat_intel_page.py</code> (16→0), <code>dns_zone_page.py</code> (13→0), <code>dhcp_lease_page.py</code> (7→0); inventory budgets lowered. Token mapping used: <code>#fff/#FFFFFF→WHITE</code>, <code>#005A9E/#006BBD/#005FA3/#1A6FC4→ACCENT_DARK</code>, <code>#ECECEC→CARD_HDR_BORDER</code>, <code>#B0C4D8→BTN_DISABLED_BORDER</code>, <code>#9BA8B4→INPUT_PLACEHOLDER</code>, <code>#F4F4F4→BG_DARK</code>, <code>#E0E8EF/#E0E7F0→PROGRESS_TRACK</code>. Session ended at token limit.</p>
+<p><strong>Sprint 12 delivered (2026-05-31):</strong> S10-2 ✅ complete — ALL 63 tracked UI files purged to 0 hex violations (53 new constants added to <code>ui/styles.py</code>: MAP_LAND_<em>, IP_CALC_</em>, LOG_SOURCE_PLUGIN, GRADE_B_COLOR, BLACK, ORANGE, STATUS_OFFLINE, INLINE_WARN_<em>, BADGE_OK/OFF_</em>, TEAL, DEEP_ORANGE, ACCENT_PURPLE, INFO_BOX_<em>, HTML_</em>, OVERLAY_<em>, CANVAS_</em>); inventory budgets all lowered to 0 in test_colour_inventory.py (ratchet locked). S9-3 ✅ 73 new tests across 10 Tier 3 modules — dhcp_detector, dhcp_lease_scanner, diagnostic_card, digest_builder, hw_detect, lab_scenarios, network_diagnostics, private_endpoint_checker, speed_tester, combined_discovery (test files: test_dhcp_detector.py, test_dhcp_lease_scanner.py, test_diagnostic_card.py, test_digest_builder.py, test_hw_detect.py, test_lab_scenarios.py, test_network_diagnostics.py, test_private_endpoint_checker.py, test_speed_tester.py, test_combined_discovery.py). 2525 tests pass, 5 skipped.</p>
+<p><strong>Sprint 13 queue:</strong> Remaining STABILITY_PLAN items not yet addressed — S4-1 (async queue worker), S6-1/S6-2/S6-3 (scan result caching), remaining module LOC checks, any new findings.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/ossianericson/netsentinel" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

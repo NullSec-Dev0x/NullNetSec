@@ -1,0 +1,1951 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Network Security Scanner — Rogue Device Detector, STP Monitor & ISP Accountability Tool">
+      
+      
+      
+        <link rel="canonical" href="https://ossianericson.github.io/netsentinel/completed/BACKLOG-UX-V4/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>NetSentinel — UX Product Backlog V4 - NetSentinel</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#netsentinel-ux-product-backlog-v4" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="NetSentinel" class="md-header__button md-logo" aria-label="NetSentinel" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            NetSentinel
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              NetSentinel — UX Product Backlog V4
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/ossianericson/netsentinel" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ossianericson/netsentinel
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../contributing/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Contributing
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../networking-guide/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Networking Guide
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../privacy-policy/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Privacy Policy
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../store-submission/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Store Submission
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="NetSentinel" class="md-nav__button md-logo" aria-label="NetSentinel" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    NetSentinel
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/ossianericson/netsentinel" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ossianericson/netsentinel
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../networking-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../privacy-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Privacy Policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../store-submission/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Store Submission
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#product-owner-statement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Product Owner Statement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#priority-tiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Priority tiers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#implementation-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implementation order
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sprint-1-proactive-scanning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sprint 1 — Proactive scanning
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sprint 1 — Proactive scanning">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sched-1-scheduled-scan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SCHED-1 — Scheduled scan
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sched-2-schedule-status-on-home-freshness-strip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SCHED-2 — Schedule status on Home freshness strip
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sched-3-monitor-auto-resume-on-launch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SCHED-3 — Monitor auto-resume on launch
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sched-4-weekly-digest-upgrade-full-html-email" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SCHED-4 — Weekly digest upgrade — full HTML email
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sprint-2-alert-intelligence-error-foundation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sprint 2 — Alert intelligence + error foundation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sprint 2 — Alert intelligence + error foundation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#intel-1-alert-drawer-auto-investigation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INTEL-1 — Alert drawer auto-investigation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intel-2-cve-inventory-device-count-cross-link" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INTEL-2 — CVE → Inventory device count cross-link
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intel-3-port-scan-open-port-cve-count-badge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INTEL-3 — Port scan open port → CVE count badge
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intel-4-alert-row-create-automation-rule-cta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INTEL-4 — Alert row → "Create automation rule" CTA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#health-3-consistent-error-state-widget-for-all-async-loading-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HEALTH-3 — Consistent error state widget for all async-loading pages
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toast-1-toast-notification-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TOAST-1 — Toast notification system
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sprint-3-the-morning-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sprint 3 — The morning view
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sprint 3 — The morning view">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dash-2-this-week-summary-card-on-home" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DASH-2 — "This week" summary card on Home
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dash-3-7-day-grade-sparkline-on-home" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DASH-3 — 7-day grade sparkline on Home
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#timeline-1-activity-timeline-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TIMELINE-1 — Activity timeline page
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#timeline-2-today-at-a-glance-header-on-timeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TIMELINE-2 — "Today at a glance" header on timeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sprint-4-app-health-and-reliability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sprint 4 — App health and reliability
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sprint 4 — App health and reliability">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#health-1-app-health-panel-in-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HEALTH-1 — App health panel in Settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#health-2-offline-no-lan-detection-banner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HEALTH-2 — Offline / no-LAN detection banner
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#health-4-configuration-completeness-card-in-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HEALTH-4 — Configuration completeness card in Settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sprint-5-orphaned-page-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sprint 5 — Orphaned page integration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sprint 5 — Orphaned page integration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#auto-1-automation-page-in-nav-health-dot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AUTO-1 — Automation page in nav + health dot
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#auto-2-automation-health-tile-in-monitor-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AUTO-2 — Automation health tile in Monitor Overview
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#report-1-reports-page-in-nav-schedule-generate-end-to-end" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REPORT-1 — Reports page in nav, schedule + generate end-to-end
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#report-2-generate-now-structured-clipboard-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REPORT-2 — "Generate Now" → structured clipboard report
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sprint-6-power-user-completeness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sprint 6 — Power-user completeness
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sprint 6 — Power-user completeness">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#power-1-log-hub-structured-search" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        POWER-1 — Log Hub structured search
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#power-2-export-all-zip-of-all-csvs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        POWER-2 — Export all — ZIP of all CSVs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#power-3-command-palette-content-search" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        POWER-3 — Command palette content search
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#perf-1-lazy-page-instantiation-startup-splash" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PERF-1 — Lazy page instantiation + startup splash
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nav-5-back-breadcrumb-on-deep-link-navigation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NAV-5 — Back breadcrumb on deep-link navigation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#onboard-1-run-first-time-setup-again-in-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ONBOARD-1 — "Run first-time setup again" in Settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#architecture-decisions-made-for-this-backlog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Architecture decisions made for this backlog
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#notes-for-the-next-product-cycle-v5-candidates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notes for the next product cycle (V5 candidates)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="netsentinel-ux-product-backlog-v4">NetSentinel — UX Product Backlog V4<a class="headerlink" href="#netsentinel-ux-product-backlog-v4" title="Permanent link">&para;</a></h1>
+<h2 id="product-owner-statement">Product Owner Statement<a class="headerlink" href="#product-owner-statement" title="Permanent link">&para;</a></h2>
+<p>V1 made NetSentinel work. V2 made it communicate. V3 made its features talk to each other.
+V4 makes the app work <em>for</em> the user when they're not there.</p>
+<p>Right now the app is reactive: it waits. The user must open it, click Scan, navigate to Alerts,
+open a drawer, manually cross-reference CVEs with Inventory, then open another page to check
+automation. Every insight requires the user to be the integration layer — connecting facts that
+the app already has but hasn't assembled.</p>
+<p>V4 closes that gap. Scans run on schedule. When an alert fires the drawer already has the
+evidence: port scan, CVE matches, device history, all pre-fetched. The Home page tells you
+what changed while you were away without clicking anything. Automation and Reports — pages that
+exist and have real backends — earn their place in the nav. The app tells you when it itself has
+a problem. Power users get structured search, a full export, and back-navigation that doesn't
+lose context.</p>
+<p>The test for V4: a user who was away for three days opens the app, and in under 30 seconds knows
+exactly what happened, what needs attention, and that the app was working the whole time.</p>
+<hr />
+<h2 id="priority-tiers">Priority tiers<a class="headerlink" href="#priority-tiers" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>P0</strong> — broken promises (feature exists, user cannot reliably use it)</li>
+<li><strong>P1</strong> — proactive insight gaps (app has the data but makes the user assemble it)</li>
+<li><strong>P2</strong> — orphaned features (page exists, is functional, but isn't connected to the main flow)</li>
+<li><strong>P3</strong> — power-user and polish (completeness gaps that stop the product feeling professional)</li>
+</ul>
+<hr />
+<h2 id="implementation-order">Implementation order<a class="headerlink" href="#implementation-order" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Item</th>
+<th>Title</th>
+<th>Priority</th>
+<th>Sprint</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>SCHED-1</td>
+<td>Scheduled scan (daily / weekly / on-open)</td>
+<td>P1</td>
+<td>1</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>2</td>
+<td>SCHED-2</td>
+<td>Schedule status on Home freshness strip</td>
+<td>P1</td>
+<td>1</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>3</td>
+<td>SCHED-3</td>
+<td>Monitor auto-resume on launch (on by default)</td>
+<td>P1</td>
+<td>1</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>4</td>
+<td>SCHED-4</td>
+<td>Weekly digest upgrade — full HTML email report</td>
+<td>P2</td>
+<td>1</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>5</td>
+<td>INTEL-1</td>
+<td>Alert drawer auto-investigation (eager async + skeletons)</td>
+<td>P1</td>
+<td>2</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>6</td>
+<td>INTEL-2</td>
+<td>CVE → Inventory device count cross-link</td>
+<td>P1</td>
+<td>2</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>7</td>
+<td>INTEL-3</td>
+<td>Port scan open port → CVE count badge</td>
+<td>P2</td>
+<td>2</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>8</td>
+<td>INTEL-4</td>
+<td>Alert row → "Create automation rule" CTA</td>
+<td>P2</td>
+<td>2</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>9</td>
+<td>HEALTH-3</td>
+<td>Consistent error state widget for all async-loading pages</td>
+<td>P1</td>
+<td>2</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>10</td>
+<td>TOAST-1</td>
+<td>Toast notification system (bottom-right, 4s, stacked, undo)</td>
+<td>P1</td>
+<td>2</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>11</td>
+<td>DASH-2</td>
+<td>"This week" summary card on Home</td>
+<td>P1</td>
+<td>3</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>12</td>
+<td>DASH-3</td>
+<td>7-day grade sparkline on Home</td>
+<td>P2</td>
+<td>3</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>13</td>
+<td>TIMELINE-1</td>
+<td>Activity timeline page (primary nav under Analysis)</td>
+<td>P2</td>
+<td>3</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>14</td>
+<td>TIMELINE-2</td>
+<td>"Today at a glance" header on timeline</td>
+<td>P2</td>
+<td>3</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>15</td>
+<td>HEALTH-1</td>
+<td>App health panel in Settings</td>
+<td>P1</td>
+<td>4</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>16</td>
+<td>HEALTH-2</td>
+<td>Offline / no-LAN detection banner</td>
+<td>P1</td>
+<td>4</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>17</td>
+<td>HEALTH-4</td>
+<td>Config completeness card in Settings</td>
+<td>P2</td>
+<td>4</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>18</td>
+<td>AUTO-1</td>
+<td>Automation page in nav + running-rule health dot</td>
+<td>P2</td>
+<td>5</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>19</td>
+<td>AUTO-2</td>
+<td>Automation health tile in Monitor Overview</td>
+<td>P2</td>
+<td>5</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>20</td>
+<td>REPORT-1</td>
+<td>Reports page in nav, schedule + generate end-to-end</td>
+<td>P2</td>
+<td>5</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>21</td>
+<td>REPORT-2</td>
+<td>"Generate Now" → structured clipboard report</td>
+<td>P3</td>
+<td>5</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>22</td>
+<td>POWER-1</td>
+<td>Log Hub structured search (field:value syntax)</td>
+<td>P3</td>
+<td>6</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>23</td>
+<td>POWER-2</td>
+<td>Export all — ZIP of all CSVs from Settings</td>
+<td>P2</td>
+<td>6</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>24</td>
+<td>POWER-3</td>
+<td>Command palette content search (device names / IPs)</td>
+<td>P3</td>
+<td>6</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>25</td>
+<td>PERF-1</td>
+<td>Lazy page instantiation + startup splash</td>
+<td>P2</td>
+<td>6</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>26</td>
+<td>NAV-5</td>
+<td>Back breadcrumb on pages opened from alerts / popovers</td>
+<td>P3</td>
+<td>6</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>27</td>
+<td>ONBOARD-1</td>
+<td>"Run first-time setup again" in Settings</td>
+<td>P3</td>
+<td>6</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="sprint-1-proactive-scanning">Sprint 1 — Proactive scanning<a class="headerlink" href="#sprint-1-proactive-scanning" title="Permanent link">&para;</a></h2>
+<p>The app runs whether or not the user opens it. Scans happen on schedule. Monitors resume
+automatically. The weekly digest is a real email, not a one-liner.</p>
+<h3 id="sched-1-scheduled-scan">SCHED-1 — Scheduled scan<a class="headerlink" href="#sched-1-scheduled-scan" title="Permanent link">&para;</a></h3>
+<p><strong>User moment</strong>: User has been running NetSentinel for two weeks. They've never set up a
+schedule. Every insight depends on them remembering to click Scan.</p>
+<p><strong>What to build</strong>: A background QTimer in <code>dashboard.py</code> that fires a full scan at a
+user-configured time. Settings card "Scheduled Scan" with:
+- Enable toggle (off by default)
+- Recurrence: Daily / Weekly / On app open
+- Time picker (HH:MM, only shown for Daily/Weekly)
+- "Run now" button</p>
+<p>Store config in QSettings (<code>schedule/enabled</code>, <code>schedule/mode</code>, <code>schedule/time</code>).
+On dashboard init, if enabled and last-run-date &lt; today, fire immediately (missed window).
+Emit through the existing <code>_start_full_scan</code> path so all callbacks fire normally.</p>
+<p><strong>Acceptance</strong>: Scan runs automatically at configured time without user interaction. "Run
+now" works in all modes. Missed scans fire on next launch.</p>
+<p><strong>Files</strong>: <code>ui/pages/settings_page.py</code> (new card), <code>ui/dashboard.py</code> (QTimer + missed-scan
+check in <code>__init__</code>).</p>
+<hr />
+<h3 id="sched-2-schedule-status-on-home-freshness-strip">SCHED-2 — Schedule status on Home freshness strip<a class="headerlink" href="#sched-2-schedule-status-on-home-freshness-strip" title="Permanent link">&para;</a></h3>
+<p><strong>User moment</strong>: User opens the app. The freshness strip shows "Last scan: 3 hours ago".
+They don't know if the next automatic scan is in 20 minutes or 23 hours.</p>
+<p><strong>What to build</strong>: Extend the Home freshness strip with a third item: <code>Next scan: today 8:00 PM</code>
+(or <code>On app open</code> / <code>—</code> if scheduling is disabled). Update whenever the schedule QSettings key
+changes. Pull next-run time from the same QTimer calculation used by SCHED-1.</p>
+<p><strong>Acceptance</strong>: Freshness strip always shows next scan timing when scheduling is enabled.
+Updates immediately if user changes the schedule in Settings.</p>
+<p><strong>Files</strong>: <code>ui/pages/home_page.py</code> (freshness strip layout), <code>ui/dashboard.py</code>
+(emit signal after schedule change).</p>
+<hr />
+<h3 id="sched-3-monitor-auto-resume-on-launch">SCHED-3 — Monitor auto-resume on launch<a class="headerlink" href="#sched-3-monitor-auto-resume-on-launch" title="Permanent link">&para;</a></h3>
+<p><strong>User moment</strong>: User closes the app with ARP Watch and DHCP Monitor running. Reopens it
+next morning. Both are off. They have 8 hours of blind spot.</p>
+<p><strong>What to build</strong>: On dashboard close, persist the set of running monitors to QSettings
+(<code>monitors/was_running</code> = comma-separated list of monitor keys). On next launch,
+auto-start each monitor in that list before the user interacts. On by default; user can
+opt out via Settings toggle "Resume monitors on launch".</p>
+<p>Monitor keys: <code>arp</code>, <code>dhcp</code>, <code>storm</code>, <code>net</code> (logger), <code>modem</code>, <code>mesh</code>.</p>
+<p><strong>Acceptance</strong>: Monitors that were running at close are running 3 seconds after reopen
+(network interfaces may take a moment). Toast confirms: "3 monitors resumed". Opt-out
+toggle in Settings works.</p>
+<p><strong>Files</strong>: <code>ui/dashboard.py</code> (<code>closeEvent</code>, <code>_init_pages</code> resume block), <code>ui/pages/settings_page.py</code>
+(opt-out toggle).</p>
+<hr />
+<h3 id="sched-4-weekly-digest-upgrade-full-html-email">SCHED-4 — Weekly digest upgrade — full HTML email<a class="headerlink" href="#sched-4-weekly-digest-upgrade-full-html-email" title="Permanent link">&para;</a></h3>
+<p><strong>User moment</strong>: User receives the weekly digest. It says "7 alerts this week." They have
+no idea what the alerts were, whether the grade improved, or if new devices appeared.</p>
+<p><strong>What to build</strong>: Upgrade <code>RECUR-2</code>'s digest notification from a plain-text one-liner to
+a full HTML email body containing:
+- Network grade this week vs. last week (letter grade + score delta)
+- Top 5 alerts by severity (rule, host, timestamp)
+- New devices since last digest (hostname / vendor / IP)
+- CVE count (total tracked, new this period)
+- Uptime % for the period (from MetricStore speed test / RTT data)</p>
+<p>Generate HTML in <code>modules/notification_router.py</code> or a new
+<code>modules/digest_builder.py</code>. Reuse the existing SMTP send path.
+The "Generate now" button in Settings produces and sends the same HTML immediately.</p>
+<p><strong>Acceptance</strong>: Digest email contains all five sections with real data. Renders correctly
+in Gmail and Outlook (inline styles only, no external CSS). "Generate now" sends within 5s.</p>
+<p><strong>Files</strong>: New <code>modules/digest_builder.py</code>, <code>modules/notification_router.py</code>
+(wire digest_builder into the weekly timer), <code>ui/pages/settings_page.py</code> (Generate now).</p>
+<hr />
+<h2 id="sprint-2-alert-intelligence-error-foundation">Sprint 2 — Alert intelligence + error foundation<a class="headerlink" href="#sprint-2-alert-intelligence-error-foundation" title="Permanent link">&para;</a></h2>
+<p>When an alert fires the drawer has already assembled the evidence. Pages that fail
+a data load show something useful, not a blank widget. Non-blocking feedback uses
+toasts, not amber banners that fight for space.</p>
+<h3 id="intel-1-alert-drawer-auto-investigation">INTEL-1 — Alert drawer auto-investigation<a class="headerlink" href="#intel-1-alert-drawer-auto-investigation" title="Permanent link">&para;</a></h3>
+<p><strong>User moment</strong>: Alert fires: "Port scan detected from 192.168.1.44". User opens the
+drawer. There's the alert text. That's it. They now have to manually navigate to Port Scan,
+Inventory, and Threat Intel — in that order — to understand what's happening.</p>
+<p><strong>What to build</strong>: When <code>AlertDrawer</code> opens for an alert that has a source IP, immediately
+fire three async lookups (QThread or existing worker reuse):
+1. <strong>Device history</strong> — <code>MetricStore.get_device_history(ip)</code>: first seen, last seen,
+   scan appearance count, custom label if set
+2. <strong>Last port scan</strong> — <code>MetricStore.query_port_scan_history(ip, limit=1)</code>: open ports
+   from the most recent scan against this IP
+3. <strong>CVE matches</strong> — <code>ThreatIntelDB.get_matches_for_ip(ip)</code>: CVE IDs + severity for this host</p>
+<p>Show skeleton loaders (grey shimmer rows, same pattern as VISUAL-2 from V2) for each
+panel while data fetches. Replace with real content on arrival. If lookup returns empty,
+show the empty-state ("No port scan history for this IP — Run scan →" with a CTA).</p>
+<p>Layout inside drawer below the existing content:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>▼ Evidence   [auto-expanded]
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>  Device       192.168.1.44 · &quot;Xbox Series X&quot; · first seen 14 days ago · 23 appearances
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>  Open ports   80 (HTTP) · 443 (HTTPS) · 8080 (HTTP-alt)
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>  CVEs         CVE-2024-1234 High · CVE-2023-8821 Medium
+</code></pre></div></p>
+<p>Each section navigates on click (Device → Inventory row, Port → Port Scan, CVE → Threat Intel).</p>
+<p><strong>Acceptance</strong>: Evidence panel appears on every alert with a source IP. Data loads within 2s
+on a warm DB. Skeleton rows visible while loading. Empty states correct when no data exists.
+Click targets navigate correctly.</p>
+<p><strong>Files</strong>: <code>ui/widgets/alert_drawer.py</code> (Evidence panel + async fetch), <code>modules/metric_store.py</code>
+(add <code>get_device_history(ip)</code> and <code>query_port_scan_history(ip)</code> if not present),
+<code>modules/threat_intel_db.py</code> (add <code>get_matches_for_ip(ip)</code> if not present).</p>
+<hr />
+<h3 id="intel-2-cve-inventory-device-count-cross-link">INTEL-2 — CVE → Inventory device count cross-link<a class="headerlink" href="#intel-2-cve-inventory-device-count-cross-link" title="Permanent link">&para;</a></h3>
+<p><strong>User moment</strong>: CVE page shows "CVE-2024-3094 (Critical) — OpenSSH backdoor". The user
+has no idea if any of their devices are running the affected version. They manually scroll
+Inventory comparing IP addresses.</p>
+<p><strong>What to build</strong>: In <code>cve_page.py</code>, each CVE row that has matched hosts (from
+<code>ThreatIntelDB</code>) shows an amber chip: <code>3 devices ›</code>. Clicking the chip navigates to
+Inventory and pre-filters to show only the affected IPs. Implement via the existing
+<code>device_popover</code> → Inventory <code>select_device()</code> pattern, or directly call a new
+<code>InventoryPage.filter_to_ips(ips: list[str])</code> method that sets the search bar text to
+an IP-list filter and re-applies <code>_m1_apply_filter()</code>.</p>
+<p><strong>Acceptance</strong>: CVE rows with matched hosts show device count chip. Click navigates to
+Inventory showing only affected devices. Filter is visible in search bar (user can clear it).</p>
+<p><strong>Files</strong>: <code>ui/pages/cve_page.py</code> (chip in row), <code>ui/pages/inventory_page.py</code>
+(add <code>filter_to_ips()</code>), <code>ui/dashboard.py</code> (wire nav signal from CVE page).</p>
+<hr />
+<h3 id="intel-3-port-scan-open-port-cve-count-badge">INTEL-3 — Port scan open port → CVE count badge<a class="headerlink" href="#intel-3-port-scan-open-port-cve-count-badge" title="Permanent link">&para;</a></h3>
+<p><strong>User moment</strong>: Port scan returns port 22 (SSH) on three devices. The user doesn't know
+if any CVEs relate to the detected SSH service version. That cross-reference lives in a
+different page.</p>
+<p><strong>What to build</strong>: In the Port Scan results table, add a "CVEs" column (rightmost). For
+each row where a service is identified (SSH, HTTP, SMB, etc.), query <code>ThreatIntelDB</code> for
+CVE count matching that service keyword. Render as a badge: <code>2 CVEs</code> in amber if count &gt; 0,
+or <code>—</code> if none. Clicking the badge opens <code>cve_page</code> pre-filtered to that service keyword.</p>
+<p>Keep the query lightweight — a count query, not a full fetch. Run after the port scan
+completes (not per-row during scan).</p>
+<p><strong>Acceptance</strong>: CVE badge appears in port scan results within 1s of scan completion.
+Amber when CVEs found, dash when none. Click navigates correctly.</p>
+<p><strong>Files</strong>: <code>ui/pages/</code> wherever the port scan result table renders
+(likely <code>ui/dashboard.py</code> <code>_build_recon_syn_tab</code>), <code>modules/threat_intel_db.py</code>
+(add <code>count_cves_for_service(service: str) -&gt; int</code>).</p>
+<hr />
+<h3 id="intel-4-alert-row-create-automation-rule-cta">INTEL-4 — Alert row → "Create automation rule" CTA<a class="headerlink" href="#intel-4-alert-row-create-automation-rule-cta" title="Permanent link">&para;</a></h3>
+<p><strong>User moment</strong>: ARP flood alert has fired 12 times from the same device. The user knows
+they want to auto-block that MAC or run a script — but there's no path from the alert
+to the automation engine.</p>
+<p><strong>What to build</strong>: In <code>notifications_page.py</code>, add a right-click menu item on alert rows
+in the Alert History table: "Create automation rule for this alert type". Clicking opens
+<code>AutomationPage</code> and calls a new <code>prefill_rule(trigger: str, match: str)</code> method that
+pre-populates the rule editor dialog with:
+- Trigger: the alert's rule prefix (e.g. <code>ARP_FLOOD</code>)
+- Match: the source IP or host from the alert</p>
+<p>The dialog opens immediately — user confirms or edits, then saves.</p>
+<p><strong>Acceptance</strong>: Right-click on alert row shows "Create automation rule". Click navigates
+to Automation and opens pre-filled editor. User can save or cancel without side effects.</p>
+<p><strong>Files</strong>: <code>ui/pages/notifications_page.py</code> (context menu), <code>ui/pages/automation_page.py</code>
+(add <code>prefill_rule()</code>), <code>ui/dashboard.py</code> (wire nav + prefill signal).</p>
+<hr />
+<h3 id="health-3-consistent-error-state-widget-for-all-async-loading-pages">HEALTH-3 — Consistent error state widget for all async-loading pages<a class="headerlink" href="#health-3-consistent-error-state-widget-for-all-async-loading-pages" title="Permanent link">&para;</a></h3>
+<p><strong>User moment</strong>: User opens Trend page. The worker fails silently (Wi-Fi just dropped).
+The chart area is blank. Is it loading? Did it fail? Is there no data?</p>
+<p><strong>What to build</strong>: A reusable <code>_error_state_widget(message: str, retry_fn: callable) -&gt; QWidget</code>
+module-level helper (mirror of <code>_empty_state_widget</code> from V2). Shows:
+- ⚠ icon (amber, 32px)
+- <code>message</code> headline (e.g. "Failed to load trend data")
+- "Retry" flat button that calls <code>retry_fn</code></p>
+<p>Apply to every page that performs an async data fetch and can fail:
+<code>trend_page.py</code>, <code>speed_test_page.py</code>, <code>cert_page.py</code>, <code>service_page.py</code>,
+<code>history_page.py</code>, <code>baseline_page.py</code>.</p>
+<p>Each page already has a <code>_stack</code> (or equivalent) — add the error widget as a third
+stack index. On worker error signal, switch to error index. Retry button calls the
+same <code>_load</code> or <code>_refresh</code> method that the page uses on <code>showEvent</code>.</p>
+<p><strong>Acceptance</strong>: Any async page that fails a load shows the error widget, not blank.
+Retry button triggers the normal load path. Error state clears on success.</p>
+<p><strong>Files</strong>: <code>ui/dashboard.py</code> or <code>ui/widgets/error_state.py</code> (helper), then each of
+the six pages above.</p>
+<hr />
+<h3 id="toast-1-toast-notification-system">TOAST-1 — Toast notification system<a class="headerlink" href="#toast-1-toast-notification-system" title="Permanent link">&para;</a></h3>
+<p><strong>User moment</strong>: User saves a device label. An amber banner appears at the top of the page
+for 5 seconds. User clicks Export. Another banner. The page is accumulating coloured strips
+that fight for space with actual content.</p>
+<p><strong>What to build</strong>: A <code>ToastManager</code> singleton overlay anchored to the bottom-right corner
+of the main window. Toasts stack upward (max 3 visible; older ones pushed off). Each toast:
+- Icon (✓ green / ⚠ amber / ✗ red) + short message (1 line, max 60 chars)
+- Optional "Undo" button that calls a provided callback
+- 4-second auto-dismiss with a subtle progress bar underline
+- Manual dismiss via ×</p>
+<p>API: <code>ToastManager.instance().show(message, level="info"|"warning"|"error", undo_fn=None)</code></p>
+<p>Replace amber banners used for non-critical feedback with toast calls:
+- Device label saved (DEVICE-1)
+- CSV export started / complete
+- Automation rule saved
+- Monitor resumed (SCHED-3 confirmation)
+- Report generated</p>
+<p>Leave in place: LOG-4 cap banner (requires user action), LOG-5 live challenge banner
+(persistent until dismissed), Settings dirty guard.</p>
+<p><strong>Acceptance</strong>: Toasts appear bottom-right. Stack correctly. Auto-dismiss after 4s.
+Undo fires callback when clicked. Existing amber banners that are non-critical now use toasts.</p>
+<p><strong>Files</strong>: New <code>ui/widgets/toast_manager.py</code>, <code>ui/dashboard.py</code> (create overlay on init),
+then callsites listed above.</p>
+<hr />
+<h2 id="sprint-3-the-morning-view">Sprint 3 — The morning view<a class="headerlink" href="#sprint-3-the-morning-view" title="Permanent link">&para;</a></h2>
+<p>The Home page becomes the answer to "what happened while I was away." A timeline page
+gives the full chronological record.</p>
+<h3 id="dash-2-this-week-summary-card-on-home">DASH-2 — "This week" summary card on Home<a class="headerlink" href="#dash-2-this-week-summary-card-on-home" title="Permanent link">&para;</a></h3>
+<p><strong>User moment</strong>: User opens the app Monday morning. Home shows the current grade and
+pending alerts. There's no summary of what happened over the weekend. They'd have to
+manually cross-reference Notifications, Inventory, and CVE.</p>
+<p><strong>What to build</strong>: A card placed below the freshness strip and above the grade section,
+always visible, titled "This week". Four stat chips in a row:
+- <code>N alerts</code> (red if N &gt; 0, grey if 0) — count of alerts in last 7 days
+- <code>N new devices</code> (amber if N &gt; 0, grey if 0) — MACs not seen before this week
+- Grade delta: <code>Grade: B → A-</code> (green if improved, red if declined, grey if unchanged)
+- <code>N CVEs tracked</code> (count from ThreatIntelDB, no delta needed)</p>
+<p>Each chip navigates to the relevant page on click. Pull data on <code>showEvent</code> + after
+each scan. Show skeleton loaders while fetching.</p>
+<p><strong>Acceptance</strong>: Card always visible. Stats load within 1s (DB queries). Click targets
+navigate. Skeleton loaders visible on first load. Card updates after a scan completes.</p>
+<p><strong>Files</strong>: <code>ui/pages/home_page.py</code> (new <code>_this_week_card</code> widget + <code>_refresh_this_week()</code>).</p>
+<hr />
+<h3 id="dash-3-7-day-grade-sparkline-on-home">DASH-3 — 7-day grade sparkline on Home<a class="headerlink" href="#dash-3-7-day-grade-sparkline-on-home" title="Permanent link">&para;</a></h3>
+<p><strong>User moment</strong>: Grade circle shows "A-". Is that an improvement? Has it been declining
+for two weeks? The user has no reference point.</p>
+<p><strong>What to build</strong>: A small sparkline (80×24px, QPainter line chart) rendered beneath the
+grade circle on the Home recurring layout. Pull the last 7 scan grade scores from
+<code>MetricStore</code> (the <code>score</code> field already stored with each scan). Map letter grades to
+numeric if needed (A=95, A-=90, B+=87, B=83, etc.). Draw a simple polyline; colour the
+line green if the last point ≥ the first, red if declining.</p>
+<p>Only shown in the recurring-user layout (after 5 scans, same condition as RECUR-1).</p>
+<p><strong>Acceptance</strong>: Sparkline renders below grade circle after 5+ scans. Colour reflects
+trend direction. Tooltip on hover shows "7 days: A → A- → B+ → A-".</p>
+<p><strong>Files</strong>: <code>ui/pages/home_page.py</code> (new <code>_GradeSparkline</code> QPainter widget), <code>modules/metric_store.py</code>
+(add <code>get_grade_history(days=7) -&gt; list[tuple[datetime, float]]</code> if not present).</p>
+<hr />
+<h3 id="timeline-1-activity-timeline-page">TIMELINE-1 — Activity timeline page<a class="headerlink" href="#timeline-1-activity-timeline-page" title="Permanent link">&para;</a></h3>
+<p><strong>User moment</strong>: User wants to understand a sequence of events — a device appeared,
+then two alerts fired, then a CVE was flagged. That sequence lives across three pages
+with no shared timeline.</p>
+<p><strong>What to build</strong>: New page <code>ui/pages/timeline_page.py</code>. Primary nav entry labelled
+"Activity" in the Analysis section, between Monitor Overview and Diagnosis. Nav icon:
+clock or list.</p>
+<p>The page shows a reverse-chronological event feed, grouped by date ("Today", "Yesterday",
+"Monday 19 May", etc.). Event types and their sources:</p>
+<table>
+<thead>
+<tr>
+<th>Event type</th>
+<th>Source</th>
+<th>Icon</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scan completed</td>
+<td>MetricStore scan history</td>
+<td>🔍</td>
+</tr>
+<tr>
+<td>Alert fired</td>
+<td>MetricStore alerts</td>
+<td>🔔 (coloured by severity)</td>
+</tr>
+<tr>
+<td>New device seen</td>
+<td>MetricStore device first-seen</td>
+<td>📶</td>
+</tr>
+<tr>
+<td>CVE matched</td>
+<td>ThreatIntelDB match log</td>
+<td>⚠</td>
+</tr>
+<tr>
+<td>Monitor started/stopped</td>
+<td>QSettings monitor state log</td>
+<td>●</td>
+</tr>
+<tr>
+<td>Speed test run</td>
+<td>MetricStore speed test history</td>
+<td>⚡</td>
+</tr>
+</tbody>
+</table>
+<p>Each row: icon · timestamp · description · optional navigate link.
+Example: <code>🔔 14:32  ARP flood from 192.168.1.44 (Critical)  [View alert →]</code></p>
+<p>Load last 30 days on open. "Load more" button at bottom. Search bar to filter by
+event type or keyword. Source filter chips: All / Scans / Alerts / Devices / CVEs.</p>
+<p>Store monitor start/stop events in a new <code>timeline_event</code> table in MetricStore:
+<code>(id, ts, type, description, metadata_json)</code>. Dashboard writes an event row when
+monitors start/stop, scans complete, new devices are found.</p>
+<p><strong>Acceptance</strong>: Page loads in under 2s for 30 days of events. Groups by date. Filter
+chips work. Navigate links route correctly. Monitor events appear in real time as
+monitors start/stop during the session.</p>
+<p><strong>Files</strong>: New <code>ui/pages/timeline_page.py</code>, <code>modules/metric_store.py</code>
+(new <code>timeline_event</code> table + <code>add_timeline_event()</code> + <code>get_timeline_events()</code>),
+<code>ui/dashboard.py</code> (writes events on monitor start/stop + scan complete),
+<code>ui/pages/discover_page.py</code> (add to Feature Guide), <code>_build_pro_nav()</code> (add nav entry).</p>
+<hr />
+<h3 id="timeline-2-today-at-a-glance-header-on-timeline">TIMELINE-2 — "Today at a glance" header on timeline<a class="headerlink" href="#timeline-2-today-at-a-glance-header-on-timeline" title="Permanent link">&para;</a></h3>
+<p><strong>User moment</strong>: User opens the timeline. The full event list is useful but dense.
+They want the 5-second summary first, then the detail.</p>
+<p><strong>What to build</strong>: A pinned header above the event list (not scrollable) showing the
+summary for today:
+- N events today
+- Highest-severity alert today (rule + severity chip), or "No alerts" in green
+- N new devices today
+- Last scan time today, or "No scan yet today"</p>
+<p>Render as a single-row info strip with four chips. Updates via the same <code>_refresh</code>
+call that loads the event list.</p>
+<p><strong>Acceptance</strong>: Header always visible at top of timeline. Shows today's data only.
+Updates when new events arrive during the session.</p>
+<p><strong>Files</strong>: <code>ui/pages/timeline_page.py</code> (header widget + <code>_refresh_today_header()</code>).</p>
+<hr />
+<h2 id="sprint-4-app-health-and-reliability">Sprint 4 — App health and reliability<a class="headerlink" href="#sprint-4-app-health-and-reliability" title="Permanent link">&para;</a></h2>
+<p>The app tells the user when it itself has a problem.</p>
+<h3 id="health-1-app-health-panel-in-settings">HEALTH-1 — App health panel in Settings<a class="headerlink" href="#health-1-app-health-panel-in-settings" title="Permanent link">&para;</a></h3>
+<p><strong>User moment</strong>: Scheduled scan didn't run last night. The user has no idea whether the
+scheduler is working, whether the background worker crashed, or whether the DB is locked.</p>
+<p><strong>What to build</strong>: New card in <code>settings_page.py</code> at the top of the maintenance section:
+"App Health". Shows a table of background components:</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Status</th>
+<th>Last active</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scan scheduler</td>
+<td>● Running</td>
+<td>Next: today 8:00 PM</td>
+</tr>
+<tr>
+<td>ARP monitor</td>
+<td>● Running</td>
+<td>2 min ago</td>
+</tr>
+<tr>
+<td>DHCP monitor</td>
+<td>● Stopped</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Log Hub (net)</td>
+<td>● Running</td>
+<td>4 sec ago</td>
+</tr>
+<tr>
+<td>Report scheduler</td>
+<td>● Idle</td>
+<td>Last: Mon 08:00</td>
+</tr>
+<tr>
+<td>MetricStore DB</td>
+<td>● OK</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Dot colours: green (running/ok), grey (stopped/idle), red (error — worker thread dead
+or last heartbeat &gt; 2× polling interval).</p>
+<p>Pull status from: monitor thread <code>is_alive()</code>, QSettings last-heartbeat timestamps
+(each worker writes <code>heartbeat/{key}</code> on each poll cycle), <code>ReportScheduler.status()</code>.</p>
+<p>"Run diagnostics" button fires a quick self-check of each component and refreshes the table.</p>
+<p><strong>Acceptance</strong>: Table shows real status for all components. Red dot if worker is dead.
+Refreshes on page open. "Run diagnostics" updates within 3s.</p>
+<p><strong>Files</strong>: <code>ui/pages/settings_page.py</code> (new card), <code>ui/dashboard.py</code> (workers write
+heartbeat QSettings key on each cycle — add one-liner to each worker callback).</p>
+<hr />
+<h3 id="health-2-offline-no-lan-detection-banner">HEALTH-2 — Offline / no-LAN detection banner<a class="headerlink" href="#health-2-offline-no-lan-detection-banner" title="Permanent link">&para;</a></h3>
+<p><strong>User moment</strong>: User's switch rebooted. NetSentinel is running, monitoring is "active",
+but nothing is actually reachable. The app gives no indication that its monitoring is blind.</p>
+<p><strong>What to build</strong>: A persistent amber strip (same height as LOG-5 challenge banner) shown
+at the top of the main window content area when the LAN is unreachable. Detection: attempt
+a <code>socket.connect</code> to the default gateway (pulled from <code>netifaces</code> or <code>subprocess ipconfig</code>)
+every 30s. If three consecutive checks fail, show the banner:
+<code>"No network connection detected — monitoring may be incomplete. [Retry ›]"</code></p>
+<p>The [Retry ›] button forces an immediate recheck. Banner auto-dismisses when LAN is
+reachable again. If no gateway can be determined, skip detection (never show).</p>
+<p><strong>Acceptance</strong>: Banner appears within 90s of LAN going down. Dismisses automatically
+when LAN comes back. Retry button triggers immediate recheck. Never shown if detection
+cannot determine the gateway.</p>
+<p><strong>Files</strong>: <code>ui/dashboard.py</code> (LAN check QTimer, banner strip widget in main layout).</p>
+<hr />
+<h3 id="health-4-configuration-completeness-card-in-settings">HEALTH-4 — Configuration completeness card in Settings<a class="headerlink" href="#health-4-configuration-completeness-card-in-settings" title="Permanent link">&para;</a></h3>
+<p><strong>User moment</strong>: User has been running NetSentinel for a month. They haven't configured
+email alerts. They don't know that scheduling, CVE tracking, and the weekly digest exist.</p>
+<p><strong>What to build</strong>: Card at the top of Settings (above all sections): "Your setup — 3 of 6
+features configured". Six feature chips, each green (configured) or grey (not configured):
+- <strong>Notifications</strong> — green if any rule is enabled and an SMTP/webhook is saved
+- <strong>Scheduled scan</strong> — green if SCHED-1 is enabled
+- <strong>Monitor auto-resume</strong> — green if SCHED-3 is enabled
+- <strong>Weekly digest</strong> — green if RECUR-2 opt-in is enabled
+- <strong>CVE tracking</strong> — green if ThreatIntelDB has been populated at least once
+- <strong>Automation</strong> — green if at least one automation rule is saved</p>
+<p>Each grey chip is a link that scrolls Settings to the relevant card (or navigates to
+the relevant page for Automation/CVE). Summary text below chips:
+"Set up notifications to get alerted when something goes wrong →"
+(only shown if Notifications is grey; take the highest-priority unconfigured item).</p>
+<p><strong>Acceptance</strong>: Card shows correct configured count. Chips reflect real QSettings/DB state.
+Grey chip clicks scroll or navigate correctly. Recalculates on <code>showEvent</code>.</p>
+<p><strong>Files</strong>: <code>ui/pages/settings_page.py</code> (new card at top).</p>
+<hr />
+<h2 id="sprint-5-orphaned-page-integration">Sprint 5 — Orphaned page integration<a class="headerlink" href="#sprint-5-orphaned-page-integration" title="Permanent link">&para;</a></h2>
+<p>Automation, Reports, and other well-built pages earn their place in the nav and
+connect to the rest of the product.</p>
+<h3 id="auto-1-automation-page-in-nav-health-dot">AUTO-1 — Automation page in nav + health dot<a class="headerlink" href="#auto-1-automation-page-in-nav-health-dot" title="Permanent link">&para;</a></h3>
+<p><strong>User moment</strong>: Automation rules exist and run, but the page is hard to find.
+Users don't discover it without reading the Feature Guide.</p>
+<p><strong>What to build</strong>: Confirm <code>AutomationPage</code> is registered in <code>_build_pro_nav()</code> under
+a visible section (suggest: Analysis, after Monitor Overview). If already registered,
+verify it appears for all user types. Add a green activity dot on the rail button
+(<code>set_left_dot</code>) when at least one automation rule has triggered in the last 24 hours
+(check via <code>AutomationEngine.last_triggered_within(hours=24)</code>).</p>
+<p>Add <code>AutomationPage</code> to the Feature Guide <code>_FEATURES</code> list in <code>discover_page.py</code> if
+not already present.</p>
+<p><strong>Acceptance</strong>: Automation nav entry visible in rail. Rail button shows green dot when
+a rule triggered in last 24h. Feature Guide entry exists.</p>
+<p><strong>Files</strong>: <code>ui/dashboard.py</code> (<code>_build_pro_nav()</code>, <code>_push_monitor_pills</code>),
+<code>ui/pages/discover_page.py</code>, <code>modules/automation_hooks.py</code>
+(add <code>last_triggered_within(hours)</code> if not present).</p>
+<hr />
+<h3 id="auto-2-automation-health-tile-in-monitor-overview">AUTO-2 — Automation health tile in Monitor Overview<a class="headerlink" href="#auto-2-automation-health-tile-in-monitor-overview" title="Permanent link">&para;</a></h3>
+<p><strong>User moment</strong>: Monitor Overview shows ARP, DHCP, Storm, and Port Scan tiles. The user
+enabled two automation rules — there's no tile telling them whether automations fired.</p>
+<p><strong>What to build</strong>: New tile in <code>MonitorOverviewPage</code> between existing monitor tiles and
+the grade tile: "Automation". Shows:
+- N rules enabled / N total
+- Last triggered: <code>rule_name · 4 hours ago</code> (or "No triggers yet")
+- Status dot: green if any rule enabled, grey if none</p>
+<p>Pull from <code>AutomationEngine.get_rules()</code> and <code>AutomationEngine.get_last_trigger()</code>.
+Tile click navigates to Automation page.</p>
+<p><strong>Acceptance</strong>: Tile visible in Monitor Overview. Shows correct rule count and last
+trigger. Navigates to Automation on click. Dot reflects enabled state.</p>
+<p><strong>Files</strong>: <code>ui/pages/monitor_overview_page.py</code> (new tile), <code>ui/dashboard.py</code>
+(push automation state on <code>_push_monitor_pills</code> or <code>showEvent</code>).</p>
+<hr />
+<h3 id="report-1-reports-page-in-nav-schedule-generate-end-to-end">REPORT-1 — Reports page in nav, schedule + generate end-to-end<a class="headerlink" href="#report-1-reports-page-in-nav-schedule-generate-end-to-end" title="Permanent link">&para;</a></h3>
+<p><strong>User moment</strong>: <code>ReportsPage</code> exists and has a real <code>ReportScheduler</code> backend. But
+the page isn't surfaced in the nav and the "Generate Now" button may have an unverified
+end-to-end path.</p>
+<p><strong>What to build</strong>:
+1. Confirm <code>ReportsPage</code> is registered in <code>_build_pro_nav()</code> under Analysis.
+2. Manually trace "Generate Now" → <code>ReportScheduler.generate()</code> → file written →
+   success toast. Fix any broken links in the chain.
+3. Add <code>ReportsPage</code> to Feature Guide.
+4. Connect the output directory "Open folder ›" button to <code>QDesktopServices.openUrl</code>.</p>
+<p>This item is primarily verification + wiring, not new UI.</p>
+<p><strong>Acceptance</strong>: Reports page reachable from nav. "Generate Now" produces a file and shows
+a success toast. "Open folder" opens the output directory in Explorer. Feature Guide entry
+exists.</p>
+<p><strong>Files</strong>: <code>ui/dashboard.py</code> (<code>_build_pro_nav()</code>), <code>ui/pages/reports_page.py</code> (fix any
+broken path), <code>ui/pages/discover_page.py</code>.</p>
+<hr />
+<h3 id="report-2-generate-now-structured-clipboard-report">REPORT-2 — "Generate Now" → structured clipboard report<a class="headerlink" href="#report-2-generate-now-structured-clipboard-report" title="Permanent link">&para;</a></h3>
+<p><strong>User moment</strong>: User wants to paste a quick network summary into a support ticket or
+Slack message. The PDF report is too much; they need plain text now.</p>
+<p><strong>What to build</strong>: In <code>reports_page.py</code>, add a "Copy to clipboard" button beside "Generate
+Now". This produces a plain-text structured summary (similar to FLOW-3 "Copy report" in
+Diagnosis but for the full network state):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>NetSentinel Network Report — 24 May 2026
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>Grade: A-  (↑ from B+ last week)
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>Devices: 14 online, 2 offline
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Alerts (7 days): 3 critical, 8 high, 12 medium
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>CVEs tracked: 7  (2 critical)
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>Last scan: 24 May 2026 08:14
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>Monitors: ARP ✓  DHCP ✓  Storm ✗  Logger ✓
+</code></pre></div>
+<p>Copy to <code>QApplication.clipboard()</code>. Show "Copied ✓" flash on button for 2s (same
+pattern as FLOW-3).</p>
+<p><strong>Acceptance</strong>: Button copies formatted summary. Content is accurate at time of click.
+Button shows "Copied ✓" confirmation. No file written — clipboard only.</p>
+<p><strong>Files</strong>: <code>ui/pages/reports_page.py</code>.</p>
+<hr />
+<h2 id="sprint-6-power-user-completeness">Sprint 6 — Power-user completeness<a class="headerlink" href="#sprint-6-power-user-completeness" title="Permanent link">&para;</a></h2>
+<p>The last gaps that stop the product feeling professional to a power user.</p>
+<h3 id="power-1-log-hub-structured-search">POWER-1 — Log Hub structured search<a class="headerlink" href="#power-1-log-hub-structured-search" title="Permanent link">&para;</a></h3>
+<p><strong>User moment</strong>: Log Hub has free-text search. User wants <code>source:arp ip:192.168.1.44</code>
+to find all ARP events from a specific host. Free-text can't do that reliably.</p>
+<p><strong>What to build</strong>: Extend <code>log_hub_page.py</code> search bar to parse <code>field:value</code> tokens
+before falling back to free-text match. Supported fields:
+- <code>source:</code> — matches source chip key (arp, dhcp, storm, net, modem, mesh, snmp, syslog, plugin)
+- <code>ip:</code> — substring match on the Host column
+- <code>severity:</code> — matches severity label (info, warning, critical)
+- Bare terms — match anywhere (existing behaviour)</p>
+<p>Multiple tokens compose with AND. Token parsing: split on whitespace, detect <code>word:</code> prefix.
+Show a one-line hint below the search bar listing available fields (only shown when bar is focused
+and empty). Example: <code>source:arp  ip:192.168.x  severity:critical</code></p>
+<p><strong>Acceptance</strong>: <code>source:arp ip:192.168.1.44</code> correctly filters to ARP rows from that IP.
+Mixed field + free-text works. Hint text visible on focus. No regression on existing free-text search.</p>
+<p><strong>Files</strong>: <code>ui/pages/log_hub_page.py</code> (<code>_apply_filter</code> + token parser).</p>
+<hr />
+<h3 id="power-2-export-all-zip-of-all-csvs">POWER-2 — Export all — ZIP of all CSVs<a class="headerlink" href="#power-2-export-all-zip-of-all-csvs" title="Permanent link">&para;</a></h3>
+<p><strong>User moment</strong>: User is filing a support ticket or migrating to a new machine. They want
+everything. Currently they have to export from 4 different pages one at a time.</p>
+<p><strong>What to build</strong>: Settings → Maintenance card → "Export all data" button. On click,
+opens a <code>QFileDialog</code> to pick a destination directory, then generates:
+- <code>scan_history.csv</code> — all scan results
+- <code>alerts.csv</code> — all alerts (last 90 days)
+- <code>logs.csv</code> — Log Hub export (last 7 days, or date range from the same picker used by LOG-4)
+- <code>speed_tests.csv</code> — all speed test results
+- <code>cve_matches.csv</code> — all CVE matches from ThreatIntelDB</p>
+<p>ZIPs all five into <code>netsentinel_export_YYYYMMDD.zip</code>. Shows progress toast while generating.
+Success toast with "Open folder ›" undo action opens containing folder.</p>
+<p><strong>Acceptance</strong>: Button in Settings works. ZIP contains all five CSVs with headers. Progress
+toast visible during generation. No crash on empty tables (write header-only CSV).</p>
+<p><strong>Files</strong>: <code>ui/pages/settings_page.py</code> (button), new <code>modules/exporter.py</code>
+(orchestrates the five CSV writes + ZIP), <code>ui/dashboard.py</code> (pass store reference).</p>
+<hr />
+<h3 id="power-3-command-palette-content-search">POWER-3 — Command palette content search<a class="headerlink" href="#power-3-command-palette-content-search" title="Permanent link">&para;</a></h3>
+<p><strong>User moment</strong>: User types "192.168.1.44" in the command palette. Currently gets zero
+results — the palette only matches page names. They have to navigate to Inventory to find
+the device.</p>
+<p><strong>What to build</strong>: Extend command palette results with a "Devices" section (shown only
+when query looks like an IP or hostname — contains <code>.</code> or alphanumeric ≥ 4 chars). Query
+<code>MetricStore</code> for devices matching the search term (IP, MAC, hostname, custom label).
+Show up to 3 device rows: <code>📶 192.168.1.44 — Xbox Series X  [View in Inventory →]</code>.
+Selecting a result navigates to Inventory and calls <code>filter_to_ips([ip])</code>.</p>
+<p>Keep the existing page-nav results above the device results.</p>
+<p><strong>Acceptance</strong>: Typing an IP shows matching device rows below nav results. Selecting
+navigates to Inventory with filter applied. Non-IP queries still work as before.</p>
+<p><strong>Files</strong>: <code>ui/dashboard.py</code> (command palette result builder — add device query section).</p>
+<hr />
+<h3 id="perf-1-lazy-page-instantiation-startup-splash">PERF-1 — Lazy page instantiation + startup splash<a class="headerlink" href="#perf-1-lazy-page-instantiation-startup-splash" title="Permanent link">&para;</a></h3>
+<p><strong>User moment</strong>: User launches NetSentinel. There's a 2–3 second blank window before
+anything appears. Internally, 40+ pages are being constructed simultaneously.</p>
+<p><strong>What to build</strong>: Convert <code>_init_pages()</code> in <code>dashboard.py</code> to lazy instantiation:
+pages are constructed the first time the user navigates to them, not at startup.
+Keep a <code>_page_cache: dict[str, QWidget]</code> — <code>_push_section()</code> checks the cache,
+creates on miss. Critical pages (Home, Settings, Notifications) still init eagerly
+so the first open is instant.</p>
+<p>Add a startup splash: a frameless <code>QSplashScreen</code> showing the NetSentinel logo +
+<code>"Starting…"</code> label. Show before <code>QApplication.exec()</code>, close when the main window
+first becomes visible (connect to <code>QMainWindow.showEvent</code>).</p>
+<p><strong>Acceptance</strong>: Cold startup shows splash within 200ms. Main window appears noticeably
+faster (target: under 1s to interactive Home). Pages that haven't been visited yet
+don't cause any startup delay. First-visit delay for lazy pages is under 300ms.</p>
+<p><strong>Files</strong>: <code>ui/dashboard.py</code> (<code>_init_pages</code> → lazy cache, splash in <code>main.py</code> or
+<code>app.py</code>), <code>main.py</code> (splash screen).</p>
+<hr />
+<h3 id="nav-5-back-breadcrumb-on-deep-link-navigation">NAV-5 — Back breadcrumb on deep-link navigation<a class="headerlink" href="#nav-5-back-breadcrumb-on-deep-link-navigation" title="Permanent link">&para;</a></h3>
+<p><strong>User moment</strong>: Alert drawer "Log Hub →" link opens Log Hub. User is done. Pressing
+Escape or Back goes… nowhere. They have to manually navigate back to Notifications.</p>
+<p><strong>What to build</strong>: Track a navigation stack in <code>dashboard.py</code> (max depth 5):
+<code>_nav_history: list[str]</code> — each <code>_nav_rail_go_to()</code> call appends the previous page key.
+Add a "‹ Back" label button in the title bar, left of the page title, shown only when
+<code>_nav_history</code> is non-empty. Clicking it pops the stack and navigates to the previous page.</p>
+<p>Also wire <code>Escape</code> key (when no modal/flyout is open) to trigger back navigation.</p>
+<p>This is intentionally simple — no forward navigation, no breadcrumb trail beyond one level.</p>
+<p><strong>Acceptance</strong>: "‹ Back" button appears after any deep-link navigation. Click returns to
+previous page. Escape works as back when no modal is open. Back button hidden on direct
+rail click navigation (not a deep link).</p>
+<p><strong>Files</strong>: <code>ui/dashboard.py</code> (<code>_nav_rail_go_to</code>, title bar layout, <code>keyPressEvent</code>).</p>
+<hr />
+<h3 id="onboard-1-run-first-time-setup-again-in-settings">ONBOARD-1 — "Run first-time setup again" in Settings<a class="headerlink" href="#onboard-1-run-first-time-setup-again-in-settings" title="Permanent link">&para;</a></h3>
+<p><strong>User moment</strong>: New user dismissed the setup checklist before completing it. There's
+a "Reset dismissed notices" button in Settings but it resets everything — not a targeted
+checklist re-entry.</p>
+<p><strong>What to build</strong>: Settings → Maintenance card → "Run first-time setup" button. Clicking:
+1. Resets <code>QSettings</code> keys <code>home/checklist_done</code> and <code>home/scan_count</code> to 0
+2. Navigates to Home
+3. Triggers <code>_set_first_run_mode()</code> so the hero CTA and checklist card reappear
+4. Shows toast: "Setup checklist reset — complete the steps to finish configuring NetSentinel"</p>
+<p>This is additive to the existing "Reset all dismissed notices" button — both coexist.</p>
+<p><strong>Acceptance</strong>: Button in Settings triggers checklist re-entry. Home returns to first-run
+layout. Steps can be completed again in sequence. Toast confirms the reset.</p>
+<p><strong>Files</strong>: <code>ui/pages/settings_page.py</code> (button), <code>ui/pages/home_page.py</code>
+(<code>_set_first_run_mode</code> callable from dashboard signal), <code>ui/dashboard.py</code> (wire signal).</p>
+<hr />
+<h2 id="architecture-decisions-made-for-this-backlog">Architecture decisions made for this backlog<a class="headerlink" href="#architecture-decisions-made-for-this-backlog" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>TIMELINE-1 nav placement</strong>: Primary entry in Analysis section, between Monitor Overview and Diagnosis.</li>
+<li><strong>SCHED-3 default</strong>: Monitor auto-resume is ON by default; user opts out in Settings.</li>
+<li><strong>INTEL-1 fetch strategy</strong>: Eager async on drawer open — all three lookups fire simultaneously; skeleton rows shown while data loads.</li>
+<li><strong>TOAST-1 scope</strong>: Replaces non-persistent amber banners only. Persistent banners (LOG-4 cap, LOG-5 challenge, HEALTH-2 offline) are not toasts.</li>
+<li><strong>PERF-1 eager pages</strong>: Home, Settings, Notifications instantiate eagerly. All others are lazy.</li>
+<li><strong>NAV-5 trigger</strong>: Only deep-link navigations (from alert drawer, popover, CVE chip, etc.) push the back stack. Direct rail clicks clear it.</li>
+</ul>
+<hr />
+<h2 id="notes-for-the-next-product-cycle-v5-candidates">Notes for the next product cycle (V5 candidates)<a class="headerlink" href="#notes-for-the-next-product-cycle-v5-candidates" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Multi-network profiles</strong>: Users with home + VPN want separate scan histories and alert rules per network.</li>
+<li><strong>Mobile companion</strong>: REST API is live; a read-only iOS/Android view of grade + active alerts is a natural extension.</li>
+<li><strong>Plugin marketplace</strong>: Plugin system is stable — a curated list of community plugins with one-click install.</li>
+<li><strong>MQTT automation</strong>: <code>mqtt_page.py</code> exists; deeper integration with home-automation platforms (Home Assistant).</li>
+<li><strong>Network topology map</strong>: Visual diagram of device relationships (router → switch → hosts) from ARP + DHCP data.</li>
+<li><strong>Wi-Fi heatmap + inventory merge</strong>: Heatmap shows labelled devices (from DEVICE-1 labels) at their physical positions.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/ossianericson/netsentinel" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

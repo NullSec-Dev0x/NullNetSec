@@ -1,0 +1,1747 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Network Security Scanner — Rogue Device Detector, STP Monitor & ISP Accountability Tool">
+      
+      
+      
+        <link rel="canonical" href="https://ossianericson.github.io/netsentinel/completed/PLUGIN_ROBUSTNESS_PLAN/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>NetSentinel Hardware Plugin System — Robustness Hardening Plan - NetSentinel</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#netsentinel-hardware-plugin-system-robustness-hardening-plan" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="NetSentinel" class="md-header__button md-logo" aria-label="NetSentinel" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            NetSentinel
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              NetSentinel Hardware Plugin System — Robustness Hardening Plan
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/ossianericson/netsentinel" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ossianericson/netsentinel
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../contributing/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Contributing
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../networking-guide/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Networking Guide
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../privacy-policy/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Privacy Policy
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../store-submission/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Store Submission
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="NetSentinel" class="md-nav__button md-logo" aria-label="NetSentinel" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    NetSentinel
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/ossianericson/netsentinel" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ossianericson/netsentinel
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../networking-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../privacy-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Privacy Policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../store-submission/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Store Submission
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#root-cause-audit-session-2026-05-29" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Root-Cause Audit (session 2026-05-29)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Root-Cause Audit (session 2026-05-29)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-class-1-global-env-var-used-for-per-plugin-ip-passing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug class 1 — Global env-var used for per-plugin IP passing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-class-2-two-registration-code-paths-with-different-behaviour" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug class 2 — Two registration code paths with different behaviour
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-class-3-ui-not-reactive-to-plugin-registry-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug class 3 — UI not reactive to plugin registry changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-class-4-enrichment-timing-depends-on-race-between-scan-and-poll" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug class 4 — Enrichment timing depends on race between scan and poll
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p0-unified-registration-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P0 — Unified Registration Pipeline
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="P0 — Unified Registration Pipeline">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#p0-1-single-_register_plugin-function-replaces-both-code-paths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P0-1 Single _register_plugin function replaces both code paths
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p0-2-_show_credential_dialog-returns-bool-str-confirmed-ip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P0-2 _show_credential_dialog returns (bool, str) — confirmed IP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p0-3-deprecate-path-based-registry-_save_paths-_load_paths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P0-3 Deprecate path-based registry (_save_paths / _load_paths)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p1-eliminate-netsentinel_plugin_ip-global-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P1 — Eliminate NETSENTINEL_PLUGIN_IP Global State
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="P1 — Eliminate NETSENTINEL_PLUGIN_IP Global State">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#p1-1-replace-env-var-with-direct-module-attribute-injection-v1950" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P1-1 Replace env var with direct module-attribute injection ✅ v1.9.50
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p1-2-_pluginconnectiontester-uses-the-same-injection-v1950" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P1-2 _PluginConnectionTester uses the same injection ✅ v1.9.50
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p1-3-update-all-bundled-plugins-to-read-_netsentinel_instance_ip-v1950" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P1-3 Update all bundled plugins to read _NETSENTINEL_INSTANCE_IP ✅ v1.9.50
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p1-4-teststest_env_var_isolationpy-v1950" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P1-4 tests/test_env_var_isolation.py ✅ v1.9.50
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p2-event-driven-device-enrichment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P2 — Event-Driven Device Enrichment
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="P2 — Event-Driven Device Enrichment">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#p2-1-decouple-enrichment-from-scan-timing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P2-1 Decouple enrichment from scan timing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p2-2-consistent-_plugin_enrichments-keying" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P2-2 Consistent _plugin_enrichments keying
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p2-3-topology-re-render-on-every-plugin-data-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P2-3 Topology re-render on every plugin data update
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p2-4-teststest_enrichment_timingpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P2-4 tests/test_enrichment_timing.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p3-reactive-navigation-ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P3 — Reactive Navigation &amp; UI
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="P3 — Reactive Navigation &amp; UI">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#p3-1-flyout-reload-is-the-responsibility-of-_on_plugin_page_added-_on_plugin_page_removed-v1950" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P3-1 Flyout reload is the responsibility of _on_plugin_page_added / _on_plugin_page_removed ✅ v1.9.50
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p3-2-auto-navigate-to-the-new-plugins-device-page-on-successful-add-v1950" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P3-2 Auto-navigate to the new plugin's device page on successful add ✅ v1.9.50
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p3-3-command-palette-updated-synchronously-on-plugin-addremove" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P3-3 Command palette updated synchronously on plugin add/remove
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p3-4-plugin-page-label-survives-display-name-rename" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P3-4 Plugin page label survives display-name rename
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p4-credential-robustness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P4 — Credential Robustness
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="P4 — Credential Robustness">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#p4-1-update-credentials-action-on-each-hubcard-v1950" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P4-1 "Update Credentials" action on each HubCard ✅ v1.9.50
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p4-2-per-instance-keyring-namespace-v1950" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P4-2 Per-instance keyring namespace ✅ v1.9.50
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p4-3-credential-pre-fill-on-retry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P4-3 Credential pre-fill on Retry
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p4-4-teststest_credential_robustnesspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P4-4 tests/test_credential_robustness.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p5-plugin-isolation-thread-safety" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P5 — Plugin Isolation &amp; Thread Safety
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="P5 — Plugin Isolation &amp; Thread Safety">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#p5-1-concurrent-poll-guard-per-instance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P5-1 Concurrent poll guard per instance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p5-2-lock-_plugin_enrichments-mutations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P5-2 Lock _plugin_enrichments mutations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p5-3-module-namespace-isolation-between-instances" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P5-3 Module namespace isolation between instances
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p5-4-teststest_plugin_isolationpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P5-4 tests/test_plugin_isolation.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p6-resilience-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P6 — Resilience &amp; Recovery
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="P6 — Resilience &amp; Recovery">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#p6-1-exponential-backoff-on-repeated-poll-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P6-1 Exponential backoff on repeated poll errors
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p6-2-stale-file-detection-on-every-poll-cycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P6-2 Stale file detection on every poll cycle
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p6-3-auth-error-credential-prompt-not-circuit-breaker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P6-3 AUTH error → credential prompt, not circuit-breaker
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p6-4-plugin-file-watcher" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P6-4 Plugin file watcher
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p6-5-teststest_plugin_resiliencepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P6-5 tests/test_plugin_resilience.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p7-integration-test-coverage-for-discovered-gaps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P7 — Integration Test Coverage for Discovered Gaps
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="P7 — Integration Test Coverage for Discovered Gaps">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#p7-1-teststest_env_var_isolationpy-covers-bug-class-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P7-1 tests/test_env_var_isolation.py (covers Bug class 1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p7-2-teststest_registration_pipelinepy-covers-bug-class-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P7-2 tests/test_registration_pipeline.py (covers Bug class 2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p7-3-teststest_flyout_refreshpy-covers-bug-class-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P7-3 tests/test_flyout_refresh.py (covers Bug class 3)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p7-4-teststest_enrichment_timingpy-covers-bug-class-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P7-4 tests/test_enrichment_timing.py (covers Bug class 4)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p7-5-regression-test-for-ip-keying-consistency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P7-5 Regression test for IP keying consistency
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#implementation-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implementation Order
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#design-principles-extracted-from-this-session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design Principles Extracted From This Session
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="netsentinel-hardware-plugin-system-robustness-hardening-plan">NetSentinel Hardware Plugin System — Robustness Hardening Plan<a class="headerlink" href="#netsentinel-hardware-plugin-system-robustness-hardening-plan" title="Permanent link">&para;</a></h1>
+<p><strong>Goal:</strong> The plugin system must be structurally correct for every plugin, every time,
+regardless of how the plugin was added, how many plugins are running simultaneously,
+or what order events fire in.  Every failure found in this session revealed a pattern
+flaw — not a one-off bug — so every fix below targets the pattern.</p>
+<p><strong>Context:</strong> The previous plan (<code>PLUGIN_ECOSYSTEM_PLAN.md</code>) delivered features.
+This plan delivers robustness.  All items in the previous plan are shipped (v1.9.48).
+The four bug classes found in this session — env-var pollution, divergent code paths,
+timing-dependent enrichment, and UI not reflecting registry state — are the seed for
+every item below.</p>
+<hr />
+<h2 id="root-cause-audit-session-2026-05-29">Root-Cause Audit (session 2026-05-29)<a class="headerlink" href="#root-cause-audit-session-2026-05-29" title="Permanent link">&para;</a></h2>
+<h3 id="bug-class-1-global-env-var-used-for-per-plugin-ip-passing">Bug class 1 — Global env-var used for per-plugin IP passing<a class="headerlink" href="#bug-class-1-global-env-var-used-for-per-plugin-ip-passing" title="Permanent link">&para;</a></h3>
+<p><code>NETSENTINEL_PLUGIN_IP</code> is a single <code>os.environ</code> key shared by every plugin and every
+thread.  When the ZTE modem poller sets it to <code>192.168.254.1</code>, the Deco connection
+tester reads it and tries to authenticate against the modem.  The tester also had no
+<code>finally</code> block, so a test failure left the wrong IP in the environment permanently.</p>
+<h3 id="bug-class-2-two-registration-code-paths-with-different-behaviour">Bug class 2 — Two registration code paths with different behaviour<a class="headerlink" href="#bug-class-2-two-registration-code-paths-with-different-behaviour" title="Permanent link">&para;</a></h3>
+<p><code>_on_browse</code> (manual <code>.py</code> import) and <code>_import_bundled</code> (bundled / community) are
+separate functions that share almost no code.  <code>_on_browse</code> was missing: credential
+dialog, AppData copy, and instance-registry entry.  Any future feature added to one
+path silently fails for users of the other path.</p>
+<h3 id="bug-class-3-ui-not-reactive-to-plugin-registry-changes">Bug class 3 — UI not reactive to plugin registry changes<a class="headerlink" href="#bug-class-3-ui-not-reactive-to-plugin-registry-changes" title="Permanent link">&para;</a></h3>
+<p><code>_on_plugin_page_added</code> appended to <code>_nav_sections["Extend"]["entries"]</code> but never
+called <code>load_section</code> on the flyout widget.  The flyout only reflected the change the
+next time the user clicked the Extend rail button.  Same problem on remove.</p>
+<h3 id="bug-class-4-enrichment-timing-depends-on-race-between-scan-and-poll">Bug class 4 — Enrichment timing depends on race between scan and poll<a class="headerlink" href="#bug-class-4-enrichment-timing-depends-on-race-between-scan-and-poll" title="Permanent link">&para;</a></h3>
+<p>Plugin poll results arrive up to 120 s after a scan completes.  <code>_apply_mesh_enrichment</code>
+returns immediately when <code>_m1_result</code> is None (no scan yet), so early polls are silently
+discarded.  The <code>_plugin_enrichments</code> dict was also keyed inconsistently (file path at
+startup, <code>hw_name</code> at poll time), creating duplicate entries.</p>
+<hr />
+<h2 id="p0-unified-registration-pipeline">P0 — Unified Registration Pipeline<a class="headerlink" href="#p0-unified-registration-pipeline" title="Permanent link">&para;</a></h2>
+<h3 id="p0-1-single-_register_plugin-function-replaces-both-code-paths">P0-1  Single <code>_register_plugin</code> function replaces both code paths<a class="headerlink" href="#p0-1-single-_register_plugin-function-replaces-both-code-paths" title="Permanent link">&para;</a></h3>
+<p>Both <code>_on_browse</code> and <code>_import_bundled</code> must funnel through one function:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>_register_plugin(path, source: &quot;browse&quot; | &quot;bundled&quot; | &quot;community&quot; | &quot;nspkg&quot;)
+</code></pre></div>
+<p>Steps (always in this order, regardless of source):
+1. Validate script (<code>_validate_script</code>)
+2. Check unsigned warning if not bundled
+3. Check and install PYPI deps (<code>PipInstallDialog</code>)
+4. Copy to AppData stable path
+5. Show credential dialog → live test → returns <code>(accepted, confirmed_ip)</code>
+6. Write instance registry entry using <code>confirmed_ip</code> (not meta default)
+7. Rebuild hub card
+8. Start poll worker
+9. Emit <code>plugin_page_added</code> → nav updates</p>
+<p>This eliminates the category of "feature works for bundled plugins but not for manually
+added ones" forever.</p>
+<h3 id="p0-2-_show_credential_dialog-returns-bool-str-confirmed-ip">P0-2  <code>_show_credential_dialog</code> returns <code>(bool, str)</code> — confirmed IP<a class="headerlink" href="#p0-2-_show_credential_dialog-returns-bool-str-confirmed-ip" title="Permanent link">&para;</a></h3>
+<p>Current signature: <code>_show_credential_dialog(...) -&gt; bool</code>
+New signature: <code>_show_credential_dialog(...) -&gt; tuple[bool, str]</code>
+The second value is the IP the user actually typed in the dialog (may differ from the
+meta default).  The caller uses this confirmed IP for both the instance registry entry
+and the keyring key.  This closes the gap where the user changes the IP in the dialog
+but the plugin is registered at the original meta IP.</p>
+<h3 id="p0-3-deprecate-path-based-registry-_save_paths-_load_paths">P0-3  Deprecate path-based registry (<code>_save_paths</code> / <code>_load_paths</code>)<a class="headerlink" href="#p0-3-deprecate-path-based-registry-_save_paths-_load_paths" title="Permanent link">&para;</a></h3>
+<p>The path-list system predates multi-instance support.  All paths go through
+<code>_load_instances</code> / <code>_save_instances</code> now.  Steps:
+- On startup, migrate any <code>hardware/paths</code> QSettings entries to the instance registry
+  (one instance per path, <code>inst_ip</code> from meta default)
+- After migration, delete the <code>hardware/paths</code> key
+- Remove <code>_save_paths</code>, <code>_load_paths</code>, <code>_start_poll_worker(path)</code> (kept only for
+  migration shim, then removed)
+- <code>tests/test_registration_pipeline.py</code> verifies that browse, bundled, and community
+  sources all produce identical instance-registry entries</p>
+<hr />
+<h2 id="p1-eliminate-netsentinel_plugin_ip-global-state">P1 — Eliminate <code>NETSENTINEL_PLUGIN_IP</code> Global State<a class="headerlink" href="#p1-eliminate-netsentinel_plugin_ip-global-state" title="Permanent link">&para;</a></h2>
+<h3 id="p1-1-replace-env-var-with-direct-module-attribute-injection-v1950">P1-1  Replace env var with direct module-attribute injection  ✅ v1.9.50<a class="headerlink" href="#p1-1-replace-env-var-with-direct-module-attribute-injection-v1950" title="Permanent link">&para;</a></h3>
+<p>Instead of setting <code>os.environ["NETSENTINEL_PLUGIN_IP"]</code>, the worker injects the IP
+directly into the freshly-loaded module before calling any plugin function:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">mod</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">util</span><span class="o">.</span><span class="n">module_from_spec</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">spec</span><span class="o">.</span><span class="n">loader</span><span class="o">.</span><span class="n">exec_module</span><span class="p">(</span><span class="n">mod</span><span class="p">)</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">mod</span><span class="o">.</span><span class="n">_NETSENTINEL_INSTANCE_IP</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_instance_ip</span>   <span class="c1"># injected, not env</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">mod</span><span class="o">.</span><span class="n">_NETSENTINEL_INSTANCE_ID</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_instance_id</span>
+</code></pre></div>
+<p>Plugin credential helpers check <code>globals().get("_NETSENTINEL_INSTANCE_IP")</code> before
+falling back to <code>HARDWARE_IP</code>.  <strong>Note:</strong> <code>globals()</code> is the correct mechanism —
+<code>sys.modules[__name__]</code> fails because modules loaded via <code>module_from_spec</code> are not
+automatically registered in <code>sys.modules</code>.  No env var involved.</p>
+<p>This is thread-safe: each <code>exec_module</code> produces an independent module object with its
+own namespace.</p>
+<h3 id="p1-2-_pluginconnectiontester-uses-the-same-injection-v1950">P1-2  <code>_PluginConnectionTester</code> uses the same injection  ✅ v1.9.50<a class="headerlink" href="#p1-2-_pluginconnectiontester-uses-the-same-injection-v1950" title="Permanent link">&para;</a></h3>
+<p>The tester already loads a fresh module per test.  After <code>exec_module</code>, inject
+<code>mod._NETSENTINEL_INSTANCE_IP = self._ip</code> before calling <code>get_info()</code> / <code>get_status()</code>.
+Remove the <code>os.environ</code> set entirely (the <code>finally</code> guard added in this session remains
+as a safety net until all bundled plugins are updated to check module-attribute first).</p>
+<h3 id="p1-3-update-all-bundled-plugins-to-read-_netsentinel_instance_ip-v1950">P1-3  Update all bundled plugins to read <code>_NETSENTINEL_INSTANCE_IP</code>  ✅ v1.9.50<a class="headerlink" href="#p1-3-update-all-bundled-plugins-to-read-_netsentinel_instance_ip-v1950" title="Permanent link">&para;</a></h3>
+<p><code>deco_plugin.py</code>, <code>zte_plugin.py</code>, and any future bundled plugins update
+<code>_load_credentials()</code> to check module attribute before env var before <code>HARDWARE_IP</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">_load_credentials</span><span class="p">():</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="n">_ip</span> <span class="o">=</span> <span class="p">(</span><span class="nb">globals</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;_NETSENTINEL_INSTANCE_IP&quot;</span><span class="p">)</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>           <span class="ow">or</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;NETSENTINEL_PLUGIN_IP&quot;</span><span class="p">)</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>           <span class="ow">or</span> <span class="n">HARDWARE_IP</span><span class="p">)</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">_iid</span> <span class="o">=</span> <span class="nb">globals</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;_NETSENTINEL_INSTANCE_ID&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">&quot;&quot;</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="o">...</span>
+</code></pre></div>
+<p>Backwards-compatible: plugins that haven't been updated still work via env var.</p>
+<h3 id="p1-4-teststest_env_var_isolationpy-v1950">P1-4  <code>tests/test_env_var_isolation.py</code>  ✅ v1.9.50<a class="headerlink" href="#p1-4-teststest_env_var_isolationpy-v1950" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Verifies two <code>_PluginConnectionTester</code> instances running concurrently do not
+  interfere with each other's IP</li>
+<li>Verifies <code>NETSENTINEL_PLUGIN_IP</code> is restored to its pre-test value after success</li>
+<li>Verifies <code>NETSENTINEL_PLUGIN_IP</code> is restored after failure / exception</li>
+<li>Verifies module-attribute injection is preferred over env var when both are set</li>
+</ul>
+<hr />
+<h2 id="p2-event-driven-device-enrichment">P2 — Event-Driven Device Enrichment<a class="headerlink" href="#p2-event-driven-device-enrichment" title="Permanent link">&para;</a></h2>
+<h3 id="p2-1-decouple-enrichment-from-scan-timing">P2-1  Decouple enrichment from scan timing<a class="headerlink" href="#p2-1-decouple-enrichment-from-scan-timing" title="Permanent link">&para;</a></h3>
+<p><code>_apply_mesh_enrichment</code> currently returns early when <code>_m1_result</code> is None.  This
+silently discards plugin data that arrives before the first scan.</p>
+<p>New model: plugin poll results are always stored in <code>_plugin_enrichments</code> regardless
+of scan state.  When a scan completes (<code>_on_m1_result</code>), enrichment is applied
+immediately using whatever plugin data is already cached.  When plugin data arrives
+after a scan, enrichment is applied immediately using the existing <code>_m1_result</code>.</p>
+<p>Neither side waits for the other.  The only coordination needed is that
+<code>_apply_mesh_enrichment</code> is called from both sides.  This is already true — the
+remaining issue is the early-return guard.</p>
+<h3 id="p2-2-consistent-_plugin_enrichments-keying">P2-2  Consistent <code>_plugin_enrichments</code> keying<a class="headerlink" href="#p2-2-consistent-_plugin_enrichments-keying" title="Permanent link">&para;</a></h3>
+<p>All writes to <code>_plugin_enrichments</code> use the instance ID (stable, unique, does not
+change between sessions) as the key:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="bp">self</span><span class="o">.</span><span class="n">_plugin_enrichments</span><span class="p">[</span><span class="n">inst_id</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="n">norm_mac</span><span class="p">:</span> <span class="n">client_dict</span><span class="p">,</span> <span class="o">...</span><span class="p">}</span>
+</code></pre></div>
+<p>Startup pre-population, <code>_on_hardware_plugin_result</code>, and the topology rebuild all
+use instance ID.  The duplicate-key bug (path at startup, hw_name at poll) is
+structurally impossible when the key is always the instance ID.</p>
+<p><code>PluginPollingWorker</code> already emits <code>_instance_id</code>.  Change <code>_on_hardware_plugin_result</code>
+to use <code>data["_instance_id"]</code> as the key instead of <code>data.get("_path", hw_name)</code>.</p>
+<h3 id="p2-3-topology-re-render-on-every-plugin-data-update">P2-3  Topology re-render on every plugin data update<a class="headerlink" href="#p2-3-topology-re-render-on-every-plugin-data-update" title="Permanent link">&para;</a></h3>
+<p><code>_on_hardware_plugin_result</code> for router/AP/mesh plugins currently calls
+<code>_apply_mesh_enrichment</code> (which updates the table) but does not re-render the topology
+widget.  Add a topology refresh at the end of the router/AP branch — same call as in
+<code>_on_m1_result</code> but using the existing device list.</p>
+<h3 id="p2-4-teststest_enrichment_timingpy">P2-4  <code>tests/test_enrichment_timing.py</code><a class="headerlink" href="#p2-4-teststest_enrichment_timingpy" title="Permanent link">&para;</a></h3>
+<p>Four scenarios tested:
+1. Plugin poll arrives before first scan → enrichment cached; applied when scan completes
+2. Plugin poll arrives after scan → enrichment applied immediately
+3. Two plugins both have data for the same MAC → later poll wins (stable merge order)
+4. Plugin removed mid-session → its enrichment entries purged from <code>_plugin_enrichments</code></p>
+<hr />
+<h2 id="p3-reactive-navigation-ui">P3 — Reactive Navigation &amp; UI<a class="headerlink" href="#p3-reactive-navigation-ui" title="Permanent link">&para;</a></h2>
+<h3 id="p3-1-flyout-reload-is-the-responsibility-of-_on_plugin_page_added-_on_plugin_page_removed-v1950">P3-1  Flyout reload is the responsibility of <code>_on_plugin_page_added</code> / <code>_on_plugin_page_removed</code>  ✅ v1.9.50<a class="headerlink" href="#p3-1-flyout-reload-is-the-responsibility-of-_on_plugin_page_added-_on_plugin_page_removed-v1950" title="Permanent link">&para;</a></h3>
+<p>(Implemented in this session.)  Formalise as a rule: any mutation of <code>_nav_sections</code>
+entries <strong>must</strong> be followed by a <code>load_section</code> call if the affected section is
+currently open, and an <code>open()</code> call if the section should become visible.
+Add a helper <code>_reload_section(name: str, force_open: bool = False)</code> to encapsulate
+this pattern so future code cannot forget it.</p>
+<h3 id="p3-2-auto-navigate-to-the-new-plugins-device-page-on-successful-add-v1950">P3-2  Auto-navigate to the new plugin's device page on successful add  ✅ v1.9.50<a class="headerlink" href="#p3-2-auto-navigate-to-the-new-plugins-device-page-on-successful-add-v1950" title="Permanent link">&para;</a></h3>
+<p>After <code>plugin_page_added</code> fires and the nav item is created, navigate the stack to the
+new <code>PluginDevicePage</code>.  This confirms to the user that the add succeeded and shows live
+status immediately.  Use the existing <code>_nav_rail_go_to(label)</code> — no new machinery.</p>
+<h3 id="p3-3-command-palette-updated-synchronously-on-plugin-addremove">P3-3  Command palette updated synchronously on plugin add/remove<a class="headerlink" href="#p3-3-command-palette-updated-synchronously-on-plugin-addremove" title="Permanent link">&para;</a></h3>
+<p><code>_on_plugin_page_added</code> must also refresh the command palette's action list.
+Currently <code>_nav_label_to_widget</code> is updated (used by the palette) but the palette
+widget itself caches entries at build time.  Add a <code>refresh()</code> call on the palette.</p>
+<h3 id="p3-4-plugin-page-label-survives-display-name-rename">P3-4  Plugin page label survives display-name rename<a class="headerlink" href="#p3-4-plugin-page-label-survives-display-name-rename" title="Permanent link">&para;</a></h3>
+<p>If the user renames a plugin instance from "TP-Link Deco XE75" to "Office Mesh",
+the nav item label, breadcrumb, command palette entry, and <code>_plugin_pages</code> key must
+all update atomically.  Add <code>plugin_renamed = pyqtSignal(str, str, str)</code> (path, old,
+new) and a <code>_on_plugin_page_renamed</code> handler.</p>
+<hr />
+<h2 id="p4-credential-robustness">P4 — Credential Robustness<a class="headerlink" href="#p4-credential-robustness" title="Permanent link">&para;</a></h2>
+<h3 id="p4-1-update-credentials-action-on-each-hubcard-v1950">P4-1  "Update Credentials" action on each HubCard  ✅ v1.9.50<a class="headerlink" href="#p4-1-update-credentials-action-on-each-hubcard-v1950" title="Permanent link">&para;</a></h3>
+<p>When a plugin card is in error state with an <code>AUTH:</code> prefix, show a "Re-enter
+Password" button (not just text).  Clicking it opens <code>_show_credential_dialog</code> with
+the current instance IP pre-filled.  On success, restarts the poll worker.
+This eliminates the need to delete and re-add a plugin just because a password changed.</p>
+<h3 id="p4-2-per-instance-keyring-namespace-v1950">P4-2  Per-instance keyring namespace  ✅ v1.9.50<a class="headerlink" href="#p4-2-per-instance-keyring-namespace-v1950" title="Permanent link">&para;</a></h3>
+<p>Current keyring keys are inconsistent: <code>NetSentinel/mesh</code>, <code>NetSentinel/hardware</code>,
+<code>NetSentinel/hardware/&lt;ip&gt;</code>.  New convention:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>keyring.set_password(&quot;NetSentinel/plugin&quot;, instance_id, password)
+</code></pre></div>
+<p><code>_load_credentials()</code> checks this namespace first, then falls back to the legacy
+namespaces for backwards compatibility.  The credential dialog always writes to the
+new namespace.  This means two instances of the same plugin type at different IPs
+have completely independent credentials.</p>
+<h3 id="p4-3-credential-pre-fill-on-retry">P4-3  Credential pre-fill on Retry<a class="headerlink" href="#p4-3-credential-pre-fill-on-retry" title="Permanent link">&para;</a></h3>
+<p>When the user clicks Retry on a failed card (auth error), the credential dialog opens
+with both the IP and an empty password field (never pre-fill password).  The current
+IP from the instance registry is shown.</p>
+<h3 id="p4-4-teststest_credential_robustnesspy">P4-4  <code>tests/test_credential_robustness.py</code><a class="headerlink" href="#p4-4-teststest_credential_robustnesspy" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>_show_credential_dialog</code> returns the IP actually entered, not the default</li>
+<li>Keyring write uses confirmed IP, not meta IP</li>
+<li>Multi-instance: two instances at different IPs have independent keyring entries</li>
+<li>"Update Credentials" re-registers the credential without touching the instance entry</li>
+<li>Backwards-compat: legacy <code>NetSentinel/hardware/&lt;ip&gt;</code> is still read on first lookup</li>
+</ul>
+<hr />
+<h2 id="p5-plugin-isolation-thread-safety">P5 — Plugin Isolation &amp; Thread Safety<a class="headerlink" href="#p5-plugin-isolation-thread-safety" title="Permanent link">&para;</a></h2>
+<h3 id="p5-1-concurrent-poll-guard-per-instance">P5-1  Concurrent poll guard per instance<a class="headerlink" href="#p5-1-concurrent-poll-guard-per-instance" title="Permanent link">&para;</a></h3>
+<p>If a poll cycle takes longer than the interval (e.g. a slow device), a new cycle must
+not start while the previous one is still running.  <code>PluginPollingWorker</code> tracks whether
+a poll is in progress and skips a cycle if so, logging "Previous poll still running —
+skipping cycle".</p>
+<h3 id="p5-2-lock-_plugin_enrichments-mutations">P5-2  Lock <code>_plugin_enrichments</code> mutations<a class="headerlink" href="#p5-2-lock-_plugin_enrichments-mutations" title="Permanent link">&para;</a></h3>
+<p><code>_plugin_enrichments</code> is written from worker threads (via Qt signal, which is queued to
+the main thread) and read from the main thread.  Because Qt queued signals already
+serialize onto the main thread, this is currently safe — but only by convention.
+Add an explicit assertion (<code>assert QThread.currentThread() is QApplication.instance().thread()</code>)
+at every write site so future code cannot accidentally write from a background thread.</p>
+<h3 id="p5-3-module-namespace-isolation-between-instances">P5-3  Module namespace isolation between instances<a class="headerlink" href="#p5-3-module-namespace-isolation-between-instances" title="Permanent link">&para;</a></h3>
+<p>Each call to <code>importlib.util.module_from_spec</code> creates a fresh namespace.  Verify that
+module-level globals in the plugin (e.g. a cached <code>_client</code> object) do not persist
+between poll cycles by confirming the spec is re-loaded each time.  Add a test that
+modifies a module-level variable in one poll cycle and confirms it is reset in the next.</p>
+<h3 id="p5-4-teststest_plugin_isolationpy">P5-4  <code>tests/test_plugin_isolation.py</code><a class="headerlink" href="#p5-4-teststest_plugin_isolationpy" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Two <code>PluginPollingWorker</code> instances for the same plugin file run concurrently;
+  verify their module namespaces are independent</li>
+<li>Concurrent poll guard: if <code>trigger_now()</code> is called while poll is in progress,
+  the second poll does not start until the first finishes</li>
+<li>Stale module cache: verify module-level state does not bleed between poll cycles</li>
+</ul>
+<hr />
+<h2 id="p6-resilience-recovery">P6 — Resilience &amp; Recovery<a class="headerlink" href="#p6-resilience-recovery" title="Permanent link">&para;</a></h2>
+<h3 id="p6-1-exponential-backoff-on-repeated-poll-errors">P6-1  Exponential backoff on repeated poll errors<a class="headerlink" href="#p6-1-exponential-backoff-on-repeated-poll-errors" title="Permanent link">&para;</a></h3>
+<p>Instead of polling every 60 s regardless of error state, apply backoff:
+- 1 error: next poll at normal interval
+- 3 consecutive errors: 2× interval
+- 6 consecutive errors: 4× interval (capped at 300 s)
+- Circuit breaker (10 errors): pause polling; "Retry" button resets counter</p>
+<p>The current circuit breaker trips hard at 10 errors with no recovery path other than
+re-enabling manually.  Backoff reduces noise on a temporarily unreachable device while
+the circuit breaker still protects persistently broken plugins.</p>
+<h3 id="p6-2-stale-file-detection-on-every-poll-cycle">P6-2  Stale file detection on every poll cycle<a class="headerlink" href="#p6-2-stale-file-detection-on-every-poll-cycle" title="Permanent link">&para;</a></h3>
+<p>At the start of <code>_run_once</code>, check <code>Path(self._path).exists()</code>.  This is already done
+(returns early with an error emit).  The missing piece: the error is emitted as a
+generic string, not a structured prefix.  Change to <code>FILE: plugin file not found at
+{path}</code> so <code>_classify_error</code> can surface "Plugin file was moved or deleted — re-import
+it" with a direct "Re-import" button on the card.</p>
+<h3 id="p6-3-auth-error-credential-prompt-not-circuit-breaker">P6-3  AUTH error → credential prompt, not circuit-breaker<a class="headerlink" href="#p6-3-auth-error-credential-prompt-not-circuit-breaker" title="Permanent link">&para;</a></h3>
+<p>When <code>_classify_error</code> identifies an <code>AUTH:</code> prefix, the card should show the
+"Re-enter Password" button (P4-1) immediately and reset the consecutive-error counter
+to zero.  An auth failure is not a transient error — retrying with the wrong password
+every 60 s is pointless and should not count toward the circuit breaker.</p>
+<h3 id="p6-4-plugin-file-watcher">P6-4  Plugin file watcher<a class="headerlink" href="#p6-4-plugin-file-watcher" title="Permanent link">&para;</a></h3>
+<p>Use <code>QFileSystemWatcher</code> to watch each registered plugin file.  If the file changes on
+disk (user edits it), offer a "Reload plugin" toast rather than waiting for the next
+poll cycle to discover the change.  If the file is deleted, immediately set the card to
+<code>FILE:</code> error state.</p>
+<h3 id="p6-5-teststest_plugin_resiliencepy">P6-5  <code>tests/test_plugin_resilience.py</code><a class="headerlink" href="#p6-5-teststest_plugin_resiliencepy" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Backoff: verify interval doubles after 3 errors, caps at 300 s</li>
+<li>Recovery: verify backoff resets to base interval after a successful poll</li>
+<li>AUTH errors do not count toward circuit breaker</li>
+<li>File deletion triggers <code>FILE:</code> error without waiting for next poll cycle</li>
+</ul>
+<hr />
+<h2 id="p7-integration-test-coverage-for-discovered-gaps">P7 — Integration Test Coverage for Discovered Gaps<a class="headerlink" href="#p7-integration-test-coverage-for-discovered-gaps" title="Permanent link">&para;</a></h2>
+<p>All four bug classes found in this session currently have zero regression tests.
+These tests prevent the same class from recurring.</p>
+<h3 id="p7-1-teststest_env_var_isolationpy-covers-bug-class-1">P7-1  <code>tests/test_env_var_isolation.py</code>  (covers Bug class 1)<a class="headerlink" href="#p7-1-teststest_env_var_isolationpy-covers-bug-class-1" title="Permanent link">&para;</a></h3>
+<p>Already described in P1-4.</p>
+<h3 id="p7-2-teststest_registration_pipelinepy-covers-bug-class-2">P7-2  <code>tests/test_registration_pipeline.py</code>  (covers Bug class 2)<a class="headerlink" href="#p7-2-teststest_registration_pipelinepy-covers-bug-class-2" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Mocking <code>QFileDialog</code>, <code>_show_credential_dialog</code>, and <code>_import_bundled</code> internals,
+  verify that a script added via browse produces the same instance-registry entry as
+  one added via bundled path</li>
+<li>Verify that cancelling the credential dialog during browse does NOT write to QSettings</li>
+<li>Verify that a script without <code>CREDENTIAL_LABEL</code> skips the dialog silently</li>
+</ul>
+<h3 id="p7-3-teststest_flyout_refreshpy-covers-bug-class-3">P7-3  <code>tests/test_flyout_refresh.py</code>  (covers Bug class 3)<a class="headerlink" href="#p7-3-teststest_flyout_refreshpy-covers-bug-class-3" title="Permanent link">&para;</a></h3>
+<ul>
+<li>After <code>_on_plugin_page_added</code> fires, the flyout's item list contains the new label
+  without any user interaction</li>
+<li>After <code>_on_plugin_page_removed</code> fires, the flyout's item list no longer contains
+  the removed label</li>
+<li>After add, <code>_nav_open_section</code> is set to <code>"Extend"</code></li>
+</ul>
+<h3 id="p7-4-teststest_enrichment_timingpy-covers-bug-class-4">P7-4  <code>tests/test_enrichment_timing.py</code>  (covers Bug class 4)<a class="headerlink" href="#p7-4-teststest_enrichment_timingpy-covers-bug-class-4" title="Permanent link">&para;</a></h3>
+<p>Already described in P2-4.</p>
+<h3 id="p7-5-regression-test-for-ip-keying-consistency">P7-5  Regression test for IP keying consistency<a class="headerlink" href="#p7-5-regression-test-for-ip-keying-consistency" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>_plugin_enrichments</code> uses instance ID as key after a poll result</li>
+<li><code>_plugin_enrichments</code> uses instance ID as key after startup pre-population</li>
+<li><code>_apply_mesh_enrichment</code> sees exactly one entry per instance (no duplicates)</li>
+</ul>
+<hr />
+<h2 id="implementation-order">Implementation Order<a class="headerlink" href="#implementation-order" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Item</th>
+<th>Complexity</th>
+<th>Version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>P0-2: <code>_show_credential_dialog</code> returns <code>(bool, str)</code></td>
+<td>S</td>
+<td>v1.9.49</td>
+</tr>
+<tr>
+<td>2</td>
+<td>P0-1: <code>_register_plugin</code> unified function</td>
+<td>M</td>
+<td>v1.9.49</td>
+</tr>
+<tr>
+<td>3</td>
+<td>P0-3: deprecate path-based registry + migration</td>
+<td>S</td>
+<td>v1.9.49</td>
+</tr>
+<tr>
+<td>4</td>
+<td>P2-2: instance-ID keying for <code>_plugin_enrichments</code></td>
+<td>S</td>
+<td>v1.9.49</td>
+</tr>
+<tr>
+<td>5</td>
+<td>P2-1: remove early-return guard from <code>_apply_mesh_enrichment</code></td>
+<td>S</td>
+<td>v1.9.49</td>
+</tr>
+<tr>
+<td>6</td>
+<td>P7-2: <code>test_registration_pipeline.py</code></td>
+<td>S</td>
+<td>v1.9.49</td>
+</tr>
+<tr>
+<td>7</td>
+<td>P7-3: <code>test_flyout_refresh.py</code></td>
+<td>S</td>
+<td>v1.9.49</td>
+</tr>
+<tr>
+<td>8</td>
+<td>P7-4: <code>test_enrichment_timing.py</code></td>
+<td>S</td>
+<td>v1.9.49</td>
+</tr>
+<tr>
+<td>9</td>
+<td>P1-1: module-attribute injection replaces env var</td>
+<td>M</td>
+<td>✅ v1.9.50</td>
+</tr>
+<tr>
+<td>10</td>
+<td>P1-2: tester uses attribute injection</td>
+<td>S</td>
+<td>✅ v1.9.50</td>
+</tr>
+<tr>
+<td>11</td>
+<td>P1-3: update bundled plugins to read module attribute</td>
+<td>S</td>
+<td>✅ v1.9.50</td>
+</tr>
+<tr>
+<td>12</td>
+<td>P1-4: <code>test_env_var_isolation.py</code></td>
+<td>S</td>
+<td>✅ v1.9.50</td>
+</tr>
+<tr>
+<td>13</td>
+<td>P4-2: per-instance keyring namespace</td>
+<td>S</td>
+<td>✅ v1.9.50</td>
+</tr>
+<tr>
+<td>14</td>
+<td>P4-1: "Update Credentials" on AUTH-error cards</td>
+<td>M</td>
+<td>✅ v1.9.50</td>
+</tr>
+<tr>
+<td>15</td>
+<td>P3-1: <code>_reload_section</code> helper</td>
+<td>S</td>
+<td>✅ v1.9.50</td>
+</tr>
+<tr>
+<td>16</td>
+<td>P3-2: auto-navigate to new plugin page on add</td>
+<td>S</td>
+<td>✅ v1.9.50</td>
+</tr>
+<tr>
+<td>17</td>
+<td>P6-1: exponential backoff</td>
+<td>M</td>
+<td>✅ v1.9.51</td>
+</tr>
+<tr>
+<td>18</td>
+<td>P6-3: AUTH errors exempt from circuit breaker</td>
+<td>S</td>
+<td>✅ v1.9.51</td>
+</tr>
+<tr>
+<td>19</td>
+<td>P6-2: structured <code>FILE:</code> error prefix</td>
+<td>S</td>
+<td>✅ v1.9.51</td>
+</tr>
+<tr>
+<td>20</td>
+<td>P5-1: concurrent poll guard</td>
+<td>S</td>
+<td>✅ v1.9.51</td>
+</tr>
+<tr>
+<td>21</td>
+<td>P6-4: <code>QFileSystemWatcher</code> for plugin files</td>
+<td>M</td>
+<td>✅ v1.9.51</td>
+</tr>
+<tr>
+<td>22</td>
+<td>P7-5: regression tests for IP keying</td>
+<td>S</td>
+<td>✅ v1.9.51</td>
+</tr>
+<tr>
+<td>23</td>
+<td>P2-3: topology re-render on plugin data update</td>
+<td>S</td>
+<td>✅ v1.9.52 (in <code>_apply_mesh_enrichment</code>)</td>
+</tr>
+<tr>
+<td>24</td>
+<td>P3-3: command palette refresh on add/remove</td>
+<td>S</td>
+<td>✅ v1.9.52 (palette rebuilt on every open)</td>
+</tr>
+<tr>
+<td>25</td>
+<td>P3-4: display-name rename propagation</td>
+<td>M</td>
+<td>✅ v1.9.52</td>
+</tr>
+<tr>
+<td>26</td>
+<td>P4-3: credential pre-fill on Retry</td>
+<td>S</td>
+<td>✅ v1.9.52 (via P4-1: <code>_on_update_credentials</code>)</td>
+</tr>
+<tr>
+<td>27</td>
+<td>P5-3: module namespace isolation verification</td>
+<td>S</td>
+<td>✅ v1.9.52 (<code>test_plugin_isolation.py</code>)</td>
+</tr>
+<tr>
+<td>28</td>
+<td>P4-4: <code>test_credential_robustness.py</code></td>
+<td>M</td>
+<td>✅ v1.9.52</td>
+</tr>
+<tr>
+<td>29</td>
+<td>P5-4: <code>test_plugin_isolation.py</code></td>
+<td>M</td>
+<td>✅ v1.9.52</td>
+</tr>
+<tr>
+<td>30</td>
+<td>P6-5: <code>test_plugin_resilience.py</code></td>
+<td>M</td>
+<td>✅ v1.9.52</td>
+</tr>
+</tbody>
+</table>
+<p>S = small (half-day), M = medium (full day).</p>
+<hr />
+<h2 id="design-principles-extracted-from-this-session">Design Principles Extracted From This Session<a class="headerlink" href="#design-principles-extracted-from-this-session" title="Permanent link">&para;</a></h2>
+<p>These are the rules that would have prevented every bug found today.  They should be
+added to <code>CLAUDE.md</code> as blocking rules before the next sprint begins.</p>
+<ol>
+<li>
+<p><strong>No shared mutable state between plugin instances.</strong>  IP, credentials, and module
+   state must be scoped to the instance, never to the process.  <code>os.environ</code> is
+   process-scoped — do not use it for per-plugin data.</p>
+</li>
+<li>
+<p><strong>One registration code path.</strong>  If adding a plugin can happen via N entry points,
+   every invariant must be enforced in a shared function, not duplicated across all N.</p>
+</li>
+<li>
+<p><strong>UI reflects registry state synchronously.</strong>  Any mutation to <code>_nav_sections</code> must
+   be followed immediately by a flyout reload.  "The user will see it next time they
+   open the section" is not acceptable.</p>
+</li>
+<li>
+<p><strong>Enrichment is not a one-shot event.</strong>  Plugin data and scan data arrive
+   independently.  Neither waits for the other.  Store and merge whenever either
+   arrives.</p>
+</li>
+</ol>
+<hr />
+<p><em>Plan created 2026-05-29.  Addresses bug classes found in session post-v1.9.48.</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/ossianericson/netsentinel" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
